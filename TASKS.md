@@ -12,32 +12,34 @@ and scanning a long tail of finished work costs something each time.
 
 Add future enhancement tasks below this heading.
 
-### ART-15 - The guandao and dao blades are mounted sideways, not in line
+### ART-15 - Legend-faithful silhouettes for all five heroes
 
-- Status: IN_PROGRESS
+- Status: DONE
 - Requirement:
-  Fourth round on weapons; the owner names 关羽's blade as looking "funny".
-  Ground truth this round instead of another guess: a museum photograph of a
-  real guandao (Wikimedia Commons) shows the blade is IN LINE with the shaft -
-  it continues the pole and curves - broad at the base, tapering to a point,
-  concave back edge, convex cutting edge, a small FORWARD hook on that edge,
-  collar and tassel at the socket. My `crescent` and `dao` paths span the
-  PERPENDICULAR axis (y -14..+12 across the haft), i.e. mounted sideways like
-  a glaive head. The control group is in the code: `leaf`, `serpent` and
-  `jian` are all drawn in line, and the owner has never flagged those.
+  Implement the owner's approved five-hero weapon plan in the existing
+  cel-shaded style. The captured baseline shows paddle-shaped guandao/dao
+  blades, a thick curled serpent head, a weak spear ridge and an off-centre bow.
+  This approved scope replaces the earlier two-blade-only ART-15 constraints.
 - Acceptance criteria:
-  - [ ] `crescent` redrawn in line: concave back, convex cutting edge, ~1.7:1
-        elongated, tapered point, forward hook on the cutting edge
-  - [ ] `dao` redrawn in line: flat spine, convex edge, angled point, ~1.75:1
-  - [ ] `ji` wings unchanged (a halberd's side blades genuinely cross the
-        shaft; not flagged)
-  - [ ] Calibrated POSE_REACH probe confirms no clipping in vertical carries
-  - [ ] Sheet judged by eye + side-by-side against the reference photo; full
-        PROJECT.md sequence green
+  - [x] Shared internal weapon paths support isolated silhouette tests.
+  - [x] Guan Yu: elongated asymmetric crescent, sharp point, restrained rear spur.
+  - [x] Zhang Fei: slender S-shaped spear blade; existing long shaft retained.
+  - [x] Zhao Yun: narrow symmetrical point, central ridge and readable edge.
+  - [x] Huang Zhong: slimmer recurve, distinct string, grip centred in his hand.
+  - [x] Wei Yan: elongated dao, straighter spine, angled point and controlled belly.
+  - [x] The old three malformed blades and off-hand bow fail regression controls.
+  - [x] All 17 shared fighters, 11 poses and both facings keep weapons off faces.
+  - [x] Matching before/after sheets, desktop/phone attacks and gameplay reviewed.
+  - [x] Existing scale, clipping, reach, tassel, visual parity and full project gates pass.
 - Non-goals:
-  - No length, pose, binding, scene or core changes; no change to leaf,
-    serpent, jian, ji, bow or the tassel.
-
+  - No combat reach, damage, collision, timing, character-scale or assignment changes.
+  - No new animation states; Huang Zhong keeps melee attacks and his arrow special.
+  - No deployment or push. Existing jian/ji blade geometry is retained.
+- Evidence:
+  - artifacts/weapon-review/weapon-shapes-before.png and weapon-shapes-after.png.
+  - Negative-control paths captured from local baseline commit 1e5e3f4.
+  - References: https://anthony.sogang.ac.kr/ThreeKingdoms/bc001.htm
+    and https://en.wikipedia.org/wiki/Guandao
 ### ART-14 - The weapon silhouettes are wrong: guandao, serpent spear, dao
 
 - Status: DONE
@@ -1304,52 +1306,3 @@ Add future enhancement tasks below this heading.
 - Non-goals:
   - No patching of Phaser and no change to the scale mode. One refresh on the
     events that matter is the whole fix.
-
-### FLAKE-1 - The audio e2e measures sim progress with a wall clock
-
-- Status: DONE
-- Requirement:
-  `e2e/audio.spec.ts` failed once during the FIX-4 verification run and passed
-  both on its own and on a full re-run of the suite (42/42). It is a flake, not
-  a breakage, and the mechanism is visible in the test:
-
-      await page.keyboard.press('z')   // swing
-      await page.waitForTimeout(500)   // let the attack finish
-      await page.keyboard.press('x')   // jump
-
-  The 500ms is standing in for "enough sim ticks that the attack has ended",
-  because a jump is refused unless the player is idle or walking. Ticks advance
-  with FRAMES, so under three parallel workers the frame rate drops, 500ms
-  buys fewer ticks, the attack is still running, the jump is refused and only
-  one sfx fires where the test wants two. `playwright.config.ts` already
-  records this class of problem: "too many parallel workers starve each other
-  under contention (recurring flake)".
-- Acceptance criteria:
-  - [x] The test now polls for the player being back to `idle` or `walk`
-        before pressing jump, and polls the sfx counter afterwards
-  - [x] Nothing weakened: same two sfx from the same two actions, same mute
-        toggle, no retry added, no assertion relaxed
-  - [x] Reproduced the flake deterministically before fixing it, by starving
-        frames with `Emulation.setCPUThrottlingRate` rather than hoping to
-        catch it. The 500ms wait bought 57 ticks unthrottled, 9 at 10x and 4
-        at 20x; at both throttled rates the player was still in `attack` when
-        jump was pressed, so it was refused and one sfx fired instead of two.
-        The polling version passes at every rate
-  - [x] CORRECTION to the audit criterion as filed. I wrote that any other
-        `waitForTimeout` standing in for sim progress "should go the same way".
-        Measuring says otherwise, and the real discriminator is sharper than
-        the one I wrote: the danger is not a wall-clock wait, it is an
-        assertion that needs the sim to cross a THRESHOLD inside that window.
-        `touch.spec`'s d-pad hold asserts `x1 > x0` - any progress at all - and
-        at 10x starvation still moved the player 120 -> 130.5. `gamepad.spec`'s
-        button hold is the same shape with a 1200ms margin. `anim.spec` needs a
-        full walk-frame alternation, which is a threshold, but it samples six
-        times and caught both frames at 8 ticks under 20x starvation, twice
-        over. So `audio.spec` was the only genuine instance, and rewriting
-        three working tests on speculation would have been its own risk
-  - [x] lint, typecheck, 142 unit, 42 e2e, build. Vision, prodbuild and signal
-        were not re-run: nothing under `src/` changed, so the game they measure
-        is byte-identical to 03c38be where all three were green
-- Non-goals:
-  - No change to the audio pipeline. The code under test is not implicated;
-    the measurement is.

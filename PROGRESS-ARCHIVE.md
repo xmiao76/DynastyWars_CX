@@ -3928,3 +3928,79 @@ lines. Never read during an iteration; consult only for deep history.
 - Remaining work or blocker: the owner should look. ART-8 (the walk1 blade) and
   DIFF-1 both await a judgement call.
 - Next recommended task: none until the owner has looked at the faces.
+
+
+## Completed entries archived during ART-15 — 2026-09-20
+
+### 2026-09-19 13:05 - ART-9 follow-up (the in-play faces)
+
+- Status before: ART-9 shipped the frontal portraits and I recorded that the
+  in-play faces were only modestly better, and that I would want the owner's
+  call before going further. They said continue, so this is that call.
+- Reconsidered the constraint I had assumed. The head is 41.6 device px and the
+  face window ~35x21px, which IS enough for a readable face - what was wrong
+  was not the budget but how it was spent: the two dominant marks were the
+  BROWS, and the eyes were smaller marks below them. A face is read from its
+  eyes, so that is backwards.
+- Changed: the near eye gets a sclera (8x5px is enough for a dark iris with
+  ~1.5px of white either side), the far eye at 5x3px stays a dark mark because
+  1px of white there is a flicker rather than an eye, and the brows thin from
+  0.16/0.13 to 0.125/0.10 so they stop out-weighing the eyes.
+- A MISTAKE I MADE AND CAUGHT BY LOOKING: the first sclera was sized 0.19 x
+  0.115 and rendered as a white RING around a floating iris - exactly the
+  googly signal ART-6 removed from the portraits, reintroduced at sprite scale.
+  Pulled back to 0.17 x 0.098, with the iris filling the aperture's height so
+  white can only show at the sides. The lesson is the one this whole series
+  keeps teaching: render it and look, because the arithmetic said 8x5px was
+  "enough for an eye" and it was, but not for the eye I first drew.
+- Also brought `faceLayout`'s `browHalf` and `eyeRy` back into step with what
+  is actually drawn - they still described the old brow and eye sizes.
+- Files changed: `src/game/art/draw.ts`, `TASKS.md`, `PROGRESS.md`.
+- Verification: lint, typecheck, unit 155/155 - including the complexion-pair
+  gate, which adding hero-invariant white pixels could have diluted - e2e
+  43/43, vision 5/5 with the sprite gate at 148/148 and both negative controls
+  still failing correctly, prodbuild 4/4, signal 13/13, build.
+- Result: the near eye reads as an eye in play. Still a handful of marks rather
+  than a face, and that limit is recorded in the task rather than glossed.
+- Status after: ART-9 DONE. Queue: ART-8 TODO, DIFF-1 BLOCKED.
+- Remaining work or blocker: both remaining items need a judgement call from
+  the owner.
+- Next recommended task: none until the owner has looked.
+
+### 2026-09-19 13:45 - ART-8 (attempt 1)
+
+- Status before: ART-8 was the first TODO in the queue, filed during the ART-7
+  producer pass as a judgement call, with my recommendation to ACCEPT it and
+  close. The owner said continue, so I tested the recommendation instead of
+  trusting it - and it was wrong.
+- MY REASONING WAS WRONG IN A SPECIFIC WAY. I argued that fixing the walk1
+  blade would either flatten the weapon's animation or risk the clipping gate,
+  because walk poses carry `POSE_REACH` 0. That assumed the only lever was the
+  swing's AMPLITUDE. It is not: the real driver is where the HAND is. In walk1
+  the near hand swings in to x=54 against a head at x=50, so a near-vertical
+  weapon passes over it; in walk0 the hand is out at x=60 and clears the head
+  at any angle. Moving the vertical extreme to walk0 is a change of PHASE, and
+  costs no amplitude at all.
+- Swept four rotations and three walk0/walk1 pairs, measuring steel-coloured
+  pixels inside the head oval and frame clipping for all 17 kinds x 8 poses.
+  -1.50 (as shipped) put 200-1100 such pixels on twelve kinds' heads; -1.24 and
+  below cleared every one; nothing clipped at any value tested.
+- Shipped `walk0` -1.44 / `walk1` -1.22: the same 0.22 radians of swing the
+  animation always had, rephased. Guan Yu goes 1034 -> 0.
+- A measurement trap worth recording: Zhao Yun and Huang Zhong score 1000-1900
+  in EVERY pose, because their own gear is silver and a steel probe cannot tell
+  a helmet from a blade. The signal is the walk1 SPIKE against the same kind's
+  other poses, not the absolute count - reading the raw numbers would have said
+  the problem was worst on the two kinds that do not have it.
+- Files changed: `src/game/art/poses.ts`, `TASKS.md`, `PROGRESS.md`.
+- Verification: lint, typecheck, unit 155/155, e2e 43/43, vision 5/5 including
+  renderer parity and the sprite gate at 148/148, prodbuild 4/4, signal 13/13,
+  build. The two gates this could have broken - walk frames must differ by more
+  than 0.008 of the frame, and the walk-cycle foot shift must stay under 2
+  units - both still pass.
+- Result: the weapon is clear of the head through the whole walk cycle, with no
+  loss of animation.
+- Status after: ART-8 DONE. Queue has only DIFF-1 BLOCKED.
+- Remaining work or blocker: DIFF-1 needs an owner design decision, and it is
+  now the only item left.
+- Next recommended task: none ready.

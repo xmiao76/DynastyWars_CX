@@ -79,9 +79,10 @@ function marginFor(pose: PoseName): number {
  * Vertical room above the figure, for crests and raised arms. Uniform across
  * poses, unlike the width: `GameScene.fitSprite` derives ONE scale from the
  * idle frame's HEIGHT and applies it to every pose, so the heights have to
- * agree. Measured top reach is 0-21.
+ * agree. ART-15 measured the raised guandao reaching 24 units above the
+ * body; 27 leaves room for its antialiased outline without changing standH.
  */
-const HEADROOM = 24
+const HEADROOM = 27
 
 export interface ArtBox {
   width: number

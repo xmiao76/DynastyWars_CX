@@ -1,5 +1,6 @@
 import { FACES, SCLERA } from './faces'
-import { WEAPONS, type FigurePlan } from './figures'
+import type { FigurePlan } from './figures'
+import { addWeapon, weaponPose } from './weapons'
 import { INK, SKIN, css, materials, tint, type Materials } from './palette'
 import {
   BODY_X,
@@ -55,6 +56,8 @@ const SHADOW = 'rgba(22, 14, 30, 0.34)'
 export interface Shape {
   trace: (c: CanvasRenderingContext2D) => void
   fill: string
+  /** Interior material facets must not acquire a second black outline. */
+  outline?: boolean
 }
 
 /**
@@ -126,6 +129,7 @@ export function paintCel(
   ctx.lineCap = 'round'
 
   for (const shape of shapes) {
+    if (shape.outline === false) continue
     ctx.save()
     shape.trace(ctx)
     ctx.lineWidth = INK_W * 2
@@ -165,7 +169,7 @@ export function drawFigure(
   plan: FigurePlan,
   rawPose: Skeleton,
 ): void {
-  const pose = applyBuild(rawPose, plan.build)
+  const pose = weaponPose(plan, applyBuild(rawPose, plan.build))
   const m = materials(plan.body, plan.trim, plan.gear, plan.beardColor ?? 0x3a2a18, plan.skin)
   const shapes = figureShapes(plan, pose, m)
   paintCel(ctx, shapes, FIG_W, GROUND)
@@ -228,8 +232,8 @@ export function figureShapes(
 ): Shape[] {
   const b = plan.build.bulk
   const shapes: Shape[] = []
-  const add = (trace: Shape['trace'], fill: string): void => {
-    shapes.push({ trace, fill })
+  const add = (trace: Shape['trace'], fill: string, outline = true): void => {
+    shapes.push({ trace, fill, outline })
   }
 
   // Cape first: it sits behind everything and is most of what makes a
@@ -496,221 +500,6 @@ function addHeadgear(
     case 'turban':
       addBowl('turban')
       add((c) => ovalPath(c, { x: h.x + headR * 0.55, y: h.y - headR * 0.95 }, headR * 0.5, headR * 0.4, 0.3), m.trim)
-      break
-  }
-}
-
-function addWeapon(
-  add: (t: Shape['trace'], f: string) => void,
-  plan: FigurePlan,
-  p: Skeleton,
-  m: Materials,
-): void {
-  const spec = WEAPONS[plan.weapon]
-  const hand = p.handN
-  const back = -spec.length * p.weaponGrip
-  const fore = spec.length * (1 - p.weaponGrip)
-  const oriented = (trace: (c: CanvasRenderingContext2D) => void) => (c: CanvasRenderingContext2D) => {
-    c.translate(hand.x, hand.y)
-    c.rotate(p.weaponRot)
-    trace(c)
-  }
-
-  if (spec.head === 'bow') {
-    // A recurve, the Chinese military bow's silhouette: limbs curving toward
-    // the string, tips flipping PAST it. The limb runs along local X exactly
-    // as a haft does, so `weaponRot` means the same thing for a bow as for a
-    // spear - built on local Y instead, it came out lying across the body at
-    // every angle the poses use. The tips sit at exactly +/-fore: the bow
-    // carries the tightest retract margin in the game, and a tip drawn past
-    // the old single-arc's reach would shrink it.
-    add(
-      oriented((c) => {
-        c.beginPath()
-        c.moveTo(-fore, -6.5)
-        c.quadraticCurveTo(-fore + 2, 2, -fore * 0.62, 7)
-        c.quadraticCurveTo(-fore * 0.3, 10.5, 0, 11.5)
-        c.quadraticCurveTo(fore * 0.3, 10.5, fore * 0.62, 7)
-        c.quadraticCurveTo(fore - 2, 2, fore, -6.5)
-        // Inner edge, walking back with the flip near each tip.
-        c.quadraticCurveTo(fore - 4.5, -2, fore * 0.6, 3.5)
-        c.quadraticCurveTo(fore * 0.28, 6.5, 0, 7.5)
-        c.quadraticCurveTo(-fore * 0.28, 6.5, -fore * 0.6, 3.5)
-        c.quadraticCurveTo(-fore + 4.5, -2, -fore, -6.5)
-        c.closePath()
-      }),
-      m.haft,
-    )
-    // The string bridges tip to tip.
-    add(
-      oriented((c) => limbPath(c, { x: -fore, y: -6.5 }, { x: fore, y: -6.5 }, 1.5, 1.5)),
-      m.steelShade,
-    )
-    return
-  }
-
-  // Haft.
-  add(oriented((c) => limbPath(c, { x: back, y: 0 }, { x: fore, y: 0 }, spec.haft, spec.haft)), m.haft)
-  // Ferrule where haft meets steel: without it a blade reads as a blob stuck
-  // on a stick, which is exactly how the old swung weapons read.
-  add(
-    oriented((c) =>
-      limbPath(c, { x: fore - 12, y: 0 }, { x: fore - 7, y: 0 }, spec.haft + 2.4, spec.haft + 2.4),
-    ),
-    m.trim,
-  )
-  // 红缨: the red tassel at the socket. Cloth hangs DOWN, whatever the weapon
-  // is doing - so the tuft is drawn in a gravity-aligned frame: translate to
-  // the socket, then UNDO the weapon's rotation before drawing it hanging +y.
-  // Rotating with the weapon instead had it sticking sideways-forward at idle
-  // carry, where a spear is near-vertical and a real tassel droops along the
-  // haft. Wide enough at every point that the ink pass cannot swallow it.
-  if (spec.tassel) {
-    add(
-      oriented((c) => {
-        c.translate(fore - 7.5, 0)
-        c.rotate(-p.weaponRot)
-        polyPath(c, [
-          { x: -3.5, y: 2.4 },
-          { x: 3.5, y: 2.0 },
-          { x: 3, y: 9 },
-          { x: 0.5, y: 10 },
-          { x: -2, y: 7.5 },
-        ])
-      }),
-      m.tassel,
-    )
-  }
-
-  switch (spec.head) {
-    case 'crescent':
-      // 青龙偃月刀 - and the blade runs IN LINE with the shaft, as the real
-      // weapon does: it continues the pole and curves, broad at the base and
-      // tapering to the point. This path used to span the PERPENDICULAR axis
-      // - a head mounted sideways across the pole end, like a glaive - which
-      // is what read as a paddle, and it took four owner reports to see it.
-      // The back edge is concave, the cutting edge convex, and the small
-      // forward hook on that edge is the detail a real guandao carries.
-      add(
-        oriented((c) => {
-          c.beginPath()
-          c.moveTo(fore - 8, 0)
-          c.quadraticCurveTo(fore + 4, -11, fore + 15, -12)
-          c.quadraticCurveTo(fore + 21, -10, fore + 22, -4)
-          // Forward hook on the cutting edge, then back down it.
-          c.lineTo(fore + 17, -1)
-          c.lineTo(fore + 13, 2)
-          c.quadraticCurveTo(fore + 15, 5, fore + 6, 6)
-          c.quadraticCurveTo(fore - 2, 4, fore - 8, 0)
-          c.closePath()
-        }),
-        m.steel,
-      )
-      break
-    case 'serpent':
-      // 丈八蛇矛 - the blade IS a snake: a long, clearly S-curved body with a
-      // pointed head. The first cut had amplitude ~4.5 and read as a leaf
-      // with a kink; this one swings +-10 so the undulation is unmistakable
-      // at display size. Length is the binding constraint - a near-vertical
-      // carry turns every unit of blade into a unit of height, and the tip
-      // at fore+25 measured 26 units above the pose space against a 24-unit
-      // HEADROOM, so it stops at fore+22 (the amplitude, not the length, is
-      // what carries the snake).
-      add(
-        oriented((c) => {
-          c.beginPath()
-          c.moveTo(fore - 6, 0)
-          c.quadraticCurveTo(fore + 2, -10, fore + 9, -6)
-          c.quadraticCurveTo(fore + 16, -3, fore + 20, -10)
-          c.lineTo(fore + 22, -6)
-          c.quadraticCurveTo(fore + 17, 1, fore + 11, 6)
-          c.quadraticCurveTo(fore + 5, 9, fore - 3, 5)
-          c.closePath()
-        }),
-        m.steel,
-      )
-      break
-    case 'leaf':
-      // 柳叶枪头 - a willow-leaf blade: pointed at BOTH ends (the symmetric
-      // oval this replaces had no point anywhere and read as a spoon stuck on
-      // a stick), sides bulging gently then concave-tapering to the tip. The
-      // head ends at fore+22, so in idle carry the point towers over the
-      // wielder's head, as a spear should. The midrib crease is what makes
-      // the flat shape read as a ridged blade; 2.4 units wide because the ink
-      // stroke eats 0.85 from each side of it.
-      add(
-        oriented((c) => {
-          c.beginPath()
-          c.moveTo(fore - 4, 0)
-          c.quadraticCurveTo(fore + 2, -4, fore + 10, -3)
-          c.quadraticCurveTo(fore + 18, -2, fore + 22, 0)
-          c.quadraticCurveTo(fore + 18, 2, fore + 10, 3)
-          c.quadraticCurveTo(fore + 2, 4, fore - 4, 0)
-          c.closePath()
-        }),
-        m.steel,
-      )
-      add(oriented((c) => limbPath(c, { x: fore - 2, y: 0 }, { x: fore + 16, y: 0 }, 2.6, 2.6)), m.steelShade)
-      break
-    case 'jian':
-      // A straight double-edged jian - right for Cao Cao's 倚天剑 - with a
-      // Chinese DISC guard. The old crossguard was European and wrong for the
-      // setting on every wielder.
-      add(
-        oriented((c) =>
-          polyPath(c, [
-            { x: fore - 5, y: -4.4 },
-            { x: fore + 21, y: -2.6 },
-            { x: fore + 26, y: 0 },
-            { x: fore + 21, y: 2.6 },
-            { x: fore - 5, y: 4.4 },
-          ]),
-        ),
-        m.steel,
-      )
-      add(oriented((c) => ovalPath(c, { x: fore - 4.5, y: 0 }, 2.6, 5.2, 0)), m.trim)
-      break
-    case 'dao':
-      // 大刀 - a BIG single-edged blade with an ANGLED point. The first cut
-      // ended in a rounded dome and a circular belly, which read as a paddle;
-      // this one runs a straighter spine to a corner at the tip and keeps the
-      // belly deep but less round. The spine heel stays shallow (-8) for the
-      // same reason the crescent's does: at idle carry the near-hand corner
-      // sits beside the wielder's forehead, and a deep heel puts steel across
-      // the brow - the face gate caught exactly that in ART-13.
-      add(
-        oriented((c) => {
-          c.beginPath()
-          c.moveTo(fore - 8, -8)
-          c.quadraticCurveTo(fore + 8, -13, fore + 14, -12)
-          c.lineTo(fore + 20, -9)
-          c.quadraticCurveTo(fore + 24, -6, fore + 24, -1)
-          c.quadraticCurveTo(fore + 18, 6, fore + 9, 13)
-          c.quadraticCurveTo(fore + 1, 14, fore - 8, 3)
-          c.closePath()
-        }),
-        m.steel,
-      )
-      break
-    case 'ji':
-      // 方天画戟 - the central spearhead plus the PAIR of crescent wings that
-      // give the halberd its name (方天 = the double wing). The classic weapon
-      // carries them pointing FORWARD past the spearhead's base, not curled
-      // back over it, so they are drawn as forward crescents here.
-      add(oriented((c) => ovalPath(c, { x: fore + 4, y: 0 }, 11, 4.4, 0)), m.steel)
-      for (const s of [1, -1]) {
-        add(
-          oriented((c) => {
-            c.beginPath()
-            c.moveTo(fore - 4, -3 * s)
-            c.quadraticCurveTo(fore + 2, -11 * s, fore + 6, -10 * s)
-            c.quadraticCurveTo(fore + 4, -5 * s, fore + 8, -2 * s)
-            c.quadraticCurveTo(fore + 3, 0, fore - 4, 3 * s)
-            c.closePath()
-          }),
-          m.steel,
-        )
-      }
       break
   }
 }

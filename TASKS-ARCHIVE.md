@@ -1936,3 +1936,55 @@ and the three pre-redesign enhancements - all DONE and verified)
 - Non-goals:
   - No change to the controls' layout, size or behaviour. They were correct;
     they were simply not on the display list.
+
+
+## Completed tasks archived during ART-15 — 2026-09-20
+
+### FLAKE-1 - The audio e2e measures sim progress with a wall clock
+
+- Status: DONE
+- Requirement:
+  `e2e/audio.spec.ts` failed once during the FIX-4 verification run and passed
+  both on its own and on a full re-run of the suite (42/42). It is a flake, not
+  a breakage, and the mechanism is visible in the test:
+
+      await page.keyboard.press('z')   // swing
+      await page.waitForTimeout(500)   // let the attack finish
+      await page.keyboard.press('x')   // jump
+
+  The 500ms is standing in for "enough sim ticks that the attack has ended",
+  because a jump is refused unless the player is idle or walking. Ticks advance
+  with FRAMES, so under three parallel workers the frame rate drops, 500ms
+  buys fewer ticks, the attack is still running, the jump is refused and only
+  one sfx fires where the test wants two. `playwright.config.ts` already
+  records this class of problem: "too many parallel workers starve each other
+  under contention (recurring flake)".
+- Acceptance criteria:
+  - [x] The test now polls for the player being back to `idle` or `walk`
+        before pressing jump, and polls the sfx counter afterwards
+  - [x] Nothing weakened: same two sfx from the same two actions, same mute
+        toggle, no retry added, no assertion relaxed
+  - [x] Reproduced the flake deterministically before fixing it, by starving
+        frames with `Emulation.setCPUThrottlingRate` rather than hoping to
+        catch it. The 500ms wait bought 57 ticks unthrottled, 9 at 10x and 4
+        at 20x; at both throttled rates the player was still in `attack` when
+        jump was pressed, so it was refused and one sfx fired instead of two.
+        The polling version passes at every rate
+  - [x] CORRECTION to the audit criterion as filed. I wrote that any other
+        `waitForTimeout` standing in for sim progress "should go the same way".
+        Measuring says otherwise, and the real discriminator is sharper than
+        the one I wrote: the danger is not a wall-clock wait, it is an
+        assertion that needs the sim to cross a THRESHOLD inside that window.
+        `touch.spec`'s d-pad hold asserts `x1 > x0` - any progress at all - and
+        at 10x starvation still moved the player 120 -> 130.5. `gamepad.spec`'s
+        button hold is the same shape with a 1200ms margin. `anim.spec` needs a
+        full walk-frame alternation, which is a threshold, but it samples six
+        times and caught both frames at 8 ticks under 20x starvation, twice
+        over. So `audio.spec` was the only genuine instance, and rewriting
+        three working tests on speculation would have been its own risk
+  - [x] lint, typecheck, 142 unit, 42 e2e, build. Vision, prodbuild and signal
+        were not re-run: nothing under `src/` changed, so the game they measure
+        is byte-identical to 03c38be where all three were green
+- Non-goals:
+  - No change to the audio pipeline. The code under test is not implicated;
+    the measurement is.
