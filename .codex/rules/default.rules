@@ -1,0 +1,33 @@
+# Defense in depth for direct commands outside the sandbox, not a complete
+# command/path deny-list. AGENTS.md + sandbox boundaries still apply.
+prefix_rule(
+    pattern = [["git", "git.exe"], "push"],
+    decision = "forbidden",
+    justification = "Loop iterations are local only. Leave publishing to the owner.",
+    match = ["git push origin main"],
+)
+prefix_rule(
+    pattern = [["git", "git.exe"], "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Preserve working files; inspect the diff and make a targeted edit.",
+)
+prefix_rule(
+    pattern = [["git", "git.exe"], "clean"],
+    decision = "forbidden",
+    justification = "Preserve untracked work; do not perform destructive cleanup.",
+)
+prefix_rule(
+    pattern = [["wrangler", "wrangler.cmd", "wrangler.exe"]],
+    decision = "forbidden",
+    justification = "Cloudflare operations belong to the owner via deploy.bat.",
+)
+prefix_rule(
+    pattern = [["npx", "npx.cmd"], ["wrangler", "wrangler@4"]],
+    decision = "forbidden",
+    justification = "Cloudflare operations belong to the owner via deploy.bat.",
+)
+prefix_rule(
+    pattern = [["deploy.bat", "./deploy.bat", ".\\deploy.bat"]],
+    decision = "forbidden",
+    justification = "The owner deploys manually after local testing.",
+)

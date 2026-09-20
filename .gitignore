@@ -1,0 +1,17 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+artifacts/
+art/raw/
+*.log
+.env
+.env.*
+.DS_Store
+
+node_modules.stuck/
+.wrangler/
+secrets/
+*.pem
+*.key
+.codex/*.local.toml

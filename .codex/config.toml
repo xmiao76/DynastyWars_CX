@@ -1,0 +1,7 @@
+# Codex project defaults. Trust this repository in Codex to load this layer.
+# The model/provider is deliberately inherited from the owner's user config.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = false
