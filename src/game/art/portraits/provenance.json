@@ -1,0 +1,54 @@
+{
+  "tool": "built-in imagegen",
+  "size": [
+    432,
+    480
+  ],
+  "portraits": {
+    "guanyu": {
+      "sourceSha256": "8f8da2ab20b47ec91627e242437940509440704c6229e37c9d6291b3498334ef",
+      "shippedSha256": "9a61341741b2fe7f7028934e6db0dbee4cbc0bc2f1e6b22c0eab4fa26d34a3e0",
+      "sourceSize": [
+        1190,
+        1322
+      ],
+      "bytes": 296950
+    },
+    "zhangfei": {
+      "sourceSha256": "e0e8f50189a168970e407f63f4457f9f081d8e6007aa5a1f4f8ee805adebc84e",
+      "shippedSha256": "4dd3fcc4969ad071d502376d295170f3befb11c7b431b78060470dff2fefc67d",
+      "sourceSize": [
+        1190,
+        1322
+      ],
+      "bytes": 310533
+    },
+    "zhaoyun": {
+      "sourceSha256": "3afd282ef7e739ba5031444b1846666da2cc4b9a0b132c89e6cd0dd2a73e578f",
+      "shippedSha256": "3ec10e9a07659f4661a2428ed2fa048a02400b2f192f3369cc319ef36894fd25",
+      "sourceSize": [
+        1190,
+        1322
+      ],
+      "bytes": 292338
+    },
+    "huangzhong": {
+      "sourceSha256": "bfa270f8f9582f408ad4fd21b06e179798e5d29119eed334b0219cb47c3c564d",
+      "shippedSha256": "60f4a0493de25589a62d1f4febc86b2d5537f20e28110585e8f6b0fcecba686a",
+      "sourceSize": [
+        1190,
+        1322
+      ],
+      "bytes": 316212
+    },
+    "weiyan": {
+      "sourceSha256": "fd2679010a55c2a28742e6c82fa97f32e31a1a2f9266e19352042ab20077d3f0",
+      "shippedSha256": "c1dd691164d8e02f6f67a4a5d807cd772b5e7cb3e079ba413d1a51f02f612cc7",
+      "sourceSize": [
+        1190,
+        1322
+      ],
+      "bytes": 296211
+    }
+  }
+}

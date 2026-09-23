@@ -6,7 +6,7 @@ import { enemyByKind } from '../../core/enemies'
 import { playerOf, type Sim } from '../../core/sim'
 import { audio } from '../audio/sfx'
 import { hasTouch, TouchAdapter } from '../adapters/touch'
-import { ensurePortraitTextures, portraitKeyFor } from '../adapters/sprites'
+import { ensurePortraitTextures, portraitFrameFor, portraitKeyFor } from '../adapters/sprites'
 import { destroyAllChildren } from '../ui/display'
 import { useLogicalViewport } from '../ui/viewport'
 import { addVignette, drawSlab, makeBar } from '../ui/panels'
@@ -275,10 +275,11 @@ export class HudScene extends Phaser.Scene {
   private addPortrait(charId: string, x: number, y: number): Phaser.GameObjects.Image | undefined {
     const key = portraitKeyFor(charId)
     if (!this.textures.exists(key)) return undefined
-    const frame = this.textures.get(key).get()
+    const frameName = portraitFrameFor(this, charId)
+    const frame = this.textures.get(key).get(frameName)
     const h = 30
     return this.add
-      .image(x, y, key)
+      .image(x, y, key, frameName)
       .setOrigin(0, 0)
       .setDisplaySize((frame.width / Math.max(1, frame.height)) * h, h)
       .setDepth(10_001)

@@ -1,4 +1,5 @@
 import type { Build } from './rig'
+import { HERO_IDENTITIES, type HeroIdentity } from './hero-identity'
 
 /**
  * Who each fighter is, as data.
@@ -28,9 +29,11 @@ export type BeardKind = 'long' | 'full' | 'none'
  * what makes each one read as THAT character - Guan Yu's slanted phoenix eyes,
  * Zhang Fei's round glare, Huang Zhong's hooded age.
  */
-export type FaceKind = 'plain' | 'phoenix' | 'fierce' | 'calm' | 'aged' | 'sharp'
+export type FaceKind = 'plain' | 'phoenix' | 'fierce' | 'calm' | 'aged' | 'sharp' | 'resolute'
 
 export interface FigurePlan {
+  /** Individual hero anatomy; omitted for the established enemy art. */
+  identity?: HeroIdentity
   build: Build
   /** Armour and robe colour - the one that reads first. */
   body: number
@@ -125,11 +128,11 @@ function plan(
  * it". So his tone is dark and ruddy and stays clear of the beard, which keeps
  * the face readable while still reading as the darkest of the five.
  */
-const SKIN_GUANYU = 0xa8442f      // 面如重枣 - "face like a dark red date"
-const SKIN_ZHANGFEI = 0x8a5a3c    // 黑脸, lifted clear of a near-black beard
-const SKIN_ZHAOYUN = 0xf4d0ac     // young and fair
-const SKIN_HUANGZHONG = 0xd9ad86  // the old general, weathered
-const SKIN_WEIYAN = 0xc79a63      // sallow and hard
+const SKIN_GUANYU = HERO_IDENTITIES.guanyu.skin
+const SKIN_ZHANGFEI = HERO_IDENTITIES.zhangfei.skin
+const SKIN_ZHAOYUN = HERO_IDENTITIES.zhaoyun.skin
+const SKIN_HUANGZHONG = HERO_IDENTITIES.huangzhong.skin
+const SKIN_WEIYAN = HERO_IDENTITIES.weiyan.skin // Chapter 53: red face, bright eyes
 
 const TALL: Build = { height: 1.03, bulk: 1.02, shoulders: 1.03, head: 0.97 }
 const HEAVY: Build = { height: 0.96, bulk: 1.18, shoulders: 1.14, head: 1.04 }
@@ -158,7 +161,12 @@ export const HERO_FIGURES: Record<string, FigurePlan> = {
   zhangfei: plan(0x8e3520, 0x3a3a3a, 0x1a1a1a, 'band', 'pike', HEAVY, 'full', 0x181410, false, SKIN_ZHANGFEI, 'fierce'),
   zhaoyun: plan(0x2f5fb3, 0xc84a4a, 0xc0c8d4, 'helmet', 'spear', LEAN, 'none', undefined, true, SKIN_ZHAOYUN, 'calm'),
   huangzhong: plan(0xb8860b, 0xe0c060, 0x6a5a1a, 'band', 'bow', VETERAN, 'long', 0xb0b0b0, false, SKIN_HUANGZHONG, 'aged'),
-  weiyan: plan(0x6a3a8b, 0xb080d0, 0x4a2a6a, 'turban', 'dao', SOLID, 'none', undefined, false, SKIN_WEIYAN, 'sharp'),
+  weiyan: plan(0x6a3a8b, 0xb080d0, 0x4a2a6a, 'turban', 'dao', SOLID, 'none', undefined, false, SKIN_WEIYAN, 'resolute'),
+}
+
+for (const [kind, identity] of Object.entries(HERO_IDENTITIES)) {
+  const hero = HERO_FIGURES[kind]
+  if (hero) hero.identity = identity
 }
 
 /** Wei's rank and file, and the nine bosses. Colours from the pixel cast. */

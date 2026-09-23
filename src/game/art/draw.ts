@@ -1,7 +1,7 @@
 import { FACES, SCLERA } from './faces'
 import type { FigurePlan } from './figures'
 import { addWeapon, weaponPose } from './weapons'
-import { INK, SKIN, css, materials, tint, type Materials } from './palette'
+import { INK, SKIN, css, materials, shade, tint, type Materials } from './palette'
 import {
   BODY_X,
   FIG_H,
@@ -204,7 +204,13 @@ export type HeadParts = (
 ) => void
 
 export const spriteHeadParts: HeadParts = (add, plan, p, m, headR) => {
-  add((c) => ovalPath(c, p.head, headR, headR * 1.14, p.headRot), m.skin)
+  add((c) => {
+    c.save()
+    c.translate(p.head.x, p.head.y)
+    c.rotate(p.headRot)
+    spriteSkullPath(c, plan, headR)
+    c.restore()
+  }, m.skin)
   // Hair before the headgear. A band or a turban leaves the crown bare, and a
   // bare crown on a flat fill reads as a billiard ball rather than a head.
   if (plan.headgear === 'band' || plan.headgear === 'turban' || plan.headgear === 'crown') {
@@ -222,6 +228,23 @@ export const spriteHeadParts: HeadParts = (add, plan, p, m, headR) => {
   }
   if (plan.beard !== 'none') addBeard(add, plan, p, m, headR)
   addHeadgear(add, plan, p, m, headR)
+}
+
+/** Individual cheek, jaw and chin silhouettes, kept inside the existing rig. */
+export function spriteSkullPath(c: CanvasRenderingContext2D, plan: FigurePlan, r: number): void {
+  const id = plan.identity
+  if (!id) {
+    ovalPath(c, { x: 0, y: 0 }, r, r * 1.14, 0)
+    return
+  }
+  c.beginPath()
+  c.moveTo(-0.1 * r, -1.14 * r)
+  c.bezierCurveTo(0.65 * r, -1.16 * r, id.cheek * r, -0.55 * r, id.cheek * r, 0.04 * r)
+  c.bezierCurveTo(id.cheek * r, 0.35 * r, id.jaw * r, 0.76 * r, id.chin * r, 1.02 * r)
+  c.quadraticCurveTo(0.22 * r, 1.16 * r, -0.3 * r, 0.99 * r)
+  c.bezierCurveTo(-id.jaw * r, 0.75 * r, -id.cheek * r, 0.35 * r, -id.cheek * r, -0.06 * r)
+  c.bezierCurveTo(-id.cheek * r, -0.68 * r, -0.65 * r, -1.14 * r, -0.1 * r, -1.14 * r)
+  c.closePath()
 }
 
 export function figureShapes(
@@ -315,6 +338,18 @@ function addBeard(
   // Guan Yu's beard is the one thing every depiction of him agrees on, so it
   // is long enough to change his silhouette rather than being a chin patch.
   const len = plan.beard === 'long' ? 20 : 11
+  if (plan.identity) {
+    const w = headR * plan.identity.beardWidth
+    add(c => {
+      c.beginPath()
+      c.moveTo(chin.x - w * 0.75, chin.y - 2)
+      c.quadraticCurveTo(chin.x, chin.y + 1, chin.x + w * 0.54, chin.y - 2)
+      c.bezierCurveTo(chin.x + w * 0.64, chin.y + len * 0.5, chin.x + w * 0.24, chin.y + len * 0.88, chin.x - w * 0.05, chin.y + len)
+      c.bezierCurveTo(chin.x - w * 0.5, chin.y + len * 0.87, chin.x - w * 0.88, chin.y + len * 0.3, chin.x - w * 0.75, chin.y - 2)
+      c.closePath()
+    }, m.hair)
+    return
+  }
   // It starts AT the jaw, not part-way up the face. Drawn higher, a dark beard
   // met the hair and Zhang Fei's head came out as one black mass with no face
   // in it - the same defect as the old cast, where the beard sat on the eyes.
@@ -578,6 +613,25 @@ function drawDetails(
   // silhouette - which `fitSprite` and six art gates are built on.
   const { drop, showBrow } = faceLayout(plan)
 
+  if (plan.identity) {
+    // Model the cheeks with soft light while leaving the brim/forehead clear.
+    // Canvas gradients are rasterized once, identically for Canvas and WebGL.
+    ctx.save()
+    spriteSkullPath(ctx, plan, headR)
+    ctx.clip()
+    ctx.beginPath()
+    ctx.rect(-headR * 1.2, headR * 0.04, headR * 2.4, headR)
+    ctx.clip()
+    const skin = plan.skin ?? SKIN
+    const light = ctx.createRadialGradient(headR * 0.2, headR * 0.18, 0, headR * 0.2, headR * 0.18, headR * 1.25)
+    light.addColorStop(0, css(tint(skin, 0.08)))
+    light.addColorStop(0.55, css(skin))
+    light.addColorStop(1, css(shade(skin, 0.3)))
+    ctx.fillStyle = light
+    ctx.fillRect(-headR * 1.2, 0, headR * 2.4, headR * 1.2)
+    ctx.restore()
+  }
+
   // The nose is the one form mark worth drawing, and it has to REACH THE
   // SILHOUETTE to read as a nose in three-quarter view rather than as a spot
   // on a cheek. Small disconnected marks - an ear, a separate jaw shadow -
@@ -592,8 +646,8 @@ function drawDetails(
     ctx,
     { x: headR * 0.72, y: headR * (0.06 + drop) },
     { x: headR * 0.95, y: headR * (0.3 + drop) },
-    headR * 0.15,
-    headR * 0.13,
+    headR * 0.15 * (plan.identity?.nose ?? 1),
+    headR * 0.13 * (plan.identity?.nose ?? 1),
   )
   ctx.fill()
 
@@ -650,8 +704,12 @@ function drawDetails(
     ovalPath(ctx, nearC, nearRx, nearRy, 0)
     ctx.fill()
     ctx.fillStyle = m.eye
+    ctx.save()
+    ovalPath(ctx, nearC, nearRx, nearRy, 0)
+    ctx.clip()
     ovalPath(ctx, { x: nearC.x + nearRx * 0.12, y: nearC.y }, nearRy, nearRy, 0)
     ctx.fill()
+    ctx.restore()
   }
 
   // Brows in HAIR colour rather than ink, so they belong to the character -
@@ -692,12 +750,30 @@ function drawDetails(
   ctx.fillStyle = INK
   limbPath(
     ctx,
-    { x: headR * 0.42, y: headR * mouthY },
-    { x: headR * 0.72, y: headR * (mouthY - 0.04) },
+    { x: headR * (0.57 - 0.15 * (plan.identity?.mouth ?? 1)), y: headR * mouthY },
+    { x: headR * (0.57 + 0.15 * (plan.identity?.mouth ?? 1)), y: headR * (mouthY - 0.04) },
     headR * 0.14,
     headR * 0.14,
   )
   ctx.fill()
+  if (plan.identity && plan.beard !== 'none') {
+    ctx.strokeStyle = m.hair
+    ctx.lineWidth = headR * 0.065
+    ctx.beginPath()
+    ctx.moveTo(headR * 0.36, headR * (mouthY - 0.08))
+    ctx.quadraticCurveTo(headR * 0.58, headR * (mouthY - 0.17), headR * 0.82, headR * (mouthY + 0.02))
+    ctx.stroke()
+  }
+  if (plan.identity && plan.identity.age >= 0.8) {
+    ctx.strokeStyle = m.skinForm
+    ctx.lineWidth = headR * 0.045
+    ctx.beginPath()
+    ctx.moveTo(headR * 0.73, headR * (0.27 + drop))
+    ctx.lineTo(headR * 0.85, headR * (0.33 + drop))
+    ctx.moveTo(headR * 0.36, headR * (0.42 + drop))
+    ctx.quadraticCurveTo(headR * 0.28, headR * 0.57, headR * 0.34, headR * 0.69)
+    ctx.stroke()
+  }
   ctx.restore()
 
   // Sash across the chest: the accent that keeps the torso from being one flat

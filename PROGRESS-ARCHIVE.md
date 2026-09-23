@@ -4004,3 +4004,34 @@ lines. Never read during an iteration; consult only for deep history.
 - Remaining work or blocker: DIFF-1 needs an owner design decision, and it is
   now the only item left.
 - Next recommended task: none ready.
+
+### 2026-09-19 14:25 - PRODUCER PASS (verifying ART-9 where I had not looked)
+
+- Status before: ART-9 rewrote the portrait system wholesale and ART-8 moved
+  the walk poses. Two verification gaps left over from that: I had eyeballed
+  only 7 of the 17 figure kinds, and had not looked at the new portraits on a
+  phone at all - a surface this project has had four separate defects on
+  (FIX-3, FIX-4, FIX-5 and the landscape crop).
+- Swept all 17 figure kinds as portraits. NO DEFECT: every one renders, Xiahou
+  Dun keeps one good eye beside his socket, the crown kinds (Cao Cao, Lu Bu)
+  draw correctly, and the three grunts read as plain uniformed troops - which
+  is ART-2's deliberate design rather than an oversight.
+  `artifacts/look/art9-cast.png`.
+- Swept both phone orientations under Pixel 7 emulation. NO DEFECT: portrait
+  canvas 412x232, landscape 732x412, no page errors in either, and all five
+  faces stay readable and distinguishable at the ~58px the select panel gets
+  there. `artifacts/look/phone-select-{portrait,landscape}.png`.
+- Recorded because the whole series keeps turning on "judged it bigger than the
+  game shows it", and a frontal face with soft shading had not been checked at
+  the smallest size it ships at.
+- Files changed: `PROGRESS.md`.
+- Verification run: the sweeps themselves. No code touched, so the tree is
+  unchanged from e1558ee where all eight suites were green.
+- Result: no defect. The face work holds at every size and on every device the
+  game runs on.
+- Status after: n/a - producer pass.
+- Remaining work or blocker: DIFF-1 is the ONLY item left in the queue and it
+  is blocked on an owner design decision, not on anything measurable. The live
+  build is behind by the owner's manual deploy, and `node_modules.stuck/` still
+  needs deleting from Windows.
+- Next recommended task: none exists. DIFF-1 needs a person.

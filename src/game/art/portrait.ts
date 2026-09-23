@@ -1,6 +1,7 @@
 import { DEFAULT_BANDS, figureShapes, headRadius, paintCel, type CelBand, type HeadParts } from './draw'
 import { CATCHLIGHT, EYE_BASE_W, FACES, IRIS, PUPIL, SCLERA } from './faces'
 import type { FigurePlan } from './figures'
+import { identityWidth } from './hero-identity'
 import { INK, SKIN, css, materials, shade, tint, type Materials } from './palette'
 import { FIG_W, GROUND, applyBuild, limbPath, ovalPath, polyPath, type Pt, type Skeleton } from './rig'
 
@@ -214,10 +215,10 @@ function headPt(head: Pt, headR: number, rot: number, lx: number, ly: number): P
   return { x: head.x + x * cos - y * sin, y: head.y + x * sin + y * cos }
 }
 
-function portraitHeadPath(ctx: CanvasRenderingContext2D, head: Pt, headR: number, rot: number): void {
+function portraitHeadPath(ctx: CanvasRenderingContext2D, head: Pt, headR: number, rot: number, plan: FigurePlan): void {
   smoothClosedPath(
     ctx,
-    HEAD_OUTLINE.map(([lx, ly]) => headPt(head, headR, rot, lx, ly)),
+    HEAD_OUTLINE.map(([lx, ly]) => headPt(head, headR, rot, lx * (plan.identity ? identityWidth(plan.identity, ly) : 1), ly)),
   )
 }
 
@@ -320,7 +321,7 @@ function portraitBeard(
   // in a flat horizontal line and reads as a bib rather than as hair - which
   // is what the first pass did, worst of all on Huang Zhong's white one.
   const drop = long ? 2.3 : 1.9
-  const hang = long ? 0.4 : 0.48
+  const hang = (long ? 0.4 : 0.48) * (plan.identity?.beardWidth ?? 1)
   paint(
     [
       [-0.72, 0.3], // sideburn
@@ -377,7 +378,7 @@ const portraitHeadParts: HeadParts = (add, plan, p, m, headR) => {
   const rot = p.headRot
   const at = (lx: number, ly: number): Pt => headPt(head, headR, rot, lx, ly)
 
-  add((c) => portraitHeadPath(c, head, headR, rot), m.skin)
+  add((c) => portraitHeadPath(c, head, headR, rot, plan), m.skin)
 
   // Hair, under the gear, showing as a band between brim and forehead. Every
   // kind gets it here: on the sprite, `hood` and `helmet` get no hair shape at
@@ -537,10 +538,10 @@ function portraitEye(
 }
 
 /** The head outline in HEAD-LOCAL coordinates, for clipping. */
-function headLocalPath(ctx: CanvasRenderingContext2D, headR: number): void {
+function headLocalPath(ctx: CanvasRenderingContext2D, headR: number, plan: FigurePlan): void {
   smoothClosedPath(
     ctx,
-    HEAD_OUTLINE.map(([lx, ly]) => ({ x: lx * HW * headR, y: ly * headR })),
+    HEAD_OUTLINE.map(([lx, ly]) => ({ x: lx * HW * headR * (plan.identity ? identityWidth(plan.identity, ly) : 1), y: ly * headR })),
   )
 }
 
@@ -628,7 +629,7 @@ function drawPortraitFace(
   // INTERSECT, which is exactly what is wanted and avoids hand-building the
   // intersection as a path that could bow into the hair.
   ctx.save()
-  headLocalPath(ctx, headR)
+  headLocalPath(ctx, headR, plan)
   ctx.clip()
   ctx.beginPath()
   ctx.rect(-2 * HW * headR, L.hairEdge * headR, 4 * HW * headR, 3 * headR)
@@ -640,24 +641,25 @@ function drawPortraitFace(
   // --- nose: wings and nostrils, INSIDE the face. The 3/4 head carried the
   // nose as a point on the SILHOUETTE, which is what read as a beak.
   ctx.fillStyle = css(shade(skin, 0.2))
+  const nose = plan.identity?.nose ?? 1
   for (const side of [1, -1]) {
     smoothClosedPath(ctx, [
       q(side * 0.06, L.noseBase - 0.28),
-      q(side * 0.23, L.noseBase - 0.04),
-      q(side * 0.2, L.noseBase + 0.07),
+      q(side * 0.23 * nose, L.noseBase - 0.04),
+      q(side * 0.2 * nose, L.noseBase + 0.07),
       q(side * 0.04, L.noseBase + 0.02),
     ])
     ctx.fill()
   }
   ctx.fillStyle = css(shade(skin, 0.5))
   for (const side of [1, -1]) {
-    ovalPath(ctx, q(side * 0.11, L.noseBase + 0.02), headR * 0.045, headR * 0.03, side * 0.3)
+    ovalPath(ctx, q(side * 0.11 * nose, L.noseBase + 0.02), headR * 0.045 * nose, headR * 0.03, side * 0.3)
     ctx.fill()
   }
 
   // --- mouth, centred and ALWAYS visible. Three of five heroes had none: the
   // beard swallowed it.
-  const mw = L.mouthHalfW
+  const mw = L.mouthHalfW * (plan.identity?.mouth ?? 1)
   ctx.fillStyle = css(shade(skin, 0.24))
   smoothClosedPath(ctx, [
     q(-mw, L.mouthY - 0.02),

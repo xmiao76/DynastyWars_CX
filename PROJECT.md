@@ -100,7 +100,7 @@ loop stays inert.
 
 ## Non-goals
 
-- No Capcom copyrighted assets: no original sprites, music, sound effects, or ROM data. All art and audio is original and programmatically generated.
+- No Capcom copyrighted assets: no original sprites, music, sound effects, or ROM data. Art and audio are original: five hero portraits are original generated paintings; gameplay art and audio are programmatically rendered.
 - No backend, server code, accounts, or online multiplayer.
 - No deployment automation: deploying to Cloudflare is done manually by the owner.
 - Keyboard, gamepad and touch are all supported (ENH-1, ENH-2). On-screen

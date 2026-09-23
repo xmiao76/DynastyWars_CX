@@ -1,5 +1,11 @@
 import type Phaser from 'phaser'
 
+/** Fit a portrait without changing the person's facial proportions. */
+export function fitPortrait(image: Phaser.GameObjects.Image, width: number, height: number): void {
+  const scale = Math.min(width / image.frame.width, height / image.frame.height)
+  image.setScale(scale)
+}
+
 /**
  * Destroy every object a scene has on its display list.
  *

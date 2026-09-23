@@ -12,6 +12,7 @@ import {
 } from '../art/registry'
 import type { PoseName } from '../art/poses'
 import { RENDER_SCALE } from '../render'
+import { isPaintedHero, PAINTED_PORTRAIT_SIZE } from '../art/hero-portraits'
 
 /**
  * Texture generation from the art engine (art/registry.ts) and
@@ -143,15 +144,27 @@ export function portraitKeyFor(kind: string): string {
 export function ensurePortraitTextures(scene: Phaser.Scene, kinds: string[]): void {
   for (const kind of kinds) {
     const key = portraitKeyFor(kind)
-    if (scene.textures.exists(key)) continue
-    const canvas = document.createElement('canvas')
-    canvas.width = PORTRAIT_TEXTURE.width
-    canvas.height = PORTRAIT_TEXTURE.height
-    const ctx = canvas.getContext('2d')
-    if (!ctx) continue
-    if (!drawKindPortrait(ctx, kind, PORTRAIT_SCALE)) continue
-    scene.textures.addCanvas(key, canvas)
+    if (!scene.textures.exists(key)) {
+      const canvas = document.createElement('canvas')
+      canvas.width = PORTRAIT_TEXTURE.width
+      canvas.height = PORTRAIT_TEXTURE.height
+      const ctx = canvas.getContext('2d')
+      if (!ctx) continue
+      if (!drawKindPortrait(ctx, kind, PORTRAIT_SCALE)) continue
+      scene.textures.addCanvas(key, canvas)
+    }
+    const texture = scene.textures.get(key)
+    if (isPaintedHero(kind) && texture.get().width === PAINTED_PORTRAIT_SIZE.width && !texture.has('face')) {
+      // The fuller bust belongs in the large panel. Small plates need a head
+      // crop so the face does not shrink to a few pixels. This keeps the full
+      // headgear, preserves 9:10 proportions and uses the same painted asset.
+      texture.add('face', 0, 104, 28, 252, 280)
+    }
   }
+}
+
+export function portraitFrameFor(scene: Phaser.Scene, kind: string): string | undefined {
+  return scene.textures.get(portraitKeyFor(kind)).has('face') ? 'face' : undefined
 }
 
 /** Rasterize one art-engine pose at device density. */

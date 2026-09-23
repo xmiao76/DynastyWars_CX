@@ -8,12 +8,14 @@ import {
   ensurePortraitTextures,
   paletteColorFor,
   portraitKeyFor,
+  portraitFrameFor,
 } from '../adapters/sprites'
 import { watchConfirmButton } from '../adapters/gamepad'
 import { hasTouch } from '../adapters/touch'
 import { consumePendingStart, type BridgeState } from '../debug/bridge'
 import { addVignette, drawSlab } from '../ui/panels'
 import { useLogicalViewport } from '../ui/viewport'
+import { fitPortrait } from '../ui/display'
 
 /**
  * Character select: the five Shu generals side by side, arcade order.
@@ -81,7 +83,7 @@ export class SelectScene extends Phaser.Scene {
     // palette rectangles here, which is why the art gate had to be taught to
     // ask whether the five were "palette swaps" in the first place.
     this.heroArt = this.add.image(62, 62, portraitKeyFor(CHARACTER_ORDER[0] ?? 'guanyu')).setOrigin(0.5, 0)
-    this.heroArt.setDisplaySize(68, 76)
+    fitPortrait(this.heroArt, 68, 76)
     this.heroNameEn = this.add
       .text(62, 146, '', { fontFamily: 'sans-serif', fontSize: '10px', fontStyle: 'bold', color: '#ffffff' })
       .setOrigin(0.5)
@@ -103,7 +105,7 @@ export class SelectScene extends Phaser.Scene {
         .setStrokeStyle(1, 0x9ab0c0, 0.5)
       const portraitKey = portraitKeyFor(charId)
       if (this.textures.exists(portraitKey)) {
-        this.add.image(x, 100, portraitKey).setDisplaySize(44, 48)
+        fitPortrait(this.add.image(x, 100, portraitKey, portraitFrameFor(this, charId)), 44, 48)
       }
       this.add
         .text(x, 134, character.nameEn, { fontFamily: 'sans-serif', fontSize: '8px', color: '#ffffff' })
@@ -171,7 +173,10 @@ export class SelectScene extends Phaser.Scene {
   private showHero(charId: string): void {
     const character = characterById(charId)
     const key = portraitKeyFor(charId)
-    if (this.textures.exists(key)) this.heroArt.setTexture(key).setDisplaySize(68, 76)
+    if (this.textures.exists(key)) {
+      this.heroArt.setTexture(key)
+      fitPortrait(this.heroArt, 68, 76)
+    }
     this.heroNameEn.setText(character.nameEn)
     this.heroNameZh.setText(character.nameZh)
     const all = CHARACTER_ORDER.map((id) => characterById(id))

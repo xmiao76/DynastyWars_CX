@@ -65,6 +65,8 @@ export interface FaceShape {
 }
 
 export const FACES: Record<FaceKind, FaceShape> = {
+  // Wei Yan: chapter 53's bright open gaze, independent of the severe enemy face.
+  resolute: { browAngle: -0.2, browWeight: 1.2, browLength: 1.12, eyeW: 1.14, eyeH: 1.1, eyeTilt: -0.04, eyeAspect: 2.1, browArch: 0.06 },
   plain: { browAngle: 0, browWeight: 1, browLength: 1, eyeW: 1, eyeH: 1, eyeTilt: 0, eyeAspect: 2.2, browArch: 0.06 },
   // 丹凤眼 and 卧蚕眉 - Guan Yu. The eyes long, narrow and slanted; the brows
   // "reclining silkworms", which means THICK and gently curved. The brow

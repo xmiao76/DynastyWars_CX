@@ -12,6 +12,22 @@ and scanning a long tail of finished work costs something each time.
 
 Add future enhancement tasks below this heading.
 
+### ART-16 - Naturalistic, legend-faithful hero faces
+
+- Status: DONE
+- Requirement: implement the owner's approved docs/HERO_FACE_PLAN.md for all
+  five playable heroes, using original painted portraits and matching game faces.
+- Acceptance criteria:
+  - [x] Five individual identities follow the cited novel descriptions.
+  - [x] Original painted portraits load in select/HUD with natural proportions.
+  - [x] Build-owned asset URLs, missing/corrupt image fallback and stale-manifest protection work.
+  - [x] Gameplay and fallback faces share individual skull/jaw/nose/age cues.
+  - [x] Fresh before/after sheets and desktop/phone captures reviewed at display size.
+  - [x] Shared cast pose/facing, face clearance, weapon, scale and parity checks pass.
+  - [x] Lint, typecheck, unit, e2e, vision, signal and prodbuild pass.
+- Scope: faces, portrait assets/loading, supporting tests and evidence. Preserve
+  combat/world geometry and ART-15 weapons. No push or deployment.
+
 ### ART-15 - Legend-faithful silhouettes for all five heroes
 
 - Status: DONE
@@ -1256,53 +1272,3 @@ Add future enhancement tasks below this heading.
   - No change to `e2e/game.spec.ts`. The line I originally accused is fine, and
     changing it would have been a fix aimed at the wrong thing.
   - No retries. A retry would hide exactly this kind of finding.
-
-### FIX-5 - Rotating the phone leaves the canvas at the old orientation's size
-
-- Status: DONE
-- Requirement:
-  Turn the handset and the game does not re-fit. Measured on a Pixel 7 profile
-  with a real device-metrics rotation (CDP `setDeviceMetricsOverride` with
-  `screenOrientation`, which is what Chrome sends a page when the phone turns):
-
-      portrait          win 412x839   #game 412x839   canvas 412x232   correct
-      rotated landscape win 915x412   #game 915x412   canvas 412x232   STALE
-      rotated back      win 492x1093                  canvas 732x412   STALE, 4
-                        of the 7 control zones off screen
-
-  The second rotation is the damaging one: a canvas still sized for landscape
-  inside a portrait viewport overflows, and the overflow is what drags the
-  reported viewport out to 492x1093 in the first place.
-
-  Cause is an ordering bug in Phaser's own ScaleManager, and the evidence is
-  unambiguous: after the rotation `scale.parentSize` is CORRECT at 915x412
-  while `scale.displaySize` is still 412x232, and calling `scale.refresh()` by
-  hand immediately produces 732x412. `listeners.windowResize` calls
-  `updateBounds()` and THEN sets `dirty`; `step()` reacts to `dirty` by calling
-  `getParentBounds()` again, which now finds the recorded bounds already equal,
-  returns false, and so never calls `refresh()`. The bounds get recorded
-  without the canvas being refitted.
-- Evidence limits, stated plainly: this is reproduced under Chromium device
-  emulation, which is the closest thing available here to a handset. A plain
-  DESKTOP window resize is unaffected - measured across 1200x800, 800x600,
-  1600x500 and 640x480, every one refits exactly - so this is specific to the
-  mobile path.
-- Acceptance criteria:
-  - [x] `resize`, `orientationchange` and `screen.orientation`'s own change
-        event all call `game.scale.refresh()`, deferred one frame so it reads
-        settled layout instead of mid-reflow
-  - [x] After: rotated landscape 732x412 against an expected 732x412, rotated
-        back 412x232 against 412x232, no control off screen in either. The
-        reported viewport on the way back is now a clean 412x915 rather than
-        492x1093, because nothing overflows to drag it out any more
-  - [x] Desktop resize re-measured at 1200x800, 800x600, 1600x500, 640x480 and
-        back: every one still exact, so the path that already worked is
-        undisturbed
-  - [x] Proven able to fail by removing the listeners: "landscape: the canvas
-        kept the previous orientation's size - viewport 915x412, canvas
-        412x232, expected 732x412"
-  - [x] lint, typecheck, 142 unit, 43 e2e, vision 5/5, prodbuild 3/3,
-        signal 13/13, build
-- Non-goals:
-  - No patching of Phaser and no change to the scale mode. One refresh on the
-    events that matter is the whole fix.

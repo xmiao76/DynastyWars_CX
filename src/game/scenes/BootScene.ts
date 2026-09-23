@@ -1,5 +1,6 @@
 import Phaser from 'phaser'
 import { RENDER_SCALE } from '../render'
+import { HERO_PORTRAITS, isPaintedHero } from '../art/hero-portraits'
 
 interface ArtManifest {
   sprites?: Record<string, string[]>
@@ -7,12 +8,9 @@ interface ArtManifest {
 }
 
 /**
- * Boot scene: preloads baked art in the background but never blocks the app.
- * The manifest JSON is loaded in the preload phase (safe even if this scene is
- * later shut down); the image batch is queued here and started here. It only
- * transitions to title AFTER every batched image has completed or errored, so
- * the loader stays alive while it works. Any missing texture still gets the
- * pixel fallback in GameScene/SelectScene.
+ * Boot loads this build's painted portraits and any explicitly enabled legacy
+ * art. Enter title after the batch completes or errors; missing portraits get
+ * the procedural fallback in SelectScene/HudScene.
  */
 /** Bake a small FX texture at device density. */
 function bake(
@@ -52,7 +50,7 @@ export class BootScene extends Phaser.Scene {
     // in the same family as ?autopilot=1; nothing in normal play sets it.
     const forced = new URLSearchParams(window.location.search).get('bakedart') === '1'
     if (!__HAS_BAKED_ART__ && !forced) {
-      this.scene.start('title')
+      this.startPreload(null)
       return
     }
     // Plain fetch, not this.load.json: a missing manifest is answered with an
@@ -73,18 +71,25 @@ export class BootScene extends Phaser.Scene {
   }
 
   private startPreload(manifest: ArtManifest | null): void {
-    const toLoad: Array<[string, string]> = []
+    const toLoad: Array<[string, string]> = Object.entries(HERO_PORTRAITS)
+      .map(([kind, url]) => [`portrait:${kind}`, url])
     if (manifest) {
       for (const [kind, poses] of Object.entries(manifest.sprites ?? {})) {
         for (const pose of poses) toLoad.push([`entity:${kind}:${pose}`, `assets/sprites/${kind}/${pose}.png`])
       }
-      for (const charId of manifest.portraits ?? []) toLoad.push([`portrait:${charId}`, `assets/portraits/${charId}.png`])
+      for (const charId of manifest.portraits ?? []) {
+        // A legacy manifest must never override a build-owned hero identity,
+        // including when that hero's image failed and needs its fallback.
+        if (!isPaintedHero(charId)) toLoad.push([`portrait:${charId}`, `assets/portraits/${charId}.png`])
+      }
     }
     if (toLoad.length === 0) {
       this.scene.start('title')
       return
     }
-    for (const [key, url] of toLoad) this.load.image(key, url)
+    for (const [key, url] of toLoad) {
+      if (!this.textures.exists(key)) this.load.image(key, url, { responseType: 'blob', timeout: 8000 })
+    }
     this.load.once('complete', () => this.scene.start('title'))
     this.load.start()
   }

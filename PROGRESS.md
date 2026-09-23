@@ -22,6 +22,73 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-22 23:43 - ART-16 (implementation attempt 1)
+
+- Status before: owner approved painted portraits and matching gameplay faces;
+  implementation resumed across service-interrupted turns as one iteration.
+- Work completed: five original 432x480 transparent paintings (1,512,244 bytes),
+  identity-specific skull/jaw/nose/skin/beard/age cues, proportional selection
+  and HUD face frames, build-owned asset loading and per-hero fallback. Added
+  prompts/provenance, repeatable asset preparation and browser capture scripts.
+  Combat geometry and ART-15 weapon shapes remain unchanged.
+- Verification: lint and typecheck passed; unit 181/181; e2e 48/48;
+  vision 5/5 (202 sprites, 34 weapon reaches, 68 retracts, both negative
+  controls, HUD and seven-screen Canvas/WebGL parity); prodbuild 5/5 including
+  build and exact opaque face samples against all five hashed image assets.
+  Signal 13/13, including the nine-stage campaign, with no invariant violations
+  or page errors. Vision findings.jsonl is empty. No thresholds were relaxed.
+- Test-host finding: ordinary Playwright suites stalled at "Terminating the
+  WebServer" after all tests passed. Its Windows cleanup uses taskkill /T;
+  stopping only each verified, suite-owned Vite PID let the runner complete
+  with exit 0. The first incomplete e2e run was interrupted and fully rerun.
+- 429 diagnosis: six recorded Codex task failures reported HTTP 429; the latest
+  explicitly occurred during remote conversation compaction. The available
+  error events omit provider response body, Retry-After and quota subtype, so
+  the precise upstream trigger cannot be established. Codex usage reported
+  ordinary usage allowed, no spend-control block and 62% weekly remaining.
+  This is separate from the game and Windows test-server shutdown. Continued
+  local work with small requests; did not alter credentials or evade limits.
+  Recovery reference: https://developers.openai.com/api/docs/guides/rate-limits
+- Visual evidence: artifacts/face-review/*{before,after}.png; color/grayscale,
+  live selection, HUD and gameplay on desktop and both phone orientations.
+  Five distinct anatomies remain legible at display size. Gameplay deliberately
+  remains simplified. artifacts/weapon-review/*faces-after.png covers all five
+  heroes, eleven poses and both facings; shared-cast probe found no face overlap.
+- Files changed: hero art/assets, loader, selection/HUD sizing, supporting
+  unit/browser/production checks and scripts, PROJECT.md and hero-face docs.
+- Status after: ART-16 DONE. Old finished queue/history entries archived under
+  size limits. DIFF-1 remains BLOCKED on its separate owner decision.
+- Local commit unavailable: git add could not create .git/index.lock because
+  repository metadata is read-only in this sandbox. Permissions left unchanged.
+- Next action: owner visual/play review. No push or deployment occurred.
+
+### 2026-09-22 20:42 - HERO-FACE-PLAN (planning attempt 1)
+
+- Status before: owner requested a plan for natural, legend-faithful faces;
+  selected naturalistic painted portraits with matching simplified game faces.
+- Work completed: documented the five-hero redesign and implementation phases
+  in docs/HERO_FACE_PLAN.md. No implementation or queue selection was performed.
+- Evidence: portrait.ts shares skull/nose/mouth geometry; figures.ts gives
+  Wei Yan a sallow tone despite chapter 53's date-red face and bright eyes;
+  Zhao Yun lacks chapter 7's individual broad face/full chin. References are
+  linked in the plan, with textual traits separated from artistic choices.
+- Visual review: artifacts/vision/select.png (September 20) shows the current
+  mask-like shared anatomy. artifacts/look/facesheet.png is an older replaced
+  three-quarter design and must not become the new baseline.
+- Integration findings: BootScene and existing portrait keys support loaded
+  images, but the old bake script shrinks them to 42x54. Plan uses imported,
+  content-hashed portrait URLs and preserves stale-manifest protection.
+- Files changed: docs/HERO_FACE_PLAN.md, PROGRESS.md.
+- Verification: source/saved-image review, primary-text lookup and document
+  diff checks only. No game tests or fresh browser captures run this turn.
+- Result: planning complete; the game and TASKS.md remain unchanged.
+- Local commit unavailable: git add could not create .git/index.lock because
+  repository metadata is read-only in this sandbox; permissions left unchanged.
+- Remaining work: implement proposed ART-16 and meet its visual and production
+  acceptance criteria; existing DIFF-1 remains BLOCKED on its separate decision.
+- Next action: capture a fresh baseline and produce the five original painted
+  identities following docs/HERO_FACE_PLAN.md when implementation begins.
+
 ### 2026-09-20 18:44 - PRODUCER PASS (post-ART-15 signals + frame sweep)
 
 - Status before: queue holds only DIFF-1 (BLOCKED on an owner decision) + 20
@@ -426,34 +493,3 @@ history slowly crowds out the work it is supposed to support.
 - Status after: ART-10 DONE. Queue has only DIFF-1 BLOCKED.
 - Remaining work or blocker: DIFF-1 needs a person. Nothing else is ready.
 - Next recommended task: none exists.
-
-### 2026-09-19 14:25 - PRODUCER PASS (verifying ART-9 where I had not looked)
-
-- Status before: ART-9 rewrote the portrait system wholesale and ART-8 moved
-  the walk poses. Two verification gaps left over from that: I had eyeballed
-  only 7 of the 17 figure kinds, and had not looked at the new portraits on a
-  phone at all - a surface this project has had four separate defects on
-  (FIX-3, FIX-4, FIX-5 and the landscape crop).
-- Swept all 17 figure kinds as portraits. NO DEFECT: every one renders, Xiahou
-  Dun keeps one good eye beside his socket, the crown kinds (Cao Cao, Lu Bu)
-  draw correctly, and the three grunts read as plain uniformed troops - which
-  is ART-2's deliberate design rather than an oversight.
-  `artifacts/look/art9-cast.png`.
-- Swept both phone orientations under Pixel 7 emulation. NO DEFECT: portrait
-  canvas 412x232, landscape 732x412, no page errors in either, and all five
-  faces stay readable and distinguishable at the ~58px the select panel gets
-  there. `artifacts/look/phone-select-{portrait,landscape}.png`.
-- Recorded because the whole series keeps turning on "judged it bigger than the
-  game shows it", and a frontal face with soft shading had not been checked at
-  the smallest size it ships at.
-- Files changed: `PROGRESS.md`.
-- Verification run: the sweeps themselves. No code touched, so the tree is
-  unchanged from e1558ee where all eight suites were green.
-- Result: no defect. The face work holds at every size and on every device the
-  game runs on.
-- Status after: n/a - producer pass.
-- Remaining work or blocker: DIFF-1 is the ONLY item left in the queue and it
-  is blocked on an owner design decision, not on anything measurable. The live
-  build is behind by the owner's manual deploy, and `node_modules.stuck/` still
-  needs deleting from Windows.
-- Next recommended task: none exists. DIFF-1 needs a person.
