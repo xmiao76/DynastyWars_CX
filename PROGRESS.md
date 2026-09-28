@@ -22,6 +22,67 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-28 01:44 - PRODUCER PASS (frame sweep of fresh screens)
+
+- Status before: queue holds only DIFF-1 (BLOCKED on an owner decision) + 20
+  DONE. Both signals ran green 10 minutes earlier on this same tree
+  (13/13 logic, 5/5 visual, empty findings), so re-running the identical
+  suites could add no information; this pass judges the fresh captures
+  directly instead, per the eval-loop's standing guidance for repeat IDLEs.
+- Frame sweep, all 9 judged by eye from the 01:31-01:34 captures: title
+  lineup with controls, painted five-hero select, idle, both combats (spear
+  and serpent spear read in situ with tassels), night boss scene, stage
+  clear, game over, game complete. NO DEFECT: no clipping, no weapon over
+  a face, HUD/portrait/bars all legible, night palette coherent. The 0
+  score / 0.0s time on the result screen is the capture harness's synthetic
+  state, not a game bug; real scoring is covered by self-play marathons.
+- Housekeeping: git log shows ART-16 (bd32785) and the visual-review plan
+  (0ea2fe5) are now committed, so the earlier no-restore-point risk is
+  resolved. Only this log entry was pending; committed below.
+- Proposals: none. No scratch file written; TASKS.md untouched.
+- Files changed: `PROGRESS.md`.
+- Result: IDLE - NO NEW FINDINGS. No code touched.
+- Status after: n/a - producer pass.
+- Remaining work or blocker: DIFF-1 BLOCKED on an owner design decision;
+  LOOP-UI plan pending owner filing decision. Standing owner items unchanged
+  (visual/play test, deploy).
+- Next recommended task: none available without the owner.
+
+### 2026-09-28 01:40 - PRODUCER PASS (post-ART-16 signals)
+
+- Status before: queue holds only DIFF-1 (BLOCKED on an owner decision) + 20
+  DONE. ART-16 done with all suites green; its changes remain uncommitted
+  because repository metadata is read-only in this sandbox.
+- LOGIC signal: `npm run signal` 13/13 green, zero invariant violations and
+  zero page errors across idle, co-op, seeds, weapon, perf and all five
+  marathons (zhaoyun 9-stage campaign continues 0,0,2,1,1,0,1,2,2 -
+  DIFF-1's standing shape, not a new finding). No regression.
+- VISUAL signal: `npm run vision` 5/5 green. All 9 screens pass at the same
+  levels as the ART-16 snapshot (static screens byte-identical; combat/idle
+  colorRichness within run-to-run jitter). Sprite gate 202/202, weapons
+  34/34, retracts 68/68, renderer parity clean on all 7 screens, both
+  negative controls still failing correctly, HUD 1/1. `findings.jsonl`
+  empty (0 bytes, fresh timestamp). No `UX_REVIEW.md` note on file.
+- Proposals: none. No scratch file written; TASKS.md untouched.
+- Not filed: LOOP-UI-1 through LOOP-UI-4 from docs/LOOP_VISUAL_REVIEW_PLAN.md
+  are framework tasks from a planning document, not findings from either
+  signal, so this producer pass does not insert them. They await the owner's
+  go-ahead to file as TODO work.
+- Test-host note: the Windows webserver-teardown stall recurred after both
+  suites (all tests passed, runner hung at shutdown). Stopped only each
+  verified suite-owned Vite PID; both suites then exited 0. No thresholds
+  touched.
+- Files changed: `PROGRESS.md`.
+- Local commit unavailable: git could not create .git/index.lock because
+  repository metadata is read-only in this sandbox. Permissions left unchanged.
+- Result: IDLE - NO NEW FINDINGS. No code touched.
+- Status after: n/a - producer pass.
+- Remaining work or blocker: DIFF-1 BLOCKED on an owner design decision;
+  LOOP-UI plan pending owner filing decision; ART-16 + this entry uncommitted
+  (sandbox .git read-only). Standing owner items unchanged (visual/play
+  test, deploy).
+- Next recommended task: none available without the owner.
+
 ### 2026-09-28 01:03 - LOOP-VISUAL-PLAN (planning attempt 1)
 
 - Status before: owner requested /plan for a more thorough loop engineering
