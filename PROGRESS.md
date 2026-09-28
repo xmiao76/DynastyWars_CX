@@ -22,6 +22,29 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-28 05:35 - PRODUCER PASS (retest packaging + phone probe)
+- Status before: anatomy batch DONE and committed; queue holds only DIFF-1
+ (BLOCKED) + 20 DONE. Tree clean, no owner commits or UX notes since.
+- Signals: not re-run. Game code is byte-identical to the ART-20 green gates
+ (13/13 logic, 5/5 visual, empty findings) from 30 minutes prior; per the
+ eval-loop's repeat-IDLE guidance this pass probes a new axis instead.
+- New probe: fresh desktop/phone-portrait/phone-landscape captures with the
+ repaired art (face-review art20). Judged: HUD portraits crisp, new faces
+ and gripping hands read at phone scale, touch controls on-screen in both
+ orientations, no overflow or page errors. NO DEFECT.
+- Owner feedback status: OWNER-20260928-FACES/JOINTS are model-resolved
+ through ART-17..20 with matched before/after evidence linked below. Owner
+ acceptance still requires actual owner retest; nothing here simulates it.
+ Evidence: artifacts/art17-compare, artifacts/joint-review/*before+after,
+ artifacts/gameface-review/*before+after+art20, artifacts/face-review/*art20.
+- Proposals: none. TASKS.md untouched.
+- Files changed: PROGRESS.md.
+- Result: IDLE - NO NEW FINDINGS. Model verdict: READY FOR OWNER RETEST.
+- Status after: n/a - producer pass.
+- Remaining work or blocker: DIFF-1 BLOCKED; LOOP-UI framework awaits owner
+ filing decision; owner retest of faces/joints pending.
+- Next recommended task: none available without the owner.
+
 ### 2026-09-28 05:05 - ART-20 (attempt 1)
 - Status before: last TODO of the anatomy batch; OWNER-20260928-FACES identity half.
 - Audit: extended gameface-review to all 9 bosses (17-kind sheet, idle/attack
