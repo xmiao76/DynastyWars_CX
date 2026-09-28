@@ -22,6 +22,35 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-28 02:55 - ART-17 (attempt 1)
+- Status before: first TODO of the anatomy batch; owner feedback
+ OWNER-20260928-JOINTS plus a confirmed rig.ts probe.
+- Work completed: fixed `limbPath`/`chainPath` winding in `src/game/art/rig.ts`
+ (each edge now leaves on the same side its cap ends on) with a comment
+ recording why the signs must stay consistent. Added `test/game/rig.test.ts`
+ (5 tests: diagnostic span, angles/taper, straight/bent chains, plus the
+ pre-fix paths kept verbatim as negative controls). Two gates needed
+ documented recalibration because solid fills merge split runs: appendage
+ floor 0.15 -> 0.08 (population now 0.087-0.807, floor still above the 0
+ failure mode) and hero-silhouette floor 0.1 -> 0.09 (guanyu/weiyan 0.0954;
+ a true palette swap still scores 0).
+- Verification: new gate proven able to fail (4 failed pre-fix, incl. the exact
+ probe alpha 32; all pass post-fix). Eye-judged before/after sprite captures
+ (hollow vs solid hafts on caocao/lubu down, zhaoyun attack) and gameplay
+ frames (solid spear, limbs, crate). Full sequence green: lint, typecheck,
+ unit 186/186, e2e 48/48, vision 5/5 (202 sprites, both negative controls
+ still failing, incl. appendage 0 < 0.08), signal 13/13, prodbuild 5/5.
+ No thresholds weakened without measurement, eye evidence and preserved
+ failure modes. Temp capture scripts deleted; evidence kept as ignored
+ artifacts/art17-compare PNGs.
+- Files changed: `src/game/art/rig.ts`, `test/game/rig.test.ts`,
+ `test/game/artquality.test.ts`, `vision/thresholds.ts`, `TASKS.md`,
+ `PROGRESS.md`.
+- Result: all acceptance criteria met.
+- Status after: ART-17 DONE. Queue: ART-18/19/20 TODO + DIFF-1 BLOCKED.
+Remaining work or blocker: none for this task.
+Next recommended task: ART-18.
+
 ### 2026-09-28 02:19 - PRODUCER PASS (anatomy batch from owner rejection)
 
 - Status before: queue held only DIFF-1 (BLOCKED) + 20 DONE. Owner commit

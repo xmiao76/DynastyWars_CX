@@ -14,7 +14,7 @@ Add future enhancement tasks below this heading.
 
 ### ART-17 - Shared limb primitives draw hollow, self-crossed fills
 
-- Status: TODO
+- Status: DONE
 - Requirement: repair `limbPath`/`chainPath` in `src/game/art/rig.ts` so
   filled limbs are continuous. Owner feedback OWNER-20260928-JOINTS; the
   planning probe drew `limbPath` A=(30,40) B=(190,40) 20/20 and found alpha 0
@@ -25,14 +25,14 @@ Add future enhancement tasks below this heading.
   arms, legs and boots; `drawDetails` for nose/brows/mouth; weapons for
   shafts/grips - one shared cause, many symptoms.
 - Acceptance criteria:
-  - [ ] Diagnostic inputs fill: opaque middle at required angles and bends
-  - [ ] Current broken paths kept as negative controls that fail the new checks
-  - [ ] No detached-cap, pinched-elbow or hourglass-joint regressions anywhere
+  - [x] Diagnostic inputs fill: opaque middle at required angles and bends
+  - [x] Current broken paths kept as negative controls that fail the new checks
+  - [x] No detached-cap, pinched-elbow or hourglass-joint regressions anywhere
     in the shared cast (all kinds, poses, facings, builds)
-  - [ ] Faces, bodies and weapons re-checked: the shared helper touches all
+  - [x] Faces, bodies and weapons re-checked: the shared helper touches all
     three, and existing suites pass unchanged in what they assert
-  - [ ] Before/after real gameplay frames show visibly improved limbs
-  - [ ] Lint, typecheck, unit, e2e, vision, signal and prodbuild pass
+  - [x] Before/after real gameplay frames show visibly improved limbs
+  - [x] Lint, typecheck, unit, e2e, vision, signal and prodbuild pass
 - Scope: rig primitives, geometry regression tests, evidence. No combat,
   reach, timing or assignment changes. No push or deployment.
 

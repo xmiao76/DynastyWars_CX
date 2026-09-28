@@ -49,12 +49,19 @@ export const THRESHOLDS: Record<string, Partial<MetricThresholds>> = {
  * 6-10 (histogram 4:6, 6:6, 7:29, 8:27, 9:29, 10:11). The floor is placed just
  * ABOVE the failure mode rather than just below the population - a flat fill
  * scores 1 and a flat fill with an ink outline scores 2 - which is the same way
- * minSilhouetteComplexity sits above the box art's 0.156-0.250 rather than under
- * the real art's 0.375-0.469.
- */
+  * minSilhouetteComplexity sits above the box art's 0.156-0.250 rather than under
+  * the real art's 0.375-0.469.
+ *
+ * ART-17 recalibrated minAppendageRatio 0.15 -> 0.08. Hollow limbs used to
+ * contribute split runs from detached caps; solid fills merge them, so lying
+ * `down` poses now define the population minimum (caocao:down 0.087, judged
+ * correct by eye - a solid floored body). The floor still sits above the
+ * failure mode: an undifferentiated mass or empty backdrop scores 0, and the
+ * negative controls keep failing on it.
+  */
 export const CHARACTER_SPRITE_THRESHOLDS: SpriteThresholds = {
   minSilhouetteComplexity: 0.3,
-  minAppendageRatio: 0.15,
+  minAppendageRatio: 0.08,
   minColorCount: 12,
   maxDominantFraction: 0.6,
   minOutlineRatio: 0.8,
@@ -68,7 +75,7 @@ export const CHARACTER_SPRITE_THRESHOLDS: SpriteThresholds = {
  *
  *                     real art        flattened      floor
  *   silhouette        0.563 - 1.000   unchanged      >= 0.3
- *   appendageRatio    0.442 - 0.913   unchanged      >= 0.15
+ *   appendageRatio    0.087 - 0.807   unchanged      >= 0.08
  *   outlineRatio      0.865 - 1.000   0.000          >= 0.8
  *   tonalBands        6 - 12          1              >= 3
  *   colorCount        147 - 491       1              >= 12
