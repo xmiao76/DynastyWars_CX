@@ -446,35 +446,6 @@ Next recommended task: ART-18.
 - Next recommended action: npm run dev at http://localhost:5174; inspect
   artifacts/weapon-review/weapon-shapes-after.png and the matching before image.
 
-### 2026-09-20 - MIGRATION-CX (owner-requested framework migration)
-
-- Status before: copied working snapshot from DynastyWars on 2026-09-20 at
-  approximately 12:17 America/Los_Angeles; ART-15 IN_PROGRESS, DIFF-1 BLOCKED.
-- Work completed: replaced the Claude framework with AGENTS.md, Codex project
-  configuration/rules, consumer/producer/continuation prompts, and a bounded
-  manual CLI runner with model/provider options and overlap protection.
-  Deployment remains owner-only through deploy.bat, fixed to dynasty-wars-cx
-  on production branch main. Isolated dev/test/production ports are 5174/5175/4320.
-- Preserved game source and unfinished queue from the copy snapshot. The source
-  loop remained active and changed afterward; no later edits were synchronized.
-  Two inherited temporary art probes received only a concrete context type and
-  output-directory creation so lint and a clean checkout work.
-- Verification: npm ci; lint and typecheck PASS; unit 165/165 (adjusted probes
-  also 2/2 on rerun); e2e 44/44; signal 13/13; vision 5/5 including renderer
-  parity and both negative controls; prodbuild 4/4 including the fresh build;
-  offline runner 15/15 and deployment script 8/8; script syntax and diff checks.
-- Result: copied project and Codex framework ready for owner local testing.
-  A local migration checkpoint is saved after this entry. No push, cloud
-  creation/deployment, scheduler activation, or real model iteration was run.
-- Limitation: Windows sandbox startup returned error 1058 in this host session.
-  Checks used approved host execution. Supervise the first real Codex run before
-  starting repeated unattended iterations; no sandbox bypass was introduced.
-- Status after: ART-15 remains IN_PROGRESS; DIFF-1 remains BLOCKED. Their task
-  content/status and the historical archives are preserved.
-- Next action: owner runs npm run dev and tests http://localhost:5174, then
-  uses FIRST_RUN_PROMPT.md or .codex/continue.md. See docs/MIGRATION.md and
-  docs/LOOP_ENGINEERING.md for provenance, provider setup and verification.
-
 ### 2026-09-19 15:10 - ART-10 (attempt 1) + a DIFF-1 finding
 
 - Status before: only DIFF-1 in the queue, blocked. Rather than make an unasked
