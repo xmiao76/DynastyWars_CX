@@ -22,6 +22,37 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-28 11:19 - LOOP-UI-1 (attempt 1)
+
+- Status before: owner authorized implementation of the approved visual-loop
+  plans; filed LOOP-UI-1..4 and selected only the first task for this iteration.
+- Work completed: visual standard and actionable finding/task template; versioned
+  catalog covers the current 17 humanoids, 11 poses, both facings, nine stages,
+  eight scenes, selection states, props/mount, devices and controls. Expands to
+  1,624 cases / 30,092 criterion-side observations (coverage required, NOT reviewed).
+- Added portable schemas, strict semantic validators, independently discovered
+  inventory drift checks, per-link near/far observations, linked face/body crop
+  requirements, timed-motion evidence and freshness/reference consistency checks.
+  Missing/uninspected evidence, stale fingerprints, low-scored passes and partial
+  audits cannot pass the contract. Schema validity does not prove visual quality.
+- Owner face/joint reports persist in quality/ui/findings.json with ART-17..20
+  repair links; formal new-contract review and owner acceptance remain pending.
+  State honestly records capture/routing/calibration pending and audit not-started.
+- Files changed: quality/ui, test/quality, standards/templates and integration
+  docs, package/lockfile (Ajv), tsconfig, queue/progress and bounded archives.
+- Verification run: lint PASS; typecheck PASS; unit 224/224 PASS including 35
+  positive/negative contract tests; offline runner 15/15 PASS; diff whitespace
+  check PASS. New tests reject dropped coverage and individual joints, stale or
+  unverified artifacts, crop-only review, still-only motion and false acceptance.
+- Browser/e2e/vision/signal/prodbuild not rerun: this task changes contracts and
+  documentation, not game art, UI, simulation or the active runner. Previous
+  game-gate evidence remains historical; no new screenshot approval is claimed.
+- Result: LOOP-UI-1 complete. Local checkpoint prepared after verification.
+- Status after: LOOP-UI-1 DONE; LOOP-UI-2..4 TODO; DIFF-1 stays BLOCKED.
+- Remaining work: actual fresh captures/manifests, sequential reviewer routing,
+  calibration and full audit remain required before the new workflow is active.
+- Next recommended task: LOOP-UI-2. No loop, scheduler, push or deployment started.
+
 ### 2026-09-28 10:33 - PRODUCER PASS (quiet hour)
 - Status before: only DIFF-1 BLOCKED + 20 DONE; tree clean, no owner input.
 - Signals stand green from ART-20; all cheap probe axes already covered.
@@ -413,36 +444,6 @@ Next recommended task: ART-18.
   acceptance criteria; existing DIFF-1 remains BLOCKED on its separate decision.
 - Next action: capture a fresh baseline and produce the five original painted
   identities following docs/HERO_FACE_PLAN.md when implementation begins.
-
-### 2026-09-20 18:44 - PRODUCER PASS (post-ART-15 signals + frame sweep)
-
-- Status before: queue holds only DIFF-1 (BLOCKED on an owner decision) + 20
-  DONE. ART-15 committed and green.
-- LOGIC signal: `npm run signal` 13/13 green, zero invariant violations and
-  zero page errors across idle, co-op, seeds, weapon, perf and all five
-  marathons. No regression. The zhaoyun 9-stage marathon (continues
-  0,0,2,1,1,0,1,2,2) reproduces DIFF-1's standing shape, which is the known
-  blocked item, not a new finding.
-- VISUAL signal: `npm run vision` 5/5 green. All 9 screens pass at the same
-  levels as the ART-15 snapshot (static screens byte-identical; combat/idle
-  colorRichness within run-to-run jitter, e.g. game_combat 1021->1038).
-  Sprite gate 202/202, weapons 34/34, retracts 68/68, renderer parity clean
-  on all 7 screens, both negative controls still failing correctly
-  (empty-backdrop on shape, flat silhouette on shading), HUD 1/1.
-  `findings.jsonl` empty (0 bytes). No UX_REVIEW.md note on file.
-- Frame sweep, all 9 judged by eye: title lineup, select portraits, idle,
-  both combats, boss night scene, result, game over, complete. NO DEFECT:
-  the five ART-15 weapons read in situ (crescent asymmetric, serpent
-  S-curved with hanging tassel, spear towering, dao broad, bow strung), no
-  clipping, no weapon over a face, no palette surprises.
-- Proposals: none. No scratch file written; TASKS.md untouched.
-- Files changed: `PROGRESS.md`.
-- Result: IDLE - NO NEW FINDINGS. No code touched; tree unchanged from
-  c2b3753 where every suite was green.
-- Status after: n/a - producer pass.
-- Remaining work or blocker: DIFF-1 BLOCKED on an owner design decision;
-  standing owner items unchanged (local visual/play test, deploy).
-- Next recommended task: none available without the owner.
 
 ### 2026-09-19 15:10 - ART-10 (attempt 1) + a DIFF-1 finding
 

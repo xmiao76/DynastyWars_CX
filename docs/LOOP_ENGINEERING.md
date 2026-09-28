@@ -5,6 +5,19 @@ retained from the source project. `AGENTS.md` is the durable instruction entry
 point; `.codex/loop.md` consumes tasks, and `.codex/eval-loop.md` produces tasks.
 `.codex/continue.md` selects exactly one of those modes from the current queue.
 
+## Visual review upgrade
+
+LOOP-UI-1 implements the standard, catalog, strict review contracts and durable
+owner feedback in `quality/ui/`. Run `npm run ui:contracts` for contract checks;
+see `docs/VISUAL_STANDARD.md` and `quality/ui/README.md`. Individual face and
+near/far joint observations cannot be replaced by an overall visual score.
+
+The live runner still has its existing consumer/producer behavior. LOOP-UI-2
+adds fresh capture/manifests, LOOP-UI-3 integrates the sequential reviewer and
+validated routing, and LOOP-UI-4 calibrates judgment and audits the game. These
+tasks are authorized in TASKS.md; continue one task per iteration. No new
+runner, timer or deployment is started by this upgrade.
+
 ## Start locally
 
 1. Use Node 20.19+ (a supported current LTS is recommended), npm and PowerShell 7.

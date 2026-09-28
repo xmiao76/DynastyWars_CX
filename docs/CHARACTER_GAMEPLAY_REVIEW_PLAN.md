@@ -1,9 +1,10 @@
 # Plan refinement: inspect people, connections and gameplay
 
-Status: proposed review protocol, 2026-09-28. This extends
-LOOP_VISUAL_REVIEW_PLAN.md. It is not yet wired into the live prompts or runner.
-The owner requested planning and explicitly rejected the current gameplay faces,
-body shapes and joint connections. No game fixes are made in this iteration.
+Status: approved protocol, 2026-09-28. LOOP-UI-1 implements its standard, catalog,
+review contracts and durable owner findings. Capture, live prompt/runner wiring
+and calibrated audit remain LOOP-UI-2..4. ART-17..20 have since repaired the
+historical defects discussed below; fresh formal review and owner retest remain
+pending. This document preserves planning evidence, not a verdict on today's art.
 
 ## Owner feedback is a required input
 

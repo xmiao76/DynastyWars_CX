@@ -26,6 +26,14 @@ Use only commands that actually exist in this repository.
 - Production-build gate: `npm run prodbuild`
 - Producer signal (logic): `npm run signal`
 - Producer signal (visual): `npm run vision`
+- Visual review contract checks: `npm run ui:contracts`
+
+The visual review foundation in `quality/ui/` adds a detailed coverage catalog,
+per-region observations and durable owner feedback. `npm run ui:contracts`
+checks these contracts; it does not capture or judge images. Fresh capture,
+reviewer routing and calibrated visual judgment are queued as LOOP-UI-2..4.
+See `docs/VISUAL_STANDARD.md`. Numerical visual-health gates remain necessary
+but cannot establish human-looking faces, connected anatomy or owner acceptance.
 
 `npm run prodbuild` drives the real `dist/` through `vite preview`. Every
 other suite drives the Vite DEV server, but `dist/` is what deploys, and the

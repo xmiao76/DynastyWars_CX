@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "findings": [
+    {
+      "id": "OWNER-20260928-FACES",
+      "source": "owner",
+      "status": "needs-review",
+      "summary": "Owner reports that heroes and NPCs do not resemble their intended character designs or believable human faces.",
+      "severity": "major",
+      "scope": {
+        "groups": [
+          "heroes",
+          "troops",
+          "bosses"
+        ],
+        "criteria": [
+          "face-human",
+          "identity",
+          "proportions",
+          "head-neck"
+        ]
+      },
+      "evidenceIds": [],
+      "relatedTaskIds": [
+        "ART-17",
+        "ART-19",
+        "ART-20",
+        "LOOP-UI-4"
+      ],
+      "rootCause": {
+        "status": "hypothesis",
+        "description": "Historical ART-17 primitive winding and ART-19 landmark/perspective repairs may address parts of the report. The current whole cast still needs formal review and owner retest.",
+        "codeLocations": [
+          "src/game/art/rig.ts",
+          "src/game/art/draw.ts",
+          "src/game/art/hero-identity.ts"
+        ]
+      },
+      "resolution": {
+        "model": "ART-19 and ART-20 recorded repaired geometry and a model review. These predate the new review contract and are not imported as a passing audit.",
+        "owner": "pending",
+        "ownerEvidence": null
+      },
+      "previousMiss": "The planning review found facial problems in saved gameplay frames after earlier producers had called the captures defect-free. Global metrics and portrait quality did not prove gameplay face quality.",
+      "nextAction": "LOOP-UI-4 must inspect fresh full gameplay frames and linked native face crops for all seventeen humanoids, judge face plausibility separately from identity, then present results for owner retest."
+    },
+    {
+      "id": "OWNER-20260928-JOINTS",
+      "source": "owner",
+      "status": "needs-review",
+      "summary": "Owner reports incorrect body shapes and torso-to-shoulder, shoulder-to-upper-arm, elbow, wrist, hand and weapon connections.",
+      "severity": "major",
+      "scope": {
+        "groups": [
+          "heroes",
+          "troops",
+          "bosses"
+        ],
+        "criteria": [
+          "proportions",
+          "head-neck",
+          "torso-shoulder",
+          "shoulder-upperarm",
+          "upperarm-forearm",
+          "forearm-hand",
+          "hand-weapon",
+          "hip-thigh",
+          "thigh-shin",
+          "ankle-foot",
+          "ground-contact",
+          "motion"
+        ]
+      },
+      "evidenceIds": [],
+      "relatedTaskIds": [
+        "ART-17",
+        "ART-18",
+        "ART-20",
+        "LOOP-UI-4"
+      ],
+      "rootCause": {
+        "status": "hypothesis",
+        "description": "ART-17 confirmed and repaired crossed limb fill paths; ART-18 added hand/grip structure. Those historical fixes do not establish current connection quality throughout normal movement.",
+        "codeLocations": [
+          "src/game/art/rig.ts",
+          "src/game/art/draw.ts",
+          "src/game/art/poses.ts"
+        ]
+      },
+      "resolution": {
+        "model": "ART-17 and ART-18 recorded successful repair checks and model inspection. Fresh per-link observations and movement evidence under the new contract are still pending.",
+        "owner": "pending",
+        "ownerEvidence": null
+      },
+      "previousMiss": "Previous automatic gates accepted structurally implausible limbs. Shared geometry measurements did not require reviewers to inspect every visible connection and grip.",
+      "nextAction": "LOOP-UI-4 must inspect both near and far anatomical chains across poses, facings and real action sequences, record occlusion as unresolved, and diagnose any remaining symptoms before filing repairs."
+    }
+  ]
+}
