@@ -4289,3 +4289,31 @@ lines. Never read during an iteration; consult only for deep history.
   owner items unchanged (look at the game, delete node_modules.stuck/, deploy).
 - Next recommended task: none available without the owner.
 
+
+### 2026-09-20 13:05 - PRODUCER PASS (the redrawn silhouettes in situ)
+
+- Status before: ART-14 committed and green. The plates were judged by eye and
+  the swing captures taken, but the vision frames had not been swept since the
+  silhouettes changed.
+- NO DEFECT:
+    boss_fight       Xu Chu's crescent now shows the 偃月 profile at boss scale -
+                     straight back edge, the back spike, the forward-swept
+                     point, red tassel at the socket. The one frame that proves
+                     the asymmetric silhouette reads at the size the game draws
+                     a boss, not just on a plate
+    title            all five heroes read: Guan Yu's asymmetric crescent,
+                     Zhang Fei's serpent undulating above his head, Zhao Yun's
+                     leaf, Huang Zhong's recurve, Wei Yan's broad dao
+    game_combat_zf   the serpent's S-curve is unmistakable in the running game,
+                     tassel hanging
+  No clipping at any frame edge, no weapon over a face, no palette surprises.
+- Files changed: `PROGRESS.md`.
+- Verification run: the sweep itself. No code touched; tree unchanged from
+  d28751c where every suite was green.
+- Result: no defect. The reference silhouettes hold at every size the frames
+  cover, including the boss scale no plate had shown them at.
+- Status after: n/a - producer pass. ART-14 remains DONE.
+- Remaining work or blocker: DIFF-1 BLOCKED on an owner decision; standing
+  owner items unchanged (look at the game, delete node_modules.stuck/, deploy).
+- Next recommended task: none available without the owner.
+
