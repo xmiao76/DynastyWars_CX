@@ -1,8 +1,11 @@
 # Plan: evidence-based visual review for loop engineering
 
-Status: proposed implementation plan, 2026-09-28. This planning iteration changes
-documentation only. The loop, game, tests and task queue retain their current
-behavior. Repository inspected at `bd32785`, with a clean working tree.
+Status: proposed implementation plan, revised 2026-09-28 after the owner's
+gameplay-face and joint-connection rejection. Planning changes documentation only;
+the live loop, game, tests and task queue retain their current behavior. Initial
+inspection was at `bd32785`; this revision inspected `7bdb84e` and saved gameplay
+captures plus a source-only geometry probe. See CHARACTER_GAMEPLAY_REVIEW_PLAN.md
+for the detailed mandatory review protocol and findings.
 
 ## Outcome and scope
 
@@ -15,9 +18,12 @@ the game looks polished.
 The first implementation upgrades the framework and performs an initial visual
 audit that produces the next task batch. Subsequent consumer iterations implement
 those game changes. Preserve the owner's established direction: original Three
-Kingdoms art, legend-faithful identities, naturalistic painted portraits and
-coherent simplified gameplay characters. Record these existing choices as the
-visual standard; do not silently make photorealistic gameplay a new requirement.
+Kingdoms art, legend-faithful identities and naturalistic painted portraits.
+The owner has explicitly rejected the current gameplay faces and joint shapes.
+Gameplay characters must read as plausible humans with connected anatomy and
+recognizable design identities at display size. Their current simplification and
+shared rig are implementation choices that may need revision. Record the desired
+art direction without grandfathering rejected artwork into an approved baseline.
 
 Retain one writer, bounded owner-started runs, three implementation attempts per
 task, local checkpoints, current permission boundaries and manual deployment.
@@ -38,6 +44,8 @@ blocked on its separate balance decision.
 | `scripts/weapon-review.mjs`, `scripts/face-review.mjs` | Useful detailed captures exist as separate manual scripts. | Reuse their capture methods in a common review pack. |
 | `scripts/run-loop.ps1` | The runner validates a final result line, but does not validate visual evidence or completeness. | Validate review records before accepting DONE or IDLE outcomes. |
 | Both files under `vision/` | Shared filenames are overwritten. One spec resets findings while another appends to them; report aggregation depends on execution order. | Give each run/spec distinct outputs and aggregate only after completion. |
+| Latest producer log versus owner feedback | A nine-frame sweep declared no defect, followed by owner rejection of faces and joints. | Track this as a visual-review false negative; unresolved feedback prevents another unqualified IDLE or visual approval. |
+| `src/game/art/rig.ts`, diagnostic raster | Straight `limbPath` has no opaque middle; `chainPath` pinches the filled limb. Shared primitives also draw face details. | Calibrate review with actual current defects and add meaningful primitive/topology regression checks during implementation. |
 
 Existing checks already cover many important cases: touch input and orientation,
 layout occlusion, portraits and fallback, sprite shape, weapon geometry, renderer
@@ -70,6 +78,13 @@ record genuinely unsupported combinations as not applicable with a reason.
 | World and composition | All nine stages and bosses, representative camera positions and edges, crowded combat, shadows/depth, backdrop readability, pickups and effects. |
 | Devices and output | Desktop 1280x720 and 960x540; phone 390x844 and 844x390 with touch; resize/orientation changes; actual WebGL rendering, Canvas parity, and a freshly built production sample. |
 | Fallbacks | Missing/corrupt portraits and available recovery states, using existing tests as scenario foundations. |
+
+Within every humanoid case, require separate face-humanity and design-fidelity
+verdicts, body-proportion observations, and checks for every link in the torso to
+shoulder to upper arm to forearm to hand to weapon chain. Also cover neck/head
+attachment, hips/knees/ankles/feet, near/far layering and ground contact. A full
+frame marked reviewed does not imply these component checks were performed.
+Use the per-actor/per-link contract in CHARACTER_GAMEPLAY_REVIEW_PLAN.md.
 
 Coverage is systematic without multiplying every possible axis into an enormous
 Cartesian product. Every catalog item must be inspected in its relevant context;
@@ -118,6 +133,14 @@ not claim smoothness from endpoints or a sparse strip; insufficient temporal
 evidence remains unreviewed and requires denser capture. Actual frame timing and
 capture limitations remain visible in the report.
 
+Real gameplay frames are the acceptance evidence for characters. Isolated
+textures, rig overlays and unshaded masks support diagnosis. Each actor crop must
+link to an actual unmodified full frame and retain its display scale. Verify that
+named combat/boss scenarios actually show the attack/boss, and that required
+joints are inspectable somewhere in the sequence; offscreen or occluded content
+does not count as reviewed. Live-play checks also exercise action intent and
+observable feedback as described in CHARACTER_GAMEPLAY_REVIEW_PLAN.md.
+
 ## 3. Require a structured visual judgment
 
 Add `.codex/visual-review.md` and `quality/ui/review.schema.json`. The reviewer
@@ -135,6 +158,13 @@ such as "looks good" is insufficient evidence.
 Use these dimensions where applicable: composition/hierarchy, text/readability,
 character identity/anatomy, weapon/material clarity, motion/physical coherence,
 interaction/feedback and consistency across devices/screens.
+
+Split character identity/anatomy into non-compensating checks for a believable
+human face, fidelity to the intended character, body proportions, and each joint
+connection. Pose-specific intentional occlusion is documented separately from
+missing inspection. The schema must reject a generic actor pass with missing
+link observations. Skin-color differences, visible pixel counts and matching
+joint coordinates are insufficient evidence of a plausible face or connection.
 
 Use an anchored five-level rubric: 1 broken, 2 visibly distracting, 3 functional
 but visibly rough, 4 polished within the established style, 5 exemplary. Missing
@@ -161,6 +191,12 @@ bowstrings and approved/correct examples. Add fixtures for covered text, missing
 controls and frozen movement. The reviewer must identify what is wrong and where;
 merely assigning a low score is not sufficient. Correct examples guard against
 inventing issues or endlessly oscillating between equally valid designs.
+
+Include the owner's currently rejected face and joint examples as required
+calibration cases, together with detached shoulders, pinched elbows, missing
+wrists and floating grips. Confirmed positive examples must also pass. If the
+reviewer repeats the earlier false negative on these cases, the framework is not
+ready, even if its schema and numerical tests pass.
 
 ## 4. Turn observations into root-cause tasks
 
@@ -189,6 +225,13 @@ the game to investigate, but does not implement fixes. Detector failures become
 detector tasks. Owner feedback is durable tracked input with an ID and disposition,
 not solely an ignored note in `artifacts/`. Feed each recurring owner correction
 back into the standard and a meaningful regression check.
+
+The two explicit face/joint reports in CHARACTER_GAMEPLAY_REVIEW_PLAN.md must
+enter that ledger at rollout. Until investigated and addressed they prevent an
+unqualified IDLE or visual acceptance; lack of reproduction creates capture or
+investigation work. Record which earlier verdict missed the issue. Keep model
+resolution separate from actual owner acceptance, and do not ask for approval of
+every ordinary repair within this authorized framework scope.
 
 ## 5. Route development, review and audits explicitly
 
@@ -269,6 +312,14 @@ cases include:
 - Prompt/capture failures do not cause extra model calls or unlimited retries.
 - Reference controls expose known visual defects while correct controls remain
   acceptable. Review disagreement is recorded and investigated, not averaged away.
+- A generic frame/actor pass cannot replace missing face or individual joint-link
+  observations. Occlusion requires another usable view; wrong mirrored/scrolled
+  crop coordinates fail validation instead of inspecting empty pixels.
+- Owner-rejected face/joint cases are detected and diagnosed even with green
+  existing metrics. Source-only masks support diagnosis but cannot replace the
+  required actual-gameplay before/after evidence.
+- A filename claiming combat/boss action cannot pass without the required visible
+  actor/action. Motion judgments require timed evidence and live-effect coverage.
 
 Run lint, typecheck, unit tests and offline loop tests for framework changes.
 Run e2e, signal, vision and prodbuild sequentially when integrating the capture
@@ -282,6 +333,8 @@ Acceptance for this framework upgrade:
 1. Fresh full-catalog evidence is captured, viewable and explicitly reviewed,
    including motion, phones, all heroes and all stage/boss families.
 2. The reviewer can fail an aesthetically poor result that passes numeric gates.
+   It detects the current reported faces and joint defects, identifies individual
+   regions and distinguishes confirmed shared causes from remaining hypotheses.
 3. Confirmed findings produce a prioritized, deduplicated first task batch with
    root-cause evidence and specific visual acceptance criteria.
 4. One rejection/repair/acceptance workflow is proven with offline fixtures and
@@ -304,10 +357,10 @@ planning pass does not add or execute the tasks.
 
 | Order | Proposed task | Deliverable |
 | --- | --- | --- |
-| 1 | LOOP-UI-1: standard and contracts | Visual standard, catalog, rubric/schema, task template and framework state tests. |
-| 2 | LOOP-UI-2: capture and evidence | Shared capture recipes, motion/phone evidence, manifest freshness checks, isolated report aggregation and local evidence index. |
-| 3 | LOOP-UI-3: review and routing | Reviewer prompt/mode, consumer and producer revisions, validated outcomes, bounded audit cadence and offline runner tests. |
-| 4 | LOOP-UI-4: calibrate and audit | Known-defect calibration, fresh systematic visual review, root-cause findings and the first enhancement batch. |
+| 1 | LOOP-UI-1: standard and contracts | Visual standard, actor/region/link catalog, face and identity criteria, owner feedback records, rubric/schema, task template and state tests. |
+| 2 | LOOP-UI-2: capture and evidence | Actual gameplay frames, actor-linked crops, timed motion/phone evidence, visible-state and freshness checks, isolated reports and evidence index. |
+| 3 | LOOP-UI-3: review and routing | Reviewer prompt/mode, producer/consumer revisions, per-link acceptance, feedback closure, bounded audit cadence and offline runner tests. |
+| 4 | LOOP-UI-4: calibrate and audit | Detect current face/joint failures, validate positive controls, audit the cast and player actions, diagnose causes and file the first enhancement batch. |
 
 The result is a runnable local workflow, concise review reports with annotated
 evidence, a visible coverage backlog, and tasks the loop can implement without

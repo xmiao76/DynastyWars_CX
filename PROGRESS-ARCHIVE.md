@@ -4079,3 +4079,108 @@ lines. Never read during an iteration; consult only for deep history.
   call; standing owner items (look at faces, delete node_modules.stuck/,
   deploy) unchanged.
 - Next recommended task: None available - BLOCKED DIFF-1 needs a person.
+
+### 2026-09-20 06:40 - ART-12 (attempt 1)
+
+- Status before: Queue held only DIFF-1 (BLOCKED). Owner: the heroes' weapons
+  are not the weapons history describes.
+- Work completed: Every weapon head redrawn to its novel/folk shape (owner
+  chose the standard, and Wei Yan's 大刀, Huang Zhong keeping the bow, and Lu
+  Bu's 方天画戟, by question). The old 'blade' head was a EUROPEAN CROSSGUARD -
+  wrong for the setting on every wielder - now a jian with a Chinese disc
+  guard. New kinds 'dao' (Wei Yan) and 'ji' (Lu Bu). Length ladder made
+  story-true: the old table had Zhang Fei's pike (74) SHORTER than Zhao Yun's
+  spear (78), backwards for 丈八蛇矛; now pike 82 > ji 78 > glaive 76 >
+  spear 72 > dao 69 > sword 46 > bow 42. 红缨 tassels on all 11 polearm
+  wielders, one fixed TASSEL red (per-character trim would have given Zhang
+  Fei a gray tuft). Recurve bow with tips pinned at +/-fore - the bow carries
+  the game's tightest retract margin (8.5u) and a tip drawn past the old arc
+  would have shrunk it.
+- The design agent's audit caught one error in my plan before any code:
+  portraits DO show a weapon sliver (Guan Yu's crescent crosses his frame,
+  and portrait.test.ts SAYS so), so portrait gates were in scope, not
+  invisible. It also predicted hurt/down/special margins would grow ~3 from
+  horn corners at positive weaponRot; measured, every pose came in at or
+  UNDER the old margins instead - the old attack driver was the spear tip at
+  length 78, and length 72 plus tighter envelopes beat the prediction. Also
+  found recover's 26 was stale (measured before the ART-11 pose was
+  finalised); now an honest 19.
+- Sheets judged by eye (vision-analysed) before and after, at display size:
+  after sheet v1 read well except Zhang Fei's tassel sank into his dark-red
+  armour and Lu Bu's ji wings were thin - tassel brightened 0xb03028 ->
+  0xc43830, wings fattened; v2 verified both fixes. Lu Bu's "asymmetric"
+  wings are pose foreshortening of a mirror-symmetric local frame, not a
+  defect. Sheets: artifacts/weaponsheet12.png (+ -before.png from HEAD).
+- Files changed: src/game/art/figures.ts, draw.ts, palette.ts, registry.ts,
+  test/game/artquality.test.ts (3 new gates), TASKS.md, PROGRESS.md.
+- Verification run: lint, typecheck, unit 163/163 (the durable suite; a temp
+  sheet probe briefly made it 164 and was deleted after judgment), e2e 44/44,
+  vision 5/5
+  (202/202 sprites, 34/34 weapons, 68/68 retracts, renderer parity),
+  prodbuild 4/4, signal 13/13, build.
+- Falsifications, each by reverting the mechanism: tassel draw disabled ->
+  gate fails 0-1 px against floor 30 (measured 109-151 when drawn; Zhao Yun's
+  red trim 0xc84a4a sits 32 from the tassel, outside the 24 tolerance, so his
+  sash cannot satisfy it). walk1 weaponRot back to -1.5 -> head-cross gate
+  fails on 7+ kinds (guanyu 420 vs idle 148). lubu -> 'glaive' and pike -> 74
+  each fail the named-weapons gate. Probe coordinates were validated by
+  printing counts before trusting the gates - the first draft probed 120px
+  left of the socket (ignored the box margin/headroom translate) and PASSED
+  over empty pixels; fixed and re-proven before keeping it.
+- The head-cross gate is ART-8 made permanent and EXTENDED: the tassel is red,
+  not steel, and a red tuft over the face is the same defect the old
+  steel-only probe was blind to. Per-kind idle baselines (0-441; Zhao Yun's is
+  his own steel helmet) are why it keys on each kind's own delta, and the 60px
+  slack covers pose noise, not defects.
+- Result: all green. Queue: only DIFF-1 BLOCKED + 18 DONE.
+- Remaining work or blocker: DIFF-1 still needs the owner's call; standing
+  owner items unchanged (look at the game, delete node_modules.stuck/, deploy).
+- Next recommended task: none available without the owner.
+
+### 2026-09-20 09:40 - ART-13 (attempt 1)
+
+- Status before: ART-12 committed. Owner re-tested: the spear and the big
+  knife STILL do not read as real weapons.
+- Diagnosis on the owner's own evidence (the in-game combat frame): the
+  spearhead was a symmetric pale OVAL - an ellipse has no point anywhere, so
+  it read as a spoon on a stick - and its tip sat at Zhao Yun's CHIN in idle
+  carry, where a real spear towers over its wielder. The dao was a small
+  rounded paddle, under two thirds of the crescent's visual weight. And the
+  tassels pointed wherever the weapon pointed, because they were drawn in the
+  weapon's rotated frame - at idle carry the 红缨 stuck out sideways-forward.
+- Work completed: Willow-leaf spearhead (pointed both ends, 26x8, midrib
+  crease 2.6 wide because the ink stroke eats 0.85 per side), ending at
+  fore+22 so the point towers ~10 units above the pose space in idle. Dao
+  broadened to a 26-span single-edged blade. Dao gained the 红缨 (tassel gate
+  count 11 -> 12; folk 大刀 carry it). Tassel now drawn in a gravity-aligned
+  frame - translate to socket, counter-rotate by -weaponRot, hang +y - so it
+  droops along the haft at idle and swings below the shaft at thrust, at every
+  pose, mirror-safe under flipX.
+- THE GATE THAT EARNED ITS KEEP: the first broadened dao failed the ART-7-era
+  face-on-skin gate - "weiyan:idle: the brow has 140,143,156 above it, not
+  skin". The spine curve's quadratic control point had pulled the blade
+  across Wei Yan's forehead at idle carry. Fixed by the crescent's own rule
+  (visible in its geometry all along): keep the DEEP span at the tip end,
+  where the shaft has already leaned clear of the head; shallow spine heel.
+  A rendering defect no eye pass had caught in ART-12's sheets, caught by a
+  gate in 7 seconds.
+- Files changed: src/game/art/draw.ts, figures.ts (one line),
+  test/game/artquality.test.ts (count 12 + dao joins the tassel loop),
+  TASKS.md, PROGRESS.md.
+- Verification run: lint, typecheck, unit 163/163, e2e 44/44 (gamepad spec
+  failed once under contention, 4/4 alone - the documented flake), vision 5/5
+  (202/202 sprites, 34/34 weapons, 68/68 retracts, parity), prodbuild 4/4,
+  signal 13/13 (weapon spec failed once under contention, passed alone, then
+  the full suite re-run clean 13/13), build. Calibrated POSE_REACH probe: the
+  ART-12 table holds EXACTLY (attack 55, attack2 39, windup 9, recover 19,
+  jump 20, down 27, hurt 9, special 54; tops unchanged) - the spear tip and
+  dao span extensions fit inside every existing margin, as computed. Sheets +
+  zoom plates judged by eye (artifacts/weaponsheet13.png, zoom13.png): spear
+  reads as a pointed blade towering over its wielder, dao reads single-edged,
+  tassels hang, Guan Yu regression row unchanged, portrait slivers read as
+  intentional framing. Falsified by disabling the tassel draw: gate fails
+  0-2 px against the 30 floor.
+- Result: all green. Queue: only DIFF-1 BLOCKED + 19 DONE.
+- Remaining work or blocker: DIFF-1 still needs the owner's call; standing
+  owner items unchanged (look at the game, delete node_modules.stuck/, deploy).
+- Next recommended task: none available without the owner.
