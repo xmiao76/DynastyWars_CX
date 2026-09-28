@@ -4347,3 +4347,33 @@ lines. Never read during an iteration; consult only for deep history.
   uses FIRST_RUN_PROMPT.md or .codex/continue.md. See docs/MIGRATION.md and
   docs/LOOP_ENGINEERING.md for provenance, provider setup and verification.
 
+
+### 2026-09-20 13:56 - ART-15 (attempt 1, approved five-hero scope)
+
+- Status before: IN_PROGRESS. The owner approved legend-faithful silhouettes
+  within the existing character style for all five heroes.
+- Work completed: extracted shared weapon paths; redrew guandao, serpent
+  spear, spearhead, dao and recurve bow; added restrained blade facets and a
+  continuous bowstring. Corrected bow/prone grips to keep weapons off faces.
+  Raised shared headroom from 24 to 27 based on measured top reach, retaining
+  standH, displayed character scale, combat data, assignments and timing.
+- Regression evidence: four new checks failed on the original shapes. Exact
+  pre-fix paths remain negative controls. A continuity check also caught and
+  now rejects a disconnected bowstring. All 374 cast/pose/facing combinations
+  keep weapons clear of faces, and existing clipping/reach/tassel gates pass.
+- Visual review: matching baseline 1e5e3f4 and final sheets; all five heroes
+  across 11 poses in both facings; desktop/phone idle and attack sequences.
+  The guandao is pointed and asymmetric, the serpent narrow and undulating,
+  the spear ridged, the dao elongated/angled, and the bow visibly strung.
+  Evidence and reproducible capture commands: docs/WEAPON_ART.md.
+- Verification: lint, typecheck and unit 178/178; e2e 44/44; signal 13/13;
+  vision 5/5 including renderer parity and both negative controls; prodbuild
+  4/4 including the production build. No thresholds weakened. An earlier
+  exploratory browser run was interrupted by a Vite source reload; the full
+  suite was rerun successfully with source held unchanged.
+- Status after: ART-15 DONE. Older completed queue/history entries archived
+  under the repository's size limits. DIFF-1 remains BLOCKED for the owner.
+- Remaining work: owner local visual/play test. No deployment or push occurred.
+- Next recommended action: npm run dev at http://localhost:5174; inspect
+  artifacts/weapon-review/weapon-shapes-after.png and the matching before image.
+
