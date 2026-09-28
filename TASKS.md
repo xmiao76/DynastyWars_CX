@@ -83,20 +83,20 @@ Add future enhancement tasks below this heading.
 
 ### ART-20 - Named-character identity must hold in gameplay, not just portraits
 
-- Status: TODO
+- Status: DONE
 - Requirement: verify each named hero and boss against documented designs
   (hero identity briefs, HERO_FACE docs, ART-2 boss designs) in gameplay
   frames: distinguishing face structure, hair/beard, age, headgear. Owner
   feedback OWNER-20260928-FACES identity half; the complete comparison was
   never performed. Follows ART-17-19 repairs.
 - Acceptance criteria:
-  - [ ] Per-character evidence rows vs documented traits; no pass from
+  - [x] Per-character evidence rows vs documented traits; no pass from
     portrait quality, palette difference or name label alone
-  - [ ] Mismatches repaired in gameplay art, or bounded design-definition
+  - [x] Mismatches repaired in gameplay art, or bounded design-definition
     follow-ups filed where the target design is genuinely missing
-  - [ ] Unnamed troops held only to credible-human + consistent-role standard
-  - [ ] Before/after matched frames where art changed
-  - [ ] Lint, typecheck, unit, e2e, vision, signal and prodbuild pass
+  - [x] Unnamed troops held only to credible-human + consistent-role standard
+  - [x] Before/after matched frames where art changed
+  - [x] Lint, typecheck, unit, e2e, vision, signal and prodbuild pass
 - Scope: identity verification and resulting gameplay-art fixes, tests,
   evidence. No invented historical likenesses for unnamed soldiers. No
   combat changes. No push or deployment.

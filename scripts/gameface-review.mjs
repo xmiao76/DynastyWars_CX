@@ -16,7 +16,7 @@ const tag = process.argv[2] ?? 'after'
 if (!/^[a-z0-9-]+$/.test(tag)) throw new Error('Use a simple evidence tag')
 const out = join(root, 'artifacts/gameface-review')
 mkdirSync(out, { recursive: true })
-const kinds = ['guanyu', 'zhangfei', 'zhaoyun', 'huangzhong', 'weiyan', 'soldier', 'spearman', 'archer']
+const kinds = ['guanyu', 'zhangfei', 'zhaoyun', 'huangzhong', 'weiyan', 'soldier', 'spearman', 'archer', 'lidian', 'xiahoudun', 'xuchu', 'caoren', 'zhangliao', 'xuhuang', 'zhanghe', 'caocao', 'lubu']
 const poses = ['idle', 'attack']
 const server = await createServer({ root, server: { port: 5175, strictPort: true } })
 await server.listen()

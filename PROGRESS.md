@@ -22,6 +22,30 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-28 05:05 - ART-20 (attempt 1)
+- Status before: last TODO of the anatomy batch; OWNER-20260928-FACES identity half.
+- Audit: extended gameface-review to all 9 bosses (17-kind sheet, idle/attack
+ x both facings, native + 4x) plus hero gameplay frames and a scar closeup.
+ All 5 heroes match briefs (red/phoenix/beard Guan Yu; dark/fierce/bearded
+ Zhang Fei; fair/calm/helmeted Zhao Yun; white/aged Huang Zhong; red/open-eyed
+ unbearded Wei Yan, distinct from Guan Yu by gear, jaw and eyes). All 9
+ bosses match ART-2 designs incl. Xiahou Dun's socket scar, which reads as a
+ wound. Troops are credible uniform humans with role gear, no invented
+ designs. No gameplay-vs-doc mismatches found, so no art changed and no
+ follow-ups filed.
+- Design observations (not defects): lidian/zhanghe share calm+helmet+beardless
+ with near-identical complexions, differing only by gear color/cape; Lu Bu's
+ conventional sneer is not specifically drawn (no mouth-shape system exists).
+ Both are properties of the approved designs, left for the owner to weigh.
+- Verification: lint, typecheck, unit 189/189, e2e 48/48, vision 5/5, signal
+ 13/13, prodbuild 5/5. One co-op signal flake (P2 vanished) on identical
+ game code; passed alone in 21s and in full re-run with zero violations.
+- Files changed: scripts/gameface-review.mjs, TASKS.md, PROGRESS.md.
+- Result: all acceptance criteria met without art changes.
+- Status after: ART-20 DONE. Queue: only DIFF-1 BLOCKED + 24 DONE.
+- Remaining work or blocker: none for this task.
+- Next recommended task: none available without the owner.
+
 ### 2026-09-28 03:45 - ART-19 (attempt 1)
 - Status before: third TODO of the anatomy batch; OWNER-20260928-FACES.
 - Audit: new scripts/gameface-review.mjs crops heads from live source art
