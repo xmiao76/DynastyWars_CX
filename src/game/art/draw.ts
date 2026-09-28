@@ -280,6 +280,9 @@ export function figureShapes(
     (c) => chainPath(c, [p.shoulderF, p.elbowF, p.handF], [9 * b, 7.2 * b, 5.4 * b]),
     m.clothShade,
   )
+  // Far hand: a skin mitten at the chain end, so the far arm does not end
+  // in a sleeve stump. Drawn here, behind the torso, for correct depth.
+  add((c) => handPath(c, p.elbowF, p.handF, b), m.skin)
   add((c) => chainPath(c, [p.hipF, p.kneeF, p.footF], [12.5 * b, 9.5 * b, 7 * b]), m.clothShade)
   add((c) => bootShape(c, p.kneeF, p.footF, b), m.leatherShade)
   add((c) => footShape(c, p.footF, b), m.leatherShade)
@@ -313,12 +316,52 @@ export function figureShapes(
   add((c) => limbPath(c, lerpPt(p.elbowN, p.handN, 0.35), p.handN, 6.8 * b, 5.6 * b), m.skin)
 
   addWeapon(add, plan, p, m)
+  // Grasp, over the weapon: a palm seated on the grip with two finger bands
+  // wrapped across the shaft. The weapon origin is the hand joint for every
+  // weapon kind (the bow's adjusted joints move arm and weapon together),
+  // so this lands on the handle in all poses. Without it the shaft passes
+  // beside a sleeve stump (OWNER-20260928-JOINTS).
+  add((c) => handPath(c, p.elbowN, p.handN, b), m.skin)
+  addGrasp(add, p, b, m)
   return shapes
 }
 
 /** A foot, always set flat along the ground line it stands on. */
 function footShape(c: CanvasRenderingContext2D, foot: Pt, b: number): void {
   limbPath(c, { x: foot.x - 2, y: foot.y - 1.5 }, { x: foot.x + 6, y: foot.y - 1.5 }, 6.5 * b, 5 * b)
+}
+
+/**
+ * A mitten palm at the hand joint, long axis continuing the forearm. Sized
+ * just past the forearm's end width so it reads as a hand, not a bead.
+ */
+export function handPath(c: CanvasRenderingContext2D, elbow: Pt, hand: Pt, b: number): void {
+  const angle = Math.atan2(hand.y - elbow.y, hand.x - elbow.x)
+  ovalPath(c, hand, 3.2 * b, 4.4 * b, angle - Math.PI / 2)
+}
+
+/**
+ * Two finger bands wrapped across the held shaft, flanking the grip point.
+ * Drawn over the weapon so the hand reads as closed around the handle.
+ */
+export function addGrasp(
+  add: (t: Shape['trace'], f: string) => void,
+  p: Skeleton,
+  b: number,
+  m: Materials,
+): void {
+  const dx = Math.cos(p.weaponRot)
+  const dy = Math.sin(p.weaponRot)
+  const px = -dy
+  const py = dx
+  for (const s of [-2.4, 2.4]) {
+    const cx = p.handN.x + dx * s
+    const cy = p.handN.y + dy * s
+    add((c) => limbPath(c,
+      { x: cx - px * 3.4 * b, y: cy - py * 3.4 * b },
+      { x: cx + px * 3.4 * b, y: cy + py * 3.4 * b },
+      2.2 * b, 2.2 * b), m.skin)
+  }
 }
 
 /** The boot cuff: the lower third of the shin, so a leg is not one flat tube. */

@@ -22,6 +22,39 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-28 03:23 - ART-18 (attempt 1)
+- Status before: second TODO of the anatomy batch; OWNER-20260928-JOINTS.
+- Audit: new scripts/joint-review.mjs crops 7 links from live textures for
+ all 5 heroes x idle/walk0/attack/down x both facings (4x nearest, joint
+ crosshairs) plus real idle+strike gameplay frames per hero. Verdicts:
+ shoulder/torso, shoulder-arm, elbow, neck, hips/knees/ankles/feet and
+ ground contact PASS everywhere (ART-17 removed the pinches); forearm-hand
+ and hand-weapon FAIL (no hand construction; shafts pass beside sleeve
+ stumps); down-pose links OCCLUDED but the pose reads as a fallen fighter,
+ with every link covered in other poses. Two capture-script bugs fixed
+ along the way (flipped-cell transform, double-mirrored left sampling).
+- Diagnosis: missing hands are independent of ART-17 (never drawn, not a
+ primitive defect); grip weakness follows from them. Shoulders/elbows show
+ no residual defect in these crops.
+- Repair: mitten palms on both arms (far behind torso, near over weapon)
+ plus two finger bands wrapped across the shaft flanking the grip, in
+ figureShapes so the whole cast shares it. Bow verified: adjusted joints
+ keep hand and riser together. Eye-judged after sheets + gameplay frames:
+ grasps read on spear/pike/glaive/dao/bow, no adjacent breaks.
+- Tests: test/game/grasp.test.ts asserts finger skin on both shaft sides
+ (floor 2/4; belt occludes the upper band at idle for some kinds).
+ Calibrated via stash A/B: pre-fix max 1, post-fix min 2; gate proven to
+ fail without hands. A near-mass floor and far-hand probe were measured
+ and rejected as non-discriminating.
+- Verification: lint, typecheck, unit 187/187, e2e 48/48, vision 5/5
+ (202 sprites, both negative controls), signal 13/13, prodbuild 5/5.
+- Files changed: src/game/art/draw.ts, test/game/grasp.test.ts,
+ scripts/joint-review.mjs, TASKS.md, PROGRESS.md.
+- Result: all acceptance criteria met.
+- Status after: ART-18 DONE. Queue: ART-19/20 TODO + DIFF-1 BLOCKED.
+- Remaining work or blocker: none for this task.
+- Next recommended task: ART-19.
+
 ### 2026-09-28 02:55 - ART-17 (attempt 1)
 - Status before: first TODO of the anatomy batch; owner feedback
  OWNER-20260928-JOINTS plus a confirmed rig.ts probe.

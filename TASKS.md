@@ -38,7 +38,7 @@ Add future enhancement tasks below this heading.
 
 ### ART-18 - Shoulders, elbows, wrists and grips must read as connected anatomy
 
-- Status: TODO
+- Status: DONE
 - Requirement: audit then repair every link in the torso-shoulder-upper
   arm-forearm-hand-weapon chain (both arms, near/far), plus neck/head
   attachment, hips/knees/ankles/feet and ground contact, per the region
@@ -47,15 +47,15 @@ Add future enhancement tasks below this heading.
   Follows ART-17: assign each defect to the shared primitive versus an
   independent cause (layering, hand form, shoulder overlap, draw order).
 - Acceptance criteria:
-  - [ ] Per-link observations recorded against linked crops from unmodified
+  - [x] Per-link observations recorded against linked crops from unmodified
     real gameplay frames at display size; occluded links re-sampled in
     another pose, never passed unseen
-  - [ ] All named links read as connected anatomy across required
+  - [x] All named links read as connected anatomy across required
     poses/facings/builds; no floating shafts, detached shoulders or
     palm-through weapons
-  - [ ] Shared-vs-independent diagnosis written down per defect family
-  - [ ] Before/after matched frames; adjacent anatomy checked for new breaks
-  - [ ] Lint, typecheck, unit, e2e, vision, signal and prodbuild pass
+  - [x] Shared-vs-independent diagnosis written down per defect family
+  - [x] Before/after matched frames; adjacent anatomy checked for new breaks
+  - [x] Lint, typecheck, unit, e2e, vision, signal and prodbuild pass
 - Scope: joint construction, layering, hand/grip form, tests, evidence.
   No combat, reach, timing or assignment changes. No push or deployment.
 
