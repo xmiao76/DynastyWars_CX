@@ -22,6 +22,32 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-28 03:45 - ART-19 (attempt 1)
+- Status before: third TODO of the anatomy batch; OWNER-20260928-FACES.
+- Audit: new scripts/gameface-review.mjs crops heads from live source art
+ for 5 heroes + 3 troops x idle/attack x both facings (native + 4x) plus
+ gameplay frames. Diagnosis: mixed perspective - eyes arranged for 3/4
+ view while the nose ran to the silhouette like a profile nose, reading
+ as an edge notch; far eye a micro-dot that vanishes at display size.
+- Repair: nose rebuilt as bridge-between-eyes with inset tip; far eye
+ enlarged and pulled toward the pair; near iris gaze strengthened. Brows,
+ mouth, headgear untouched. Landmarks extracted into spriteFaceGeometry so
+ drawing and gate share one table. Eye-judged after sheets + gameplay:
+ all 8 kinds read as plausible humans at display size with distinct
+ temperaments; portraits used as identity reference only.
+- Tests: test/game/facelandmarks.test.ts asserts relations (tip inset,
+ bridge between eyes, far/near area share, shared eye line, mouth below
+ nose, forward gaze) over every cast face with real drops; legacy layout
+ fails 3/7 as the negative control. Proven red pre-fix, green post-fix.
+- Verification: lint, typecheck, unit 189/189, e2e 48/48, vision 5/5
+ (202 sprites, both negative controls), signal 13/13, prodbuild 5/5.
+- Files changed: src/game/art/draw.ts, test/game/facelandmarks.test.ts,
+ scripts/gameface-review.mjs, TASKS.md, PROGRESS.md.
+- Result: all acceptance criteria met.
+- Status after: ART-19 DONE. Queue: ART-20 TODO + DIFF-1 BLOCKED.
+- Remaining work or blocker: none for this task.
+- Next recommended task: ART-20.
+
 ### 2026-09-28 03:23 - ART-18 (attempt 1)
 - Status before: second TODO of the anatomy batch; OWNER-20260928-JOINTS.
 - Audit: new scripts/joint-review.mjs crops 7 links from live textures for

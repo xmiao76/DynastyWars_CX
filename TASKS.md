@@ -61,7 +61,7 @@ Add future enhancement tasks below this heading.
 
 ### ART-19 - Gameplay faces must read as plausible humans at display size
 
-- Status: TODO
+- Status: DONE
 - Requirement: repair gameplay face structure so heroes and troops read as
   believable human faces in real gameplay frames - coherent skull, eye
   line, eye/nose/mouth spacing and perspective, jaw/chin, neck attachment.
@@ -69,15 +69,15 @@ Add future enhancement tasks below this heading.
   as isolated marks. Investigate landmark placement and shared-primitive
   contribution; an arbitrary arrangement of contrasting marks fails.
 - Acceptance criteria:
-  - [ ] All five heroes plus troop types judged plausible humans at display
+  - [x] All five heroes plus troop types judged plausible humans at display
     size in unmodified gameplay frames, recorded per actor with linked crops
-  - [ ] Unchanged color/contrast/texture metrics cannot stand in for this
+  - [x] Unchanged color/contrast/texture metrics cannot stand in for this
     judgment; new checks target landmark coherence, not pixel counts
-  - [ ] Misplaced-landmark negative control fails; proper small-scale faces
+  - [x] Misplaced-landmark negative control fails; proper small-scale faces
     pass as positive controls across pose/build variations
-  - [ ] Before/after matched frames; portraits and identity briefs are
+  - [x] Before/after matched frames; portraits and identity briefs are
     references, not auto-passes
-  - [ ] Lint, typecheck, unit, e2e, vision, signal and prodbuild pass
+  - [x] Lint, typecheck, unit, e2e, vision, signal and prodbuild pass
 - Scope: gameplay face geometry/landmarks, tests, evidence. Portraits stay
   as approved references. No combat changes. No push or deployment.
 

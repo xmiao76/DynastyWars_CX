@@ -1,4 +1,4 @@
-import { FACES, SCLERA } from './faces'
+import { FACES, SCLERA, type FaceShape } from './faces'
 import type { FigurePlan } from './figures'
 import { addWeapon, weaponPose } from './weapons'
 import { INK, SKIN, css, materials, shade, tint, type Materials } from './palette'
@@ -655,6 +655,15 @@ function drawDetails(
   // because headgear is a `shapes` entry and raising it would move the
   // silhouette - which `fitSprite` and six art gates are built on.
   const { drop, showBrow } = faceLayout(plan)
+  // Mouth height first: the landmark table needs it, and it depends only on
+  // the drop and the beard. A mouth drawn over a beard reads as a mouth ON
+  // a beard, so bearded kinds stop short.
+  const mouthY = Math.min(0.56 + drop, plan.beard === 'none' ? 0.95 : 0.78)
+  const L = spriteFaceGeometry(face, drop, {
+    mouthScale: plan.identity?.mouth ?? 1,
+    noseScale: plan.identity?.nose ?? 1,
+    mouthY,
+  })
 
   if (plan.identity) {
     // Model the cheeks with soft light while leaving the brim/forehead clear.
@@ -675,22 +684,20 @@ function drawDetails(
     ctx.restore()
   }
 
-  // The nose is the one form mark worth drawing, and it has to REACH THE
-  // SILHOUETTE to read as a nose in three-quarter view rather than as a spot
-  // on a cheek. Small disconnected marks - an ear, a separate jaw shadow -
-  // were tried and removed: at this size they rendered as blemishes.
-  //
-  // Measured in device pixels, because that is what decides whether a mark
-  // reads: at a 41.6px head this used to run 11.1px long and taper to 1.87px,
-  // which anti-aliases into a smudge. It was one of the two long dark dashes
-  // the owner saw. Shorter, and no thinner than ~2.7px at either end.
+  // The nose is a bridge with a tip, not an edge dash. It used to run from
+  // the cheek to the SILHOUETTE, which put a profile nose on a three-quarter
+  // face: the eyes faced one way and the nose another, and the tip read as a
+  // notch in the head edge. The bridge now rises between the eyes toward the
+  // brow and the tip stops inside the face, so the nose belongs to the same
+  // view as the eyes. Small disconnected marks - an ear, a separate jaw
+  // shadow - were tried and removed: at this size they rendered as blemishes.
   ctx.fillStyle = m.skinForm
   limbPath(
     ctx,
-    { x: headR * 0.72, y: headR * (0.06 + drop) },
-    { x: headR * 0.95, y: headR * (0.3 + drop) },
-    headR * 0.15 * (plan.identity?.nose ?? 1),
-    headR * 0.13 * (plan.identity?.nose ?? 1),
+    { x: headR * L.nose.topX, y: headR * L.nose.topY },
+    { x: headR * L.nose.tipX, y: headR * L.nose.tipY },
+    headR * L.nose.wTop,
+    headR * L.nose.wTip,
   )
   ctx.fill()
 
@@ -704,9 +711,9 @@ function drawDetails(
   ctx.fillStyle = m.eye
   ovalPath(
     ctx,
-    { x: headR * 0.16, y: headR * (0.22 + drop) },
-    headR * 0.12 * face.eyeW,
-    headR * 0.085 * face.eyeH,
+    { x: headR * L.farEye.x, y: headR * L.farEye.y },
+    headR * L.farEye.rx,
+    headR * L.farEye.ry,
     0,
   )
   ctx.fill()
@@ -719,7 +726,7 @@ function drawDetails(
     // figure's own complexion so it stays his on every skin.
     ovalPath(
       ctx,
-      { x: headR * 0.52, y: headR * (0.2 + drop) },
+      { x: headR * L.nearEye.x, y: headR * L.nearEye.y },
       headR * 0.15 * face.eyeW,
       headR * 0.13 * face.eyeH,
       0,
@@ -740,9 +747,9 @@ function drawDetails(
     // which is what stops it reading as one more dark speck among the brow,
     // nose and mouth. The far eye at 5 x 3 is not enough and stays a plain
     // dark mark; a 1px sliver of white there would be a flicker, not an eye.
-    const nearRx = headR * 0.17 * face.eyeW
-    const nearRy = headR * 0.098 * face.eyeH
-    const nearC = { x: headR * 0.52, y: headR * (0.2 + drop) }
+    const nearRx = headR * L.nearEye.rx
+    const nearRy = headR * L.nearEye.ry
+    const nearC = { x: headR * L.nearEye.x, y: headR * L.nearEye.y }
     ctx.fillStyle = SCLERA
     ovalPath(ctx, nearC, nearRx, nearRy, 0)
     ctx.fill()
@@ -750,7 +757,7 @@ function drawDetails(
     ctx.save()
     ovalPath(ctx, nearC, nearRx, nearRy, 0)
     ctx.clip()
-    ovalPath(ctx, { x: nearC.x + nearRx * 0.12, y: nearC.y }, nearRy, nearRy, 0)
+    ovalPath(ctx, { x: nearC.x + nearRx * L.nearEye.irisDx, y: nearC.y }, nearRy, nearRy, 0)
     ctx.fill()
     ctx.restore()
   }
@@ -787,16 +794,13 @@ function drawDetails(
   }
 
   // Mouth.
-  // The mouth moves with the rest, but stops short of the beard: a mouth drawn
-  // over a beard reads as a mouth ON a beard.
-  const mouthY = Math.min(0.56 + drop, plan.beard === 'none' ? 0.95 : 0.78)
   ctx.fillStyle = INK
   limbPath(
     ctx,
-    { x: headR * (0.57 - 0.15 * (plan.identity?.mouth ?? 1)), y: headR * mouthY },
-    { x: headR * (0.57 + 0.15 * (plan.identity?.mouth ?? 1)), y: headR * (mouthY - 0.04) },
-    headR * 0.14,
-    headR * 0.14,
+    { x: headR * L.mouth.x0, y: headR * L.mouth.y0 },
+    { x: headR * L.mouth.x1, y: headR * L.mouth.y1 },
+    headR * L.mouth.w,
+    headR * L.mouth.w,
   )
   ctx.fill()
   if (plan.identity && plan.beard !== 'none') {
@@ -847,3 +851,33 @@ function drawDetails(
 }
 
 export { BODY_X, FIG_H, FIG_W, GROUND }
+/**
+ * In-play face landmarks as head-local fractions, shared by the drawing and
+ * the coherence gate so the two cannot drift apart. `drop` lowers the whole
+ * face to clear the headgear brim; mouth scales come from the hero identity.
+ */
+export interface SpriteFaceGeometry {
+  farEye: { x: number; y: number; rx: number; ry: number }
+  nearEye: { x: number; y: number; rx: number; ry: number; irisDx: number }
+  nose: { topX: number; topY: number; tipX: number; tipY: number; wTop: number; wTip: number }
+  mouth: { x0: number; y0: number; x1: number; y1: number; w: number }
+}
+
+export function spriteFaceGeometry(
+  face: FaceShape,
+  drop: number,
+  o: { mouthScale: number; noseScale: number; mouthY: number },
+): SpriteFaceGeometry {
+  return {
+    farEye: { x: 0.2, y: 0.21 + drop, rx: 0.135 * face.eyeW, ry: 0.095 * face.eyeH },
+    nearEye: { x: 0.52, y: 0.2 + drop, rx: 0.17 * face.eyeW, ry: 0.098 * face.eyeH, irisDx: 0.15 },
+    nose: {
+      topX: 0.42, topY: 0.02 + drop, tipX: 0.66, tipY: 0.3 + drop,
+      wTop: 0.13 * o.noseScale, wTip: 0.15 * o.noseScale,
+    },
+    mouth: {
+      x0: 0.57 - 0.15 * o.mouthScale, y0: o.mouthY,
+      x1: 0.57 + 0.15 * o.mouthScale, y1: o.mouthY - 0.04, w: 0.14,
+    },
+  }
+}
