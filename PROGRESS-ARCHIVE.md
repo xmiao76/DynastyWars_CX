@@ -4035,3 +4035,47 @@ lines. Never read during an iteration; consult only for deep history.
   build is behind by the owner's manual deploy, and `node_modules.stuck/` still
   needs deleting from Windows.
 - Next recommended task: none exists. DIFF-1 needs a person.
+
+### 2026-09-19 19:30 - ART-11 (attempt 1)
+
+- Status before: Queue held only DIFF-1 (BLOCKED, owner decision). Owner
+  reported continuous attacks look static - the weapon never retracts.
+- Work completed: Phased every attack into windup / strike / recover, selected
+  by `stateTick` against the attack's own frame data; jab2 strikes with a new
+  alternate pose. Root cause was threefold: one `attack` pose covered the whole
+  20-tick jab, `poseForEntity` ignored `stateTick`/`attackId`, and combo
+  chaining never leaves state `'attack'`, so the texture key never changed
+  between hits. New poses: WINDUP (cocked -0.8, grip 0.4), ATTACK2 (jab2 high
+  thrust -0.45), RECOVER (settling -0.75, pulled in from the -0.7 sketch after
+  the margin probe showed recover-vs-attack2 at 5.0u against a 4u floor; now
+  8.5u). POSE_REACH measured across all 17 figure kinds: windup 11, attack2
+  40, recover 26; windup top 20 vs headroom 24. A downward-cut sketch for
+  ATTACK2 was rejected on paper (reach ~25 left no room for the retract gate).
+  Jumpattack and special phase by the same generic rule (hz.special's
+  zero-active window skips the strike with no special-casing); enemies ride
+  free and their long startups read as telegraphs. No `src/core` change.
+- Files changed: src/game/art/poses.ts, src/game/art/registry.ts,
+  src/game/adapters/sprites.ts, test/game/sprites.test.ts,
+  test/game/artquality.test.ts, e2e/anim.spec.ts, vision/vision.spec.ts,
+  TASKS.md.
+- Verification run: lint, typecheck, unit 160/160, e2e 44/44 (new combo Part 3
+  observes all four poses + a withdrawn frame between strikes), vision 5/5
+  (202/202 sprites, 34/34 weapons over both strikes, 68/68 retracts, renderer
+  parity), prodbuild 4/4, signal 13/13, build. Combo strips judged by eye at
+  artifacts/combo11.png (display size) and combo11b.png (2x boundary + Guan Yu
+  / Huang Zhong plates): retract visible, no head occlusion, no clipping.
+  Falsification, each by reverting the mechanism: RECOVER=ATTACK fails the
+  retract gate (19 hits); WINDUP=ATTACK and ATTACK2=ATTACK fail distinctness
+  (0.001 vs 0.15); attack=IDLE and attack2=IDLE fail reach on all 17 kinds
+  (the planned handN-20 narrowing did NOT fail - reach min is 40u, so it was
+  replaced, not the threshold); stubbed selection fails 5 selection tests and
+  the new e2e. Live texture count 148 -> 202 (+3 poses x 18 chars; stage-scoped
+  in real play, no suite slowed).
+- Result: All green. Code-reviewer agent failed to launch (API 400, model
+  group error); did a careful self-review of the diff instead - one comment
+  nit fixed (attack2 reach 37 -> measured 40), no findings.
+- Status after: ART-11 DONE. Queue holds only DIFF-1 (BLOCKED) + 17 DONE.
+- Remaining work or blocker: DIFF-1 still needs the owner's smooth-vs-accept
+  call; standing owner items (look at faces, delete node_modules.stuck/,
+  deploy) unchanged.
+- Next recommended task: None available - BLOCKED DIFF-1 needs a person.
