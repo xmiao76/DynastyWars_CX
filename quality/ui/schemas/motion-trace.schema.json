@@ -1,0 +1,302 @@
+{
+  "properties": {
+    "inputs": {
+      "items": {
+        "properties": {
+          "tick": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "adapter": {
+            "enum": [
+              "keyboard",
+              "gamepad",
+              "touch",
+              "debug-step"
+            ],
+            "type": "string"
+          },
+          "action": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "timeMs": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "pressed": {
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "required": [
+          "timeMs",
+          "tick",
+          "adapter",
+          "action",
+          "pressed"
+        ],
+        "additionalProperties": false
+      },
+      "type": "array"
+    },
+    "frameStates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scene",
+          "activeScenes",
+          "renderer",
+          "stage",
+          "seed",
+          "tick",
+          "timeMs",
+          "autopilot",
+          "effectsEnabled",
+          "canvas",
+          "actors",
+          "particles",
+          "cameraShake",
+          "selection"
+        ],
+        "properties": {
+          "scene": {
+            "type": "string",
+            "minLength": 1
+          },
+          "activeScenes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "renderer": {
+            "type": "string",
+            "enum": [
+              "canvas",
+              "webgl"
+            ]
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tick": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "timeMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "autopilot": {
+            "type": "boolean"
+          },
+          "effectsEnabled": {
+            "type": "boolean"
+          },
+          "canvas": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "actors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "kind",
+                "state",
+                "pose",
+                "facing",
+                "bounds",
+                "face",
+                "alpha",
+                "visible"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pose": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "facing": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right"
+                  ]
+                },
+                "bounds": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y",
+                    "width",
+                    "height"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "height": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  }
+                },
+                "face": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "x",
+                        "y",
+                        "width",
+                        "height"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "width": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "height": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "alpha": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "visible": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "minItems": 0
+          },
+          "particles": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cameraShake": {
+            "type": "boolean"
+          },
+          "selection": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "minItems": 3
+    },
+    "timingReviewReady": {
+      "type": "boolean"
+    },
+    "screenshotTimesMs": {
+      "items": {
+        "minimum": 0,
+        "type": "number"
+      },
+      "type": "array"
+    },
+    "maxScreenshotGapMs": {
+      "minimum": 0,
+      "type": "number"
+    }
+  },
+  "type": "object",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "required": [
+    "frameStates",
+    "inputs",
+    "screenshotTimesMs",
+    "maxScreenshotGapMs",
+    "timingReviewReady"
+  ]
+}

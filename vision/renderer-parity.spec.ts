@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { mkdirSync, appendFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, appendFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../src/core/constants'
 import { neutralInput } from '../src/core/types'
+import { visionOutput } from './output'
 import {
   colorRichness,
   coverage,
@@ -31,7 +32,7 @@ import {
  * under both renderers and requires their measurements to agree.
  */
 
-const OUT_DIR = 'artifacts/vision'
+const OUT_DIR = visionOutput('parity')
 
 /** How far the two renderers may drift before it counts as a real difference. */
 export const PARITY_TOLERANCE = {
@@ -152,6 +153,7 @@ test('renderer parity: canvas and WebGL render the same game', async ({ page }) 
   // ceiling, not a wait: nothing about the assertions changed.
   test.setTimeout(300_000)
   mkdirSync(OUT_DIR, { recursive: true })
+  if (!existsSync(join(OUT_DIR, 'findings.jsonl'))) writeFileSync(join(OUT_DIR, 'findings.jsonl'), '')
 
   const canvas = await captureScreens(page, 'canvas')
   const webgl = await captureScreens(page, 'webgl')

@@ -29,5 +29,10 @@ export default defineConfig({
   server: {
     port: 5174,
     strictPort: true,
+    // Capture packs and contract-test workspaces contain HTML/tsconfig files.
+    // They are evidence, not app source: watching them used to reload a live
+    // game in the middle of a recording when a fixture was written.
+    watch: { ignored: ['**/artifacts/**'] },
   },
+  optimizeDeps: { entries: ['index.html'] },
 })

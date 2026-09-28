@@ -17,8 +17,9 @@ review or art-quality pass. Fixtures are synthetic and explicitly labeled.
 | --- | --- |
 | catalog.json | Versioned minimum coverage, reference paths, individual criteria and capture/review recipes. |
 | schemas/*.schema.json | Strict portable JSON Schema draft 7 definitions for catalog, review, findings and state. |
-| types.ts | Matching TypeScript records for future capture/reviewer integration. |
+| types.ts | Matching TypeScript records shared by capture and reviewer validation. |
 | contracts.ts | Structural validation plus inventory, coverage, evidence and verdict consistency checks. |
+| capture/ | Playwright recipes, provenance manifests, freshness validation and the capture/check/index CLI. |
 | findings.json | Durable owner feedback, diagnosis confidence, historical repair links and separate model/owner resolution. |
 | state.json | Honest rollout and audit state; currently no audit has started. |
 
@@ -56,6 +57,40 @@ actual behavior and expected absence, or explicitly revise the catalog with
 reproduction evidence. A hidden body connection needs another view and remains
 unresolved until visible evidence supports it.
 
+## Capture
+
+`npm run ui:capture` executes catalog cases in a real browser and writes one
+run directory per invocation under ignored `artifacts/ui-review/<run-id>/`.
+It owns its server and never reuses one: dev captures serve on 127.0.0.1:5175,
+`--mode production` rebuilds `dist/` and serves it on 127.0.0.1:4320.
+
+- `--scope smoke` captures the bounded 80-case slice (desktop pose matrix,
+  mobile idle, hero attacks, title/select/result/gameover/gamecomplete,
+  touch/gamepad controls, one landscape stage opening). `--scope full`
+  captures all 1,624 catalog cases. `--scope task --case <id> ...` captures
+  only the listed case IDs; `--preset cast` selects the cast/pose/facing
+  matrix.
+- Every run writes full-viewport PNGs at native size, native face/body crops
+  plus a labeled 4x face enlargement, diagnostic overlays, per-action
+  sequences, timed motion frames with input/state traces and WebM recordings,
+  a `manifest.json` (source/catalog/config hashes, devices, exit statuses,
+  artifact hashes), a `review-draft.json` with every observation UNREVIEWED,
+  a `validation.json` freshness verdict and an `index.html` contact sheet.
+- `npm run ui:check -- artifacts/ui-review/<run-id>` re-validates a run:
+  source and catalog freshness, artifact byte hashes, pixel-exact crops,
+  visible scene/actor/pose/facing/renderer, device viewports, trace timing
+  and run completeness. It exits non-zero unless the run is complete.
+- `npm run ui:index -- artifacts/ui-review/<run-id>` rebuilds `index.html`
+  navigation without duplicating artifacts.
+
+A pose probe renders authored geometry deterministically; only `normal-play`
+motion evidence (real inputs, advancing ticks, effects enabled) can support
+timing judgments, and sparse frame spacing is recorded as a limitation rather
+than claimed as smoothness. Phone viewports are browser emulation. Partial or
+failed runs never advance the `last-complete-<scope>-<mode>` pointer. The
+reviewer contract in the next section consumes only independently validated
+runs; LOOP-UI-3 wires that reviewer step.
+
 ## Validation boundary and integration contract
 
 1. Call `schemaErrors(kind, unknownJson)` for portable structure checking.
@@ -70,16 +105,16 @@ unresolved until visible evidence supports it.
    The caller must independently compute source and catalog SHA-256 hashes and
    verify each supplied artifact's bytes before populating `verifiedEvidence`.
    Never copy these expected hashes from the report being checked. A missing
-   verified-evidence entry fails closed. LOOP-UI-2 implements that capture/I/O
-   layer, including actor visibility, crop coordinates, metadata and provenance.
+   verified-evidence entry fails closed. The capture layer (`quality/ui/capture/`)
+   implements that I/O, including actor visibility, crop coordinates, metadata and provenance.
 4. Every selected case needs every expected criterion/side exactly once. A judged
    observation must reference inspected, visible evidence from that case plus an
    inspected full frame. Gameplay anatomy also requires a referenced face crop
    for face/identity judgments and a body crop for the other checks; each crop
    must link to that full frame. Motion needs a
    referenced motion artifact with at least three increasing timestamps; frame
-   labels alone cannot establish it. The upcoming capture layer must prove that
-   those timestamps describe actual frames, speed and actions.
+   labels alone cannot establish it. The capture layer proves that those
+   timestamps describe actual frames, speed and actions.
 5. A valid review can still fail or remain unresolved. `accepted` is true only
    when all expected observations pass at score 4–5 with evidence. Missing,
    duplicated, stale, unknown or uninspected records invalidate it. No average
@@ -100,8 +135,9 @@ tasks pass.
 
 ## Remaining implementation
 
-- LOOP-UI-2: actual capture recipes and independently verified manifests, linked
-  native crops, timed normal-play evidence, freshness and per-run aggregation.
+- LOOP-UI-2: implemented - capture recipes, validated manifests, native crops,
+  timed normal-play evidence, freshness checks and per-run aggregation. See the
+  Capture section above; `npm run ui:contracts` runs the rejection tests.
 - LOOP-UI-3: sequential reviewer invocation, pending-review state, bounded audit
   slices, cadence, validated DONE/IDLE routing and compatible-provider behavior.
 - LOOP-UI-4: real model calibration against known defects, current full-game audit,

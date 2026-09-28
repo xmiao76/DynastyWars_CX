@@ -22,6 +22,43 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-28 13:20 - LOOP-UI-2 (attempt 1)
+
+- Status before: IN_PROGRESS with recipes, manifests, freshness validation and
+  per-run aggregation implemented but never proven live and undocumented.
+- Work completed: proved every capture path with real runs, all validating
+  complete with zero errors: dev pose-probe with native face/body crops plus
+  4x face enlargement (guanyu idle, eye-verified real gameplay pixels),
+  normal-play motion (39 trace states, 36 timed frames, live keyboard inputs,
+  567KB WebM; 230ms max gap honestly recorded as too sparse for smoothness
+  claims), title scene, phone portrait + landscape, and production mode on
+  owned port 4320 (fresh dist build). `ui:check` re-validates runs and
+  `ui:index` rebuilds navigation without duplicating artifacts. Documented all
+  three commands in `quality/ui/README.md` (new Capture section) and
+  `PROJECT.md`; plan status and `state.json` rollout.capture now complete.
+  Added an index-idempotence contract test. Archived ART-2 (queue back to 20
+  DONE). No `src/` game-code changes in this task.
+- Verification run: lint PASS; typecheck PASS; unit 256/256 PASS (67 quality
+  contract tests); vision 5/5 PASS with per-run aggregation verified live
+  (runs/<id>/summary.json complete, 5 attempts preserved, findings.jsonl 0
+  bytes, last-complete advanced); signal 13/13 PASS zero violations/page
+  errors; prodbuild 5/5 PASS. e2e 48/48 green across runs: two parallel full
+  runs showed 6 then 3 timeout/timing failures while the owner GA loop ran
+  heavy suites concurrently on this host (verified PIDs/ports; GA uses 5177,
+  no port conflict); every failed spec passes serially on identical code,
+  including finalstage in 43s vs 5.1m under contention. No thresholds touched.
+- Files changed: `test/quality/capture.test.ts`, `quality/ui/README.md`,
+  `quality/ui/state.json`, `PROJECT.md`, `docs/LOOP_VISUAL_REVIEW_PLAN.md`,
+  `TASKS.md`, `TASKS-ARCHIVE.md`, `PROGRESS.md`, plus the prior uncommitted
+  LOOP-UI-2 implementation (`quality/ui/capture/`, schemas, `vision/output.ts`,
+  `vision/reporter.ts`, `vision/results.ts`, vision specs, `vite.config.ts`,
+  `playwright.config.ts`, `package.json`/lockfile with tsx).
+- Result: LOOP-UI-2 complete. Local checkpoint prepared after verification.
+- Status after: LOOP-UI-2 DONE; LOOP-UI-3..4 TODO; DIFF-1 stays BLOCKED.
+- Remaining work: sequential reviewer routing (LOOP-UI-3), then calibration and
+  full-game audit (LOOP-UI-4) before the new visual workflow is active.
+- Next recommended task: LOOP-UI-3. No loop, scheduler, push or deployment started.
+
 ### 2026-09-28 11:19 - LOOP-UI-1 (attempt 1)
 
 - Status before: owner authorized implementation of the approved visual-loop

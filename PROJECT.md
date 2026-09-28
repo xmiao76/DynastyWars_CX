@@ -27,11 +27,15 @@ Use only commands that actually exist in this repository.
 - Producer signal (logic): `npm run signal`
 - Producer signal (visual): `npm run vision`
 - Visual review contract checks: `npm run ui:contracts`
+- Visual evidence capture: `npm run ui:capture` (`--scope smoke|full|task`, `--mode dev|production`, repeatable `--case <id>`, `--preset cast` for the cast/pose/facing matrix)
+- Capture validation: `npm run ui:check -- artifacts/ui-review/<run-id>`
+- Evidence index rebuild: `npm run ui:index -- artifacts/ui-review/<run-id>`
 
 The visual review foundation in `quality/ui/` adds a detailed coverage catalog,
 per-region observations and durable owner feedback. `npm run ui:contracts`
-checks these contracts; it does not capture or judge images. Fresh capture,
-reviewer routing and calibrated visual judgment are queued as LOOP-UI-2..4.
+checks these contracts; it does not capture or judge images. `npm run ui:capture`
+produces fresh gameplay evidence with validated manifests (see `quality/ui/README.md`);
+reviewer routing and calibrated visual judgment are queued as LOOP-UI-3..4.
 See `docs/VISUAL_STANDARD.md`. Numerical visual-health gates remain necessary
 but cannot establish human-looking faces, connected anatomy or owner acceptance.
 

@@ -1,4 +1,7 @@
 import { defineConfig } from '@playwright/test'
+import { visionRunId } from './vision/output'
+
+visionRunId() // Parent-owned run identity, inherited by spec workers and reporter.
 
 // Projects:
 //   chromium - human-flow e2e smoke tests (e2e/)
@@ -44,7 +47,7 @@ export default defineConfig({
     // Tests drive the audio pipeline without a hardware gesture every time.
     launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] },
   },
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [['list'], ['html', { open: 'never' }], ['./vision/reporter.ts']],
   projects: [
     {
       name: 'chromium',

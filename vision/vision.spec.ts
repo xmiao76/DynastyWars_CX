@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { mkdirSync, appendFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, appendFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../src/core/constants'
 import { RENDER_SCALE } from '../src/game/render'
+import { visionOutput } from './output'
 import { decideBotScript } from '../selfplay/bot'
 import { assessFrame, regionLegibility, type FrameImage, type MetricResult } from './metrics'
 import {
@@ -34,7 +35,7 @@ export const MAX_CHARACTER_DOMINANCE = 0.9
 // and writes artifacts/vision/{report.json, findings.jsonl}. The eval-loop
 // consumes findings.jsonl to file UI tasks when a render regresses.
 
-const OUT_DIR = 'artifacts/vision'
+const OUT_DIR = visionOutput('frames')
 
 let report: MetricResult[] = []
 
@@ -47,7 +48,7 @@ function fileFinding(kind: string, detail: object): void {
 // one list; a stale entry from a previous run would re-file finished work.
 test.beforeAll(() => {
   mkdirSync(OUT_DIR, { recursive: true })
-  writeFileSync(join(OUT_DIR, 'findings.jsonl'), '')
+  if (!existsSync(join(OUT_DIR, 'findings.jsonl'))) writeFileSync(join(OUT_DIR, 'findings.jsonl'), '')
 })
 
 /**
