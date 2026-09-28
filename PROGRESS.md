@@ -22,6 +22,38 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-28 02:19 - PRODUCER PASS (anatomy batch from owner rejection)
+
+- Status before: queue held only DIFF-1 (BLOCKED) + 20 DONE. Owner commit
+  3ed798a then carried durable feedback OWNER-20260928-FACES and
+  OWNER-20260928-JOINTS: gameplay faces, body shapes and joint connections
+  are rejected and must be investigated as defects, with my 01:44
+  nine-frame NO-DEFECT sweep recorded as a visual-review false negative.
+- Signals: not re-run. Tree is clean at 3ed798a (docs-only owner commit);
+  game code is byte-identical to the 01:40 green run (13/13 logic, 5/5
+  visual, empty findings). Re-running identical suites adds nothing.
+- New probe: judged parity-webgl-select and parity-webgl-game_combat by eye
+  (the renderer players actually get). They match canvas; no NEW defect
+  beyond the owner's reported faces/joints, which display-size inspection
+  corroborates (small isolated face marks, weak connections).
+- Investigation: read rig.ts `limbPath`/`chainPath` and confirmed the planning
+  doc's mechanism from source - the start-cap arc ends on one side while the
+  first edge leaves to the opposite side, so the path self-crosses and the
+  fill cancels mid-limb. ART-17's root cause is therefore established before
+  filing, not assumed.
+- Proposals (scratch: artifacts/producer/scratch-20260928-anatomy.md): filed
+  ART-17 (confirmed primitive repair, first), ART-18 (joint construction),
+  ART-19 (face structure), ART-20 (named identity) as TODO, in the doc's
+  candidate order. Rejected a movement/feedback audit (no concrete
+  observations; the doc forbids inventing defects from stills). Deferred
+  LOOP-UI-1..4 framework tasks (owner still editing that plan).
+- Files changed: `TASKS.md`, `PROGRESS.md`.
+- Result: COMPLETED - four producer proposals accepted and filed. No code
+  touched; no source files edited.
+- Status after: 4 TODO (ART-17..20) + DIFF-1 BLOCKED + 20 DONE.
+- Remaining work or blocker: ART-17 is the next consumer iteration.
+- Next recommended task: ART-17.
+
 ### 2026-09-28 02:14 - LOOP-VISUAL-PLAN (planning refinement 2)
 
 - Status before: owner rejected gameplay faces and joint connections and asked

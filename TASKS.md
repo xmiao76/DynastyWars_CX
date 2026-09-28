@@ -12,6 +12,95 @@ and scanning a long tail of finished work costs something each time.
 
 Add future enhancement tasks below this heading.
 
+### ART-17 - Shared limb primitives draw hollow, self-crossed fills
+
+- Status: TODO
+- Requirement: repair `limbPath`/`chainPath` in `src/game/art/rig.ts` so
+  filled limbs are continuous. Owner feedback OWNER-20260928-JOINTS; the
+  planning probe drew `limbPath` A=(30,40) B=(190,40) 20/20 and found alpha 0
+  across the middle, and `chainPath` pinched to alpha 32 off-joint. Source
+  reading confirms the mechanism: the start-cap arc ends on one side while
+  the first edge leaves to the opposite side, so the path crosses itself
+  and the fill cancels. `figureShapes` uses these helpers for torso, neck,
+  arms, legs and boots; `drawDetails` for nose/brows/mouth; weapons for
+  shafts/grips - one shared cause, many symptoms.
+- Acceptance criteria:
+  - [ ] Diagnostic inputs fill: opaque middle at required angles and bends
+  - [ ] Current broken paths kept as negative controls that fail the new checks
+  - [ ] No detached-cap, pinched-elbow or hourglass-joint regressions anywhere
+    in the shared cast (all kinds, poses, facings, builds)
+  - [ ] Faces, bodies and weapons re-checked: the shared helper touches all
+    three, and existing suites pass unchanged in what they assert
+  - [ ] Before/after real gameplay frames show visibly improved limbs
+  - [ ] Lint, typecheck, unit, e2e, vision, signal and prodbuild pass
+- Scope: rig primitives, geometry regression tests, evidence. No combat,
+  reach, timing or assignment changes. No push or deployment.
+
+### ART-18 - Shoulders, elbows, wrists and grips must read as connected anatomy
+
+- Status: TODO
+- Requirement: audit then repair every link in the torso-shoulder-upper
+  arm-forearm-hand-weapon chain (both arms, near/far), plus neck/head
+  attachment, hips/knees/ankles/feet and ground contact, per the region
+  table in docs/CHARACTER_GAMEPLAY_REVIEW_PLAN.md. Owner feedback
+  OWNER-20260928-JOINTS, corroborated by sampled Zhao Yun/soldier frames.
+  Follows ART-17: assign each defect to the shared primitive versus an
+  independent cause (layering, hand form, shoulder overlap, draw order).
+- Acceptance criteria:
+  - [ ] Per-link observations recorded against linked crops from unmodified
+    real gameplay frames at display size; occluded links re-sampled in
+    another pose, never passed unseen
+  - [ ] All named links read as connected anatomy across required
+    poses/facings/builds; no floating shafts, detached shoulders or
+    palm-through weapons
+  - [ ] Shared-vs-independent diagnosis written down per defect family
+  - [ ] Before/after matched frames; adjacent anatomy checked for new breaks
+  - [ ] Lint, typecheck, unit, e2e, vision, signal and prodbuild pass
+- Scope: joint construction, layering, hand/grip form, tests, evidence.
+  No combat, reach, timing or assignment changes. No push or deployment.
+
+### ART-19 - Gameplay faces must read as plausible humans at display size
+
+- Status: TODO
+- Requirement: repair gameplay face structure so heroes and troops read as
+  believable human faces in real gameplay frames - coherent skull, eye
+  line, eye/nose/mouth spacing and perspective, jaw/chin, neck attachment.
+  Owner feedback OWNER-20260928-FACES; sampled Zhao Yun/soldier faces read
+  as isolated marks. Investigate landmark placement and shared-primitive
+  contribution; an arbitrary arrangement of contrasting marks fails.
+- Acceptance criteria:
+  - [ ] All five heroes plus troop types judged plausible humans at display
+    size in unmodified gameplay frames, recorded per actor with linked crops
+  - [ ] Unchanged color/contrast/texture metrics cannot stand in for this
+    judgment; new checks target landmark coherence, not pixel counts
+  - [ ] Misplaced-landmark negative control fails; proper small-scale faces
+    pass as positive controls across pose/build variations
+  - [ ] Before/after matched frames; portraits and identity briefs are
+    references, not auto-passes
+  - [ ] Lint, typecheck, unit, e2e, vision, signal and prodbuild pass
+- Scope: gameplay face geometry/landmarks, tests, evidence. Portraits stay
+  as approved references. No combat changes. No push or deployment.
+
+### ART-20 - Named-character identity must hold in gameplay, not just portraits
+
+- Status: TODO
+- Requirement: verify each named hero and boss against documented designs
+  (hero identity briefs, HERO_FACE docs, ART-2 boss designs) in gameplay
+  frames: distinguishing face structure, hair/beard, age, headgear. Owner
+  feedback OWNER-20260928-FACES identity half; the complete comparison was
+  never performed. Follows ART-17-19 repairs.
+- Acceptance criteria:
+  - [ ] Per-character evidence rows vs documented traits; no pass from
+    portrait quality, palette difference or name label alone
+  - [ ] Mismatches repaired in gameplay art, or bounded design-definition
+    follow-ups filed where the target design is genuinely missing
+  - [ ] Unnamed troops held only to credible-human + consistent-role standard
+  - [ ] Before/after matched frames where art changed
+  - [ ] Lint, typecheck, unit, e2e, vision, signal and prodbuild pass
+- Scope: identity verification and resulting gameplay-art fixes, tests,
+  evidence. No invented historical likenesses for unnamed soldiers. No
+  combat changes. No push or deployment.
+
 ### ART-16 - Naturalistic, legend-faithful hero faces
 
 - Status: DONE
