@@ -22,6 +22,21 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-29 02:55 - OWNER REQUEUE
+
+- Status before: LOOP-UI-4 BLOCKED after the three-attempt guard.
+- Work completed: owner explicitly reset LOOP-UI-4 to TODO. Removed the stale
+  blocked status and recorded that supervised repair attempts are re-armed.
+- Verification run: `npm run ui:route` PASS and selected consumer
+  `LOOP-UI-4 (attempt 4)` without `mustBlock`, explicitly noting that the
+  owner re-queue re-arms supervised attempts. No code changed.
+- Files changed: `TASKS.md`, `PROGRESS.md`.
+- Result: LOOP-UI-4 restored to actionable TODO status.
+- Status after: LOOP-UI-4 TODO; DIFF-1 remains BLOCKED.
+- Remaining work or blocker: unchanged audit workload and final gates.
+- Next recommended task: LOOP-UI-4 under the re-armed supervised attempt
+  budget.
+
 ### 2026-09-29 02:50 - LOOP-UI-4 (attempt 4 guard)
 
 - Status before: IN_PROGRESS after three repair attempts, with one repaired
