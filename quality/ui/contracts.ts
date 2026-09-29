@@ -28,7 +28,7 @@ const motionStates = {
   bosses: ['idle', 'walk', 'attack', 'hitstun', 'dying', 'dead'],
 }
 
-function duplicates(values: string[], label: string): string[] {
+function duplicates<T>(values: T[], label: string): string[] {
   return values.length === new Set(values).size ? [] : [`Duplicate ${label}`]
 }
 function sameSet(a: string[], b: string[]): boolean {
@@ -140,9 +140,28 @@ export function findingErrors(value: unknown, catalog: Catalog): string[] {
   if (errors.length) return errors
   const { findings } = value as Findings
   errors.push(...duplicates(findings.map(f => f.id), 'findings'))
+  const ranked = findings.map(f => f.priorityRank).filter((rank): rank is number => rank !== null)
+  errors.push(...duplicates(ranked, 'finding priority ranks'))
+  const byId = new Map(findings.map(f => [f.id, f]))
+  const cases = new Map(expandCatalog(catalog).map(c => [c.id, c]))
   for (const finding of findings) {
     for (const id of finding.scope.criteria) if (!catalog.criteria.some(c => c.id === id)) errors.push(`Unknown finding criterion: ${id}`)
-    if (finding.rootCause.status === 'confirmed' && !finding.rootCause.codeLocations.length) errors.push(`Confirmed cause needs a source location: ${finding.id}`)
+    for (const id of finding.scope.caseIds) if (!cases.has(id)) errors.push(`Unknown finding case: ${id}`)
+    if (finding.source === 'reviewer' && finding.scope.caseIds.length === 0) errors.push(`Reviewer finding needs concrete cases: ${finding.id}`)
+    for (const id of finding.reproduction.deviceIds) if (!catalog.devices.some(d => d.id === id)) errors.push(`Unknown finding device: ${id}`)
+    if (finding.rootCause.status === 'confirmed' && (!finding.rootCause.codeLocations.length || finding.rootCause.confidence !== 'high')) {
+      errors.push(`Confirmed cause needs a source location and high confidence: ${finding.id}`)
+    }
+    if (finding.rootCause.status === 'uninvestigated' && finding.rootCause.confidence !== 'low') errors.push(`Uninvestigated cause must keep low confidence: ${finding.id}`)
+    if (finding.disposition.status === 'duplicate') {
+      const original = finding.disposition.duplicateOf ? byId.get(finding.disposition.duplicateOf) : undefined
+      if (!original || original.id === finding.id) errors.push(`Duplicate disposition needs another finding: ${finding.id}`)
+    } else if (finding.disposition.duplicateOf !== null) {
+      errors.push(`Only duplicate dispositions can link duplicateOf: ${finding.id}`)
+    }
+    if (['accepted', 'needs-investigation'].includes(finding.disposition.status) && finding.priorityRank === null) {
+      errors.push(`Actionable finding needs a priority rank: ${finding.id}`)
+    }
     if (finding.status === 'owner-accepted' && (finding.resolution.owner !== 'accepted' || !finding.resolution.ownerEvidence)) errors.push(`Missing owner acceptance: ${finding.id}`)
     if (finding.resolution.owner === 'accepted' && (finding.status !== 'owner-accepted' || !finding.resolution.ownerEvidence)) errors.push(`Inconsistent owner acceptance: ${finding.id}`)
     if (finding.status === 'model-resolved' && !finding.resolution.model) errors.push(`Missing model resolution: ${finding.id}`)
@@ -298,12 +317,14 @@ export function assessReview(value: unknown, catalog: Catalog, findings: Finding
     }
     const judged = observation.verdict === 'PASS' || observation.verdict === 'FAIL'
     if (judged) {
+      if (observation.confidence === null) errors.push(`Judged observation needs confidence: ${key}`)
       if (!checkable || !fullFrame) errors.push(`Uninspected or missing full-frame evidence: ${key}`)
       if (!crop) errors.push(`Missing inspected ${region} crop: ${key}`)
       if (reviewCase.mode === 'gameplay-motion' && !motion) errors.push(`Motion cannot be judged from stills: ${key}`)
       if (checkable && fullFrame && crop && (reviewCase.mode !== 'gameplay-motion' || motion)) result.inspected++
     } else {
       if (observation.score !== null) errors.push(`Unresolved observation must not have a score: ${key}`)
+      if (observation.confidence !== null) errors.push(`Unresolved observation must not claim confidence: ${key}`)
     }
     if (observation.verdict === 'PASS') {
       if (observation.score === null || observation.score < 4 || observation.findingIds.length) errors.push(`PASS contradicts score or findings: ${key}`)

@@ -76,9 +76,10 @@ Execute exactly one bounded producer iteration:
      measure). Archive the note after filing so the evidence remains available.
 4. Turn findings into proposals, using the project's proposal tool if it has
    one. Reviewer findings recorded in `quality/ui/findings.json` during fix
-   reviews are proposal input too: deduplicate by cause, not by wording, and
-   promote at most five ready tasks per batch. Write proposals to a scratch
-   file; never straight into `TASKS.md`.
+   reviews are proposal input too: deduplicate by cause, not by wording,
+   preserve the structured reproduction/appearance/impact/proposal fields, and
+   promote at most five ready tasks per batch in `priorityRank` order. Write
+   proposals to a scratch file; never straight into `TASKS.md`.
 5. Judge every proposal (logic OR visual). A finding is evidence that
    something looked wrong, not a decision that it must be fixed. For each,
    choose exactly one:

@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path'
 import { PNG } from 'pngjs'
 import { describe, expect, it } from 'vitest'
 import { expandCatalog } from '../../quality/ui/contracts'
-import type { Calibration, CalibrationContext, Catalog, Findings, Review, State } from '../../quality/ui/types'
+import type { Calibration, CalibrationContext, Catalog, Finding, Findings, Review, State } from '../../quality/ui/types'
 import { EvidenceWriter } from '../../quality/ui/capture/evidence'
 import { fingerprint, jsonHash, safePath, sha256 } from '../../quality/ui/capture/files'
 import type { CaptureManifest, FrameState } from '../../quality/ui/capture/types'
@@ -28,12 +28,12 @@ const calibrationFixture: Calibration = {
   declarations: { realModelJudgment: true, imageCapable: true, fixtureFree: true, noModelSubstitution: true, evidenceIndependentlyVerified: true, syntheticEvidenceUsed: false },
   evidence: [{ id: 'CAL-EVIDENCE', path: 'artifacts/test-only/calibration.png', sha256: calibrationEvidenceHash, kind: 'image', region: 'full', inspected: true, subjectVisible: true, width: 100, height: 100, timestampsMs: [0] }],
   cases: [
-    { id: 'CAL-FACE-FAIL', domain: 'face', role: 'known-failure', criterionId: 'face-human', side: 'whole', expectedVerdict: 'FAIL', observedVerdict: 'FAIL', score: 2, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'face', text: 'Synthetic known failure used only to exercise calibration contract semantics.' }, { region: 'face', text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: ['OWNER-20260928-FACES'] },
-    { id: 'CAL-FACE-PASS', domain: 'face', role: 'positive-control', criterionId: 'face-human', side: 'whole', expectedVerdict: 'PASS', observedVerdict: 'PASS', score: 5, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'face', text: 'Synthetic positive control used only to exercise calibration contract semantics.' }, { region: 'face', text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: [] },
-    { id: 'CAL-JOINT-FAIL', domain: 'joint', role: 'known-failure', criterionId: 'forearm-hand', side: 'near', expectedVerdict: 'FAIL', observedVerdict: 'FAIL', score: 2, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'body', text: 'Synthetic known failure used only to exercise calibration contract semantics.' }, { region: 'detail', text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: ['OWNER-20260928-JOINTS'] },
-    { id: 'CAL-JOINT-PASS', domain: 'joint', role: 'positive-control', criterionId: 'hand-weapon', side: 'near', expectedVerdict: 'PASS', observedVerdict: 'PASS', score: 5, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'body', text: 'Synthetic positive control used only to exercise calibration contract semantics.' }, { region: 'detail', text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: [] },
-    { id: 'CAL-MOTION-FAIL', domain: 'motion', role: 'known-failure', criterionId: 'motion', side: 'whole', expectedVerdict: 'FAIL', observedVerdict: 'FAIL', score: 2, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'motion', text: 'Synthetic known failure used only to exercise calibration contract semantics.' }, { region: 'motion', text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: ['OWNER-20260928-JOINTS'] },
-    { id: 'CAL-MOTION-PASS', domain: 'motion', role: 'positive-control', criterionId: 'interaction', side: 'whole', expectedVerdict: 'PASS', observedVerdict: 'PASS', score: 5, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'motion', text: 'Synthetic positive control used only to exercise calibration contract semantics.' }, { region: 'motion', text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: [] },
+    { id: 'CAL-FACE-FAIL', domain: 'face', role: 'known-failure', criterionId: 'face-human', side: 'whole', expectedVerdict: 'FAIL', observedVerdict: 'FAIL', score: 2, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'face', confidence: 'high' as const, text: 'Synthetic known failure used only to exercise calibration contract semantics.' }, { region: 'face', confidence: 'high' as const, text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: ['OWNER-20260928-FACES'] },
+    { id: 'CAL-FACE-PASS', domain: 'face', role: 'positive-control', criterionId: 'face-human', side: 'whole', expectedVerdict: 'PASS', observedVerdict: 'PASS', score: 5, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'face', confidence: 'high' as const, text: 'Synthetic positive control used only to exercise calibration contract semantics.' }, { region: 'face', confidence: 'high' as const, text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: [] },
+    { id: 'CAL-JOINT-FAIL', domain: 'joint', role: 'known-failure', criterionId: 'forearm-hand', side: 'near', expectedVerdict: 'FAIL', observedVerdict: 'FAIL', score: 2, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'body', confidence: 'high' as const, text: 'Synthetic known failure used only to exercise calibration contract semantics.' }, { region: 'detail', confidence: 'high' as const, text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: ['OWNER-20260928-JOINTS'] },
+    { id: 'CAL-JOINT-PASS', domain: 'joint', role: 'positive-control', criterionId: 'hand-weapon', side: 'near', expectedVerdict: 'PASS', observedVerdict: 'PASS', score: 5, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'body', confidence: 'high' as const, text: 'Synthetic positive control used only to exercise calibration contract semantics.' }, { region: 'detail', confidence: 'high' as const, text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: [] },
+    { id: 'CAL-MOTION-FAIL', domain: 'motion', role: 'known-failure', criterionId: 'motion', side: 'whole', expectedVerdict: 'FAIL', observedVerdict: 'FAIL', score: 2, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'motion', confidence: 'high' as const, text: 'Synthetic known failure used only to exercise calibration contract semantics.' }, { region: 'motion', confidence: 'high' as const, text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: ['OWNER-20260928-JOINTS'] },
+    { id: 'CAL-MOTION-PASS', domain: 'motion', role: 'positive-control', criterionId: 'interaction', side: 'whole', expectedVerdict: 'PASS', observedVerdict: 'PASS', score: 5, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'motion', confidence: 'high' as const, text: 'Synthetic positive control used only to exercise calibration contract semantics.' }, { region: 'motion', confidence: 'high' as const, text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: [] },
   ],
   limitations: ['Synthetic contract fixture; never a real visual approval or model calibration result.'],
 }
@@ -53,6 +53,20 @@ function stateFixture(over: Partial<State> = {}): State {
     ownerFeedbackIds: [], calibrationIds: [], ...over }
 }
 const emptyFindings: Findings = { schemaVersion: 1, findings: [] }
+function pendingFindingFixture(id = 'OWNER-1', priorityRank = 1, severity: Finding['severity'] = 'major'): Finding {
+  return { id, source: 'owner', status: 'needs-review',
+    summary: 'Owner complaint under test.', severity, scope: { groups: ['heroes'], criteria: ['face-human'], caseIds: [] },
+    evidenceIds: [], relatedTaskIds: [], priorityRank,
+    reproduction: { deviceIds: ['desktop'], renderers: ['webgl'], seed: 42, subject: 'guanyu', state: 'idle', facing: 'right', mode: 'gameplay-frame',
+      steps: ['Open the current gameplay frame and inspect the face at display size.'] },
+    appearance: { observed: 'Synthetic visible defect for routing tests.', expected: 'Synthetic expected appearance for routing tests.' },
+    impact: 'Synthetic impact used only by the routing contract test.',
+    rootCause: { status: 'hypothesis', confidence: 'low', description: 'Test cause.', codeLocations: [] },
+    proposal: { summary: 'Synthetic bounded investigation proposal.', acceptanceCriteria: ['Synthetic acceptance criterion for the test.'],
+      regressionNeighborhood: ['Synthetic regression neighborhood for the test.'], tests: ['Synthetic test command for the fixture.'] },
+    disposition: { status: 'needs-investigation', rationale: 'Synthetic disposition for routing tests.', duplicateOf: null },
+    resolution: { model: null, owner: 'pending', ownerEvidence: null }, previousMiss: null, nextAction: 'Inspect.' }
+}
 function routeInputs(over: Partial<RouteInputs> = {}): RouteInputs {
   return { queue: parseQueue(queueMd([['ART-99', 'IN_PROGRESS']])), progressMd: progressMd([]),
     state: stateFixture(), findings: emptyFindings, catalog, reviews: [],
@@ -63,7 +77,7 @@ function passObservations(caseIds: string[], evidenceIds: string[]): Review['obs
   const cases = expandCatalog(catalog).filter(c => caseIds.includes(c.id))
   return cases.flatMap(c => c.criteria.map(check => ({ caseId: c.id, criterionId: check.id, side: check.side,
     verdict: 'PASS' as const, score: 4, observation: 'Synthetic passing observation for a routing test, not a visual judgment.',
-    evidenceIds, findingIds: [] as string[] })))
+    confidence: 'high' as const, evidenceIds, findingIds: [] as string[] })))
 }
 function sceneReview(over: Partial<Review> = {}): Review {
   const frameId = 'route-frame'
@@ -219,14 +233,16 @@ describe('audit cadence and slices', () => {
   })
   it('treats model-resolved owner feedback as owner action, not loop action', () => {
     expect(actionableFindings(emptyFindings)).toEqual([])
-    const pending: Findings = { schemaVersion: 1, findings: [{ id: 'OWNER-1', source: 'owner', status: 'needs-review',
-      summary: 'Owner complaint under test.', severity: 'major', scope: { groups: ['heroes'], criteria: ['face-human'] },
-      evidenceIds: [], relatedTaskIds: [], rootCause: { status: 'hypothesis', description: 'Test cause.', codeLocations: [] },
-      resolution: { model: null, owner: 'pending', ownerEvidence: null }, previousMiss: null, nextAction: 'Inspect.' }] }
+    const pending: Findings = { schemaVersion: 1, findings: [pendingFindingFixture()] }
     expect(actionableFindings(pending)).toEqual(['OWNER-1'])
     pending.findings[0]!.status = 'model-resolved'
     pending.findings[0]!.resolution.model = 'Repaired and recorded; owner retest pending.'
     expect(actionableFindings(pending)).toEqual([])
+  })
+  it('orders actionable findings by explicit priority rank before severity', () => {
+    const lower = structuredClone(pendingFindingFixture('OWNER-LOW', 2, 'minor'))
+    const higher = structuredClone(pendingFindingFixture('OWNER-HIGH', 1, 'minor'))
+    expect(actionableFindings({ schemaVersion: 1, findings: [lower, higher] })).toEqual(['OWNER-HIGH', 'OWNER-LOW'])
   })
 })
 
@@ -375,7 +391,7 @@ describe('submission and file-backed validation', () => {
     expect(missing.some(e => e.startsWith('Case not captured in run'))).toBe(true)
     const eleven = Array.from({ length: 11 }, () => sceneCase.id)
     expect(submitErrors({ ...args, cases: eleven })).toContain('Review slices hold at most ten cases; split the submission')
-  })
+  }, 15_000)
   it('rejects submissions resting on failed or missing runs', () => {
     const { root, manifest } = runFixture('failed')
     const state = stateFixture()

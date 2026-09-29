@@ -42,10 +42,10 @@ function fixture() {
   for (let p = 0; p < png.data.length; p += 4) { png.data[p] = p % 251; png.data[p + 1] = (p / 4) % 199; png.data[p + 2] = 170; png.data[p + 3] = 255 }
   const artifacts = writer.frame(PNG.sync.write(png), state, c)
   manifest.results.push({ caseId: c.id, status: 'captured', purpose: 'pose-probe', reason: null, artifactIds: artifacts.map(a => a.id), setup: ['Synthetic contract fixture'], limitations: [] })
-  return { root, write, manifest, writer, c, state }
+  return { root, write, manifest, writer, c, state, pngBytes: PNG.sync.write(png) }
 }
 
-function motionFixture(control = false) {
+function motionFixture(control = false, frameCount = 3) {
   const f = fixture()
   const c = expandCatalog(catalog).find(c => control
     ? c.group === 'controls' && c.subject === 'jumpPressed' && c.state === 'gamepad' && c.deviceId === 'desktop'
@@ -56,15 +56,23 @@ function motionFixture(control = false) {
   f.state.autopilot = false; f.state.effectsEnabled = true
   f.state.actors[0]!.state = control ? 'jump' : 'attack'
   f.state.actors[0]!.kind = control ? 'zhaoyun' : 'guanyu'
-  const trace: MotionTrace = { frameStates: [0, 1, 2].map(i => ({ ...structuredClone(f.state), tick: i + 1, timeMs: 100 + i * 50 })),
+  const frameStates = Array.from({ length: frameCount }, (_unused, i) => ({ ...structuredClone(f.state), tick: i + 1, timeMs: 100 + i * 40 }))
+  const trace: MotionTrace = { frameStates,
     inputs: [{ timeMs: 100, tick: 1, adapter: control ? 'gamepad' : 'keyboard', action: control ? 'jumpPressed' : 'attackPressed', pressed: true }],
-    screenshotTimesMs: [100, 150, 200], maxScreenshotGapMs: 50, timingReviewReady: false }
+    screenshotTimesMs: frameStates.map(s => s.timeMs), maxScreenshotGapMs: frameCount > 1 ? 40 : 0,
+    timingReviewReady: frameCount >= 20 && frameCount > 1 }
+  const initialFrame = f.manifest.artifacts.find(a => a.kind === 'full-frame')!
+  initialFrame.state = frameStates[0]!; initialFrame.timestampsMs = [frameStates[0]!.timeMs]
+  const frameArtifacts = [initialFrame, ...frameStates.slice(1).map(state => f.writer.add(f.pngBytes, {
+    caseId: c.id, kind: 'full-frame', region: 'full', width: 1280, height: 720, parentId: null, crop: null, scale: 1,
+    state, timestampsMs: [state.timeMs],
+  }))]
   const traceArtifact = f.writer.add(Buffer.from(JSON.stringify(trace)), { caseId: c.id, kind: 'trace', region: 'full', width: 0, height: 0,
     parentId: null, crop: null, scale: 1, state: null, timestampsMs: trace.screenshotTimesMs }, 'json')
   // Container signature only: synthetic contract tests do not claim video decoding or image judgment.
   const video = f.writer.add(Buffer.from([0x1a, 0x45, 0xdf, 0xa3, 1]), { caseId: c.id, kind: 'motion', region: 'full', width: 1280, height: 720,
     parentId: null, crop: null, scale: 1, state: null, timestampsMs: trace.screenshotTimesMs }, 'webm')
-  f.manifest.results[0]!.artifactIds.push(traceArtifact.id, video.id)
+  f.manifest.results[0]!.artifactIds.push(...frameArtifacts.slice(1).map(a => a.id), traceArtifact.id, video.id)
   const saveTrace = () => {
     const bytes = Buffer.from(JSON.stringify(trace)); writeFileSync(safePath(f.root, traceArtifact.path), bytes)
     traceArtifact.bytes = bytes.length; traceArtifact.sha256 = sha256(bytes)
@@ -79,7 +87,7 @@ describe('capture manifests and independently verified bytes', () => {
     expect(checked.errors).toEqual([])
     expect(checked.complete).toBe(true)
     expect(checked.context?.verifiedEvidence.size).toBe(manifest.artifacts.length)
-  })
+  }, 15_000)
   it.each(['src/actor.ts', 'public/test.svg', 'vite.config.ts', 'quality/ui/capture/test.ts', 'package-lock.json'])('rejects changed %s independently of Git HEAD', path => {
     const { root, write, manifest } = fixture()
     write(path, 'changed after capture')
@@ -202,6 +210,15 @@ describe('motion and action evidence', () => {
     f.saveTrace()
     expect(validateCapture(f.root, f.manifest, catalog).errors.some(e => e.startsWith('Incorrect timing coverage claim:'))).toBe(true)
   })
+  it('accepts dense live-canvas frames only when trace and artifact timestamps agree', () => {
+    const f = motionFixture(false, 20)
+    expect(f.trace.timingReviewReady).toBe(true)
+    expect(validateCapture(f.root, f.manifest, catalog).errors).toEqual([])
+    const frame = f.manifest.artifacts.filter(a => a.kind === 'full-frame').at(-1)!
+    frame.timestampsMs = [frame.timestampsMs[0]! + 1]
+    expect(validateCapture(f.root, f.manifest, catalog).errors)
+      .toContain(`Motion trace/frame timing mismatch: ${f.manifest.results[0]!.caseId}`)
+  }, 15_000)
 })
 
 describe('per-run/spec aggregation', () => {

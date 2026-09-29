@@ -25,9 +25,25 @@ export interface Finding {
   id: string; source: 'owner' | 'reviewer'
   status: 'open' | 'needs-review' | 'model-resolved' | 'owner-accepted'
   summary: string; severity: 'blocking' | 'major' | 'minor'
-  scope: { groups: Group[]; criteria: string[] }
+  scope: { groups: Group[]; criteria: string[]; caseIds: string[] }
   evidenceIds: string[]; relatedTaskIds: string[]
-  rootCause: { status: 'uninvestigated' | 'hypothesis' | 'confirmed'; description: string; codeLocations: string[] }
+  priorityRank: number | null
+  reproduction: {
+    deviceIds: string[]; renderers: ('webgl' | 'canvas')[]; seed: number | null
+    subject: string | null; state: string | null; facing: 'left' | 'right' | 'na'
+    mode: Catalog['rules'][number]['mode'] | null; steps: string[]
+  }
+  appearance: { observed: string; expected: string }
+  impact: string
+  rootCause: {
+    status: 'uninvestigated' | 'hypothesis' | 'confirmed'
+    confidence: 'low' | 'medium' | 'high'; description: string; codeLocations: string[]
+  }
+  proposal: { summary: string; acceptanceCriteria: string[]; regressionNeighborhood: string[]; tests: string[] }
+  disposition: {
+    status: 'accepted' | 'duplicate' | 'intended' | 'needs-investigation' | 'owner-decision' | 'detector-issue'
+    rationale: string; duplicateOf: string | null
+  }
   resolution: { model: string | null; owner: 'pending' | 'accepted' | 'rejected'; ownerEvidence: string | null }
   previousMiss: string | null; nextAction: string
 }
@@ -47,7 +63,8 @@ export interface Review {
   observations: {
     caseId: string; criterionId: string; side: Side
     verdict: 'PASS' | 'FAIL' | 'UNREVIEWED' | 'OCCLUDED'
-    score: number | null; observation: string; evidenceIds: string[]; findingIds: string[]
+    score: number | null; confidence: 'low' | 'medium' | 'high' | null
+    observation: string; evidenceIds: string[]; findingIds: string[]
   }[]
 }
 export interface ReviewContext {
@@ -72,6 +89,7 @@ export interface CalibrationEvidence {
 }
 export interface CalibrationObservation {
   region: 'face' | 'body' | 'detail' | 'motion'
+  confidence: 'low' | 'medium' | 'high'
   text: string
 }
 export interface CalibrationCase {

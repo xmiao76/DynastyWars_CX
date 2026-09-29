@@ -16,9 +16,16 @@ invent inspected screenshots, diagnosis certainty or owner approval.
 - Expected appearance: specific reference/design trait and visible acceptance
   condition; distinguish human plausibility from named identity.
 - Verdict: per-criterion score, observation and PASS/FAIL/UNREVIEWED/OCCLUDED.
-- Cause: confirmed / hypothesis / uninvestigated; code location and diagnostic
-  evidence. One shared cause may link multiple actors; do not assume all do.
-- Impact/severity and priority; deduplication links to existing findings/tasks.
+- Cause: confirmed / hypothesis / uninvestigated; code location, diagnostic
+  evidence and explicit confidence. One shared cause may link multiple actors;
+  do not assume all do.
+- Impact/severity and priority rank; deduplication links to existing findings/tasks.
+- Reproduction fields: device, renderer, seed, subject/state/facing/mode and
+  exact steps. Reviewer findings must include concrete catalog case IDs.
+- Expected versus observed appearance and player-visible impact.
+- Bounded proposal: smallest coherent fix, acceptance criteria, regression
+  neighborhood and tests. Record disposition as accepted, duplicate, intended,
+  needs-investigation, owner-decision or detector-issue with rationale.
 - Previous miss: which capture, metric or review previously missed this and why.
 - Resolution: model repair/review separately from owner retest and response.
 

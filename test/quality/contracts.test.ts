@@ -81,6 +81,7 @@ function reviewFixture(mode: 'gameplay-frame' | 'gameplay-motion' = 'gameplay-fr
     reviewer: { provider: 'fixture', model: 'no-model-was-invoked', canInspectImages: true }, caseIds: [c.id], evidence,
     taskId: null, createdAt: '2026-09-28T00:00:00.000Z',
     observations: c.criteria.map(check => ({ caseId: c.id, criterionId: check.id, side: check.side, verdict: 'PASS', score: 4,
+      confidence: 'high' as const,
       observation: 'Synthetic assertion for a contract test; this is not a real visual observation.', evidenceIds: evidence.map(e => e.id), findingIds: [] })),
   }
   const context: ReviewContext = { catalogSha256: catalogHash, sourceSha256: sourceHash, verifiedEvidence: new Map(evidence.map(e => [e.id, e.sha256])) }
@@ -160,7 +161,7 @@ describe('review records fail closed', () => {
   })
   it('keeps occlusion unresolved and disallows a score for an unseen joint', () => {
     const { report, context } = reviewFixture()
-    Object.assign(report.observations[0]!, { verdict: 'OCCLUDED', score: null, observation: 'Face hidden by the weapon in this frame; request another view.' })
+    Object.assign(report.observations[0]!, { verdict: 'OCCLUDED', score: null, confidence: null, observation: 'Face hidden by the weapon in this frame; request another view.' })
     const result = assessReview(report, catalog, findings, context)
     expect(result.valid).toBe(true)
     expect(result.accepted).toBe(false)
@@ -182,6 +183,13 @@ describe('review records fail closed', () => {
     expect(assessReview(report, catalog, findings, context).errors).toEqual(expect.arrayContaining([
       'Reviewer has no image inspection capability', 'Stale source fingerprint', 'Stale catalog fingerprint', 'Unverified evidence bytes: test-frame',
     ]))
+  })
+  it('requires confidence for judged observations and forbids confidence without a verdict', () => {
+    const { report, context } = reviewFixture()
+    report.observations[0]!.confidence = null
+    expect(assessReview(report, catalog, findings, context).errors).toContain(`Judged observation needs confidence: ${report.observations[0]!.caseId}:${report.observations[0]!.criterionId}:${report.observations[0]!.side}`)
+    Object.assign(report.observations[0]!, { verdict: 'UNREVIEWED', score: null, confidence: 'high' })
+    expect(assessReview(report, catalog, findings, context).errors.some(e => e.startsWith('Unresolved observation must not claim confidence'))).toBe(true)
   })
   it('rejects an evidence claim without independent verification', () => {
     const { report, context } = reviewFixture()
@@ -253,6 +261,26 @@ describe('owner feedback and rollout state', () => {
     expect(findingErrors(changed, catalog)).toContain('Missing owner acceptance: OWNER-20260928-FACES')
     const { context } = reviewFixture()
     expect(stateErrors({ ...initialState, ownerFeedbackIds: [] }, catalog, findings, [], context)).toContain('Dropped owner feedback: OWNER-20260928-JOINTS')
+  })
+  it('rejects duplicate ranks, invalid deduplication and incomplete reproducibility', () => {
+    const changed = structuredClone(findings)
+    changed.findings[1]!.priorityRank = changed.findings[0]!.priorityRank
+    expect(findingErrors(changed, catalog)).toContain('Duplicate finding priority ranks')
+
+    const duplicate = structuredClone(findings)
+    duplicate.findings[0]!.disposition = { status: 'duplicate', rationale: 'Synthetic duplicate disposition test.', duplicateOf: null }
+    expect(findingErrors(duplicate, catalog)).toContain('Duplicate disposition needs another finding: OWNER-20260928-FACES')
+
+    const scope = structuredClone(findings)
+    scope.findings[0]!.scope.caseIds = ['invented-case']
+    scope.findings[0]!.reproduction.deviceIds = ['imaginary-phone']
+    expect(findingErrors(scope, catalog)).toEqual(expect.arrayContaining([
+      'Unknown finding case: invented-case', 'Unknown finding device: imaginary-phone',
+    ]))
+
+    const cause = structuredClone(findings)
+    cause.findings[2]!.rootCause.confidence = 'medium'
+    expect(findingErrors(cause, catalog)).toContain('Confirmed cause needs a source location and high confidence: CAL-WEAPON-BASELINE')
   })
   it('rejects a whole-audit pass from a single passing slice or historical task status', () => {
     const { report, context } = reviewFixture()

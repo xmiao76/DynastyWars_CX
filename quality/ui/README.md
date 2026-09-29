@@ -76,7 +76,8 @@ It owns its server and never reuses one: dev captures serve on 127.0.0.1:5175,
   matrix.
 - Every run writes full-viewport PNGs at native size, native face/body crops
   plus a labeled 4x face enlargement, diagnostic overlays, per-action
-  sequences, timed motion frames with input/state traces and WebM recordings,
+  sequences, wall-clock live-canvas motion frames with exact input/state traces
+  and a reduced-resolution WebM recording for continuous playback,
   a `manifest.json` (source/catalog/config hashes, devices, exit statuses,
   artifact hashes), a `review-draft.json` with every observation UNREVIEWED,
   a `validation.json` freshness verdict and an `index.html` contact sheet.
@@ -89,8 +90,9 @@ It owns its server and never reuses one: dev captures serve on 127.0.0.1:5175,
 
 A pose probe renders authored geometry deterministically; only `normal-play`
 motion evidence (real inputs, advancing ticks, effects enabled) can support
-timing judgments, and sparse frame spacing is recorded as a limitation rather
-than claimed as smoothness. Phone viewports are browser emulation. Partial or
+timing judgments. Wall-clock samples preserve repeated frames when the host
+renders slowly, so a gap is evidence of stutter rather than a reason to invent
+interpolated motion. Phone viewports are browser emulation. Partial or
 failed runs never advance the `last-complete-<scope>-<mode>` pointer. The
 reviewer contract in the next section consumes only independently validated
 runs; LOOP-UI-3 wired that reviewer step (`.codex/visual-review.md`, `ui:route`,
@@ -114,8 +116,10 @@ Attempt accounting: only repair attempts consume the three-attempt budget. `REVI
    coverage, freshness, reference integrity or an acceptable verdict.
 2. Validate the catalog and inventory, then call `findingErrors`. Owner acceptance
    requires a distinct recorded owner response. A historical model claim is kept
-   separately. Confirmed causes require code locations; reviewer findings require
-   evidence references. Human prose and evidence truth still need inspection.
+   separately. Confirmed causes require code locations and high confidence;
+   reviewer findings require concrete catalog cases, evidence references,
+   reproduction/appearance/impact fields, a bounded proposal and a disposition.
+   Human prose and evidence truth still need inspection.
 3. `assessReview(report, catalog, findings, context)` assesses one selected slice.
    The caller must independently compute source and catalog SHA-256 hashes and
    verify each supplied artifact's bytes before populating `verifiedEvidence`.
@@ -178,10 +182,11 @@ tasks pass.
   audit slices, cadence, validated DONE/IDLE routing and explicit reviewer provider
   overrides. See the Routing section above; `npm run ui:contracts` and
   `npm run loop:test` run the routing and runner tests.
-- LOOP-UI-4: in progress - real model calibration against known defects is
-  recorded and verified; current full-game audit, diagnosis and the next
-  prioritized repair batch remain open because motion evidence is explicitly
-  unresolved and the 1,624-case catalog has not been fully reviewed.
+- LOOP-UI-4: framework implementation complete; real model calibration against
+  known defects is recorded and verified, live-canvas motion samples are tied to
+  exact states, and findings carry confidence, reproduction, bounded proposals,
+  deduplication and rank. The task remains in progress for the 1,624-case audit
+  and denser motion evidence because the best current sample gap is 100.20ms.
 
 The owner starts the runner. Do not launch a nested loop or scheduler, change
 provider credentials, push or deploy while integrating this work.

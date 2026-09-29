@@ -34,8 +34,11 @@ export interface RouteInputs {
 /** Model-resolved findings with a pending owner verdict are owner action, not loop action. */
 export function actionableFindings(findings: Findings | null): string[] {
   if (!findings) return []
+  const severityRank = { blocking: 0, major: 1, minor: 2 } as const
   return findings.findings
     .filter(f => f.status === 'open' || f.status === 'needs-review' || f.resolution.owner === 'rejected')
+    .sort((a, b) => (a.priorityRank ?? Number.MAX_SAFE_INTEGER) - (b.priorityRank ?? Number.MAX_SAFE_INTEGER)
+      || severityRank[a.severity] - severityRank[b.severity] || a.id.localeCompare(b.id))
     .map(f => f.id)
 }
 

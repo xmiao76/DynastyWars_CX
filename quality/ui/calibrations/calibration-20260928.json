@@ -104,6 +104,18 @@
       "width": 1280,
       "height": 720,
       "timestampsMs": [2849.862060546875, 2883.30810546875, 2963.22607421875]
+    },
+    {
+      "id": "CAL-MOTION-DENSE-ATTEMPT",
+      "path": "artifacts/ui-review/20260929084929221-9999b3ee/20260929084929221-9999b3ee-00049-motion-full.webm",
+      "sha256": "3ef14ba43214e8bc49d4181e9555976071d7c4451b657c9eec8249bef7146e03",
+      "kind": "motion",
+      "region": "motion",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 640,
+      "height": 360,
+      "timestampsMs": [2746.0999999940395, 3975.7000000029802, 5198.70000000298]
     }
   ],
   "cases": [
@@ -120,10 +132,12 @@
       "observations": [
         {
           "region": "face",
+          "confidence": "high",
           "text": "The before sheet shows flat mask-like heads with disconnected eye and mouth marks; the skull, cheek and nose planes do not read as one face at gameplay size."
         },
         {
           "region": "face",
+          "confidence": "high",
           "text": "The same crop repeats the problem across heroes and troops, so this is a shared facial-construction failure rather than one character's styling choice."
         }
       ],
@@ -143,10 +157,12 @@
       "observations": [
         {
           "region": "face",
+          "confidence": "high",
           "text": "The after sheet shows connected stylized facial anatomy with a readable eye line, nose direction, mouth placement and jaw silhouette at display size."
         },
         {
           "region": "face",
+          "confidence": "high",
           "text": "The cast remains varied by skin, headgear, hair and facial hair while each head reads as a coherent human face rather than isolated marks."
         }
       ],
@@ -166,10 +182,12 @@
       "observations": [
         {
           "region": "body",
+          "confidence": "high",
           "text": "The before crops show hollow or pinched joins where the forearm meets the hand, with no clear wrist transition into the weapon grip."
         },
         {
           "region": "detail",
+          "confidence": "high",
           "text": "Fingers do not visibly wrap the shaft and the weapon contact reads as a detached bar crossing the hand rather than a held object."
         }
       ],
@@ -189,10 +207,12 @@
       "observations": [
         {
           "region": "body",
+          "confidence": "high",
           "text": "The after crops show a continuous elbow, forearm and hand construction with a clear wrist transition and no pinched fill through the joint."
         },
         {
           "region": "detail",
+          "confidence": "high",
           "text": "The palm and finger bands visibly close around the shaft, so the weapon contact reads as a grip instead of a floating bar."
         }
       ],
@@ -212,10 +232,12 @@
       "observations": [
         {
           "region": "detail",
+          "confidence": "high",
           "text": "The before sheet shows broad rounded guandao and dao heads that read like paddles, while Zhang Fei's thick curled spear head reads like a bent leaf."
         },
         {
           "region": "detail",
+          "confidence": "high",
           "text": "The bow limbs are thick and offset from the grip, so the weapon construction and the intended legend-faithful silhouettes are not legible."
         }
       ],
@@ -235,10 +257,12 @@
       "observations": [
         {
           "region": "detail",
+          "confidence": "high",
           "text": "The after sheet separates the crescent blade, slender undulating serpent spear, narrow ridged spear, recurved bow and elongated single-edged dao into distinct silhouettes."
         },
         {
           "region": "detail",
+          "confidence": "high",
           "text": "Each weapon has a readable tip, socket or grip transition and controlled edge shape while retaining the project's cel-shaded outlines."
         }
       ],
@@ -254,15 +278,17 @@
       "expectedVerdict": "UNRESOLVED",
       "observedVerdict": "UNRESOLVED",
       "score": null,
-      "evidenceIds": ["CAL-MOTION-ATTACK"],
+      "evidenceIds": ["CAL-MOTION-ATTACK", "CAL-MOTION-DENSE-ATTEMPT"],
       "observations": [
         {
           "region": "motion",
-          "text": "The linked normal-play trace contains real keyboard attack inputs and advancing ticks, but its screenshot timing is too sparse to judge smoothness as a human would."
+          "confidence": "high",
+          "text": "The linked normal-play traces contain real keyboard attack inputs and advancing ticks, but their sampled frame timing remains too sparse to judge smoothness as a human would."
         },
         {
           "region": "motion",
-          "text": "The trace records a 229.86ms maximum screenshot gap and explicitly sets timingReviewReady to false, so no motion quality verdict is defensible from this capture alone."
+          "confidence": "high",
+          "text": "The final trace records a 100.20ms maximum wall-clock sample gap and explicitly sets timingReviewReady to false, so no motion quality verdict is defensible from these captures alone."
         }
       ],
       "unresolvedObservations": [
@@ -273,6 +299,7 @@
   ],
   "limitations": [
     "Motion remains unresolved because the captured normal-play trace has a 229.86ms maximum screenshot gap and timingReviewReady is false.",
+    "The final 2026-09-29 capture improves coverage but still records a 100.20ms maximum sample gap; repeated samples are retained rather than interpolated.",
     "The before/after sheets are historical review artifacts; their bytes are independently hash-verified here, but they are not a substitute for a full catalog audit.",
     "This record calibrates detection of known visual failures and positive controls only; it does not establish owner acceptance or authorize deployment."
   ]

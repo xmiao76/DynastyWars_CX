@@ -22,6 +22,41 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-29 01:52 - LOOP-UI-4 (attempt 2)
+
+- Status before: IN_PROGRESS after calibration rollout gating; framework still
+  lacked dense motion sampling provenance and structured finding triage fields.
+- Work completed: completed the remaining loop-framework changes. Motion capture
+  now samples the live canvas on animation frames with the exact visible state,
+  preserves repeated samples when the host renders slowly, writes full-viewport
+  PNGs plus a 640x360 continuous WebM, and validates trace/frame timestamp
+  equality. Review observations require confidence for judged verdicts and no
+  confidence for unresolved/occluded cases. Findings now require concrete
+  reproduction, observed/expected appearance, impact, cause confidence, bounded
+  proposal, disposition/deduplication and priority rank; actionable findings are
+  returned in rank order. Updated schemas, contracts, producer/reviewer prompts,
+  task template and README. Final real capture
+  `artifacts/ui-review/20260929084929221-9999b3ee` validates complete and covers
+  idle, windup, attack and recovery; its best maximum sample gap is 100.20ms, so
+  motion remains explicitly UNRESOLVED against the 80ms readiness threshold.
+- Verification run: lint PASS; typecheck PASS; unit 303/303 PASS; quality
+  contracts 114/114 PASS; offline runner 26/26 PASS; e2e 48/48 PASS; vision 5/5
+  PASS including renderer parity and negative controls; signal 13/13 PASS;
+  prodbuild 5/5 PASS; final `ui:capture` and `ui:check` PASS.
+- Files changed: capture types/browser/recipes/manifest and tests; finding/review/
+  calibration schemas, types and contracts; findings/calibration records; routing
+  ordering; loop prompts, visual task template, README, TASKS.md and PROGRESS.md.
+  No `src/` game-code changes, deployment, push, cloud or DNS action.
+- Result: loop engineering framework implementation complete. LOOP-UI-4 remains
+  IN_PROGRESS for evidence workload, not missing framework code.
+- Status after: LOOP-UI-4 IN_PROGRESS; rollout.calibration remains pending.
+- Remaining work or blocker: inspect/file the full 1,624-case catalog in bounded
+  slices and obtain motion samples at or below 80ms (or inspect a sufficiently
+  dense continuous recording) before claiming motion quality or audit completion.
+- Next recommended task: continue LOOP-UI-4 with bounded real audit slices and a
+  denser motion capture environment. No loop, scheduler, push or deployment
+  started.
+
 ### 2026-09-28 23:58 - LOOP-UI-4 (attempt 1)
 
 - Status before: TODO after LOOP-UI-3; calibration schema work was partially

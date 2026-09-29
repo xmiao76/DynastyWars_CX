@@ -36,8 +36,9 @@ bookkeeping for this verdict, and nothing else.
    your provider/model, canInspectImages, the slice case IDs, every evidence
    item you opened (id, case, repository path, sha256, kind, region, parent,
    inspected, subjectVisible, dimensions, timestamps), and one observation per
-   expected criterion/side with verdict, score, concrete prose, evidence IDs,
-   and finding IDs for every FAIL.
+   expected criterion/side with verdict, score, confidence, concrete prose,
+   evidence IDs, and finding IDs for every FAIL. Unreviewed or occluded
+   observations must have no score or confidence.
 6. File findings for every FAIL in `quality/ui/findings.json` as source
    reviewer with severity, scope, evidence IDs, reproduction, suspected cause
    with confidence (never manufactured certainty), and the smallest plausible

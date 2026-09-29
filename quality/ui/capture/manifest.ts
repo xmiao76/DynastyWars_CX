@@ -140,6 +140,8 @@ export function validateCapture(root: string, value: unknown, catalog: Catalog):
       const traceArtifact = owned.find(a => a?.kind === 'trace')
       const trace = traceArtifact ? traces.get(traceArtifact.id) : undefined
       if (!trace || !Array.isArray(trace.frameStates) || trace.frameStates.length < 3 || !owned.some(a => a?.kind === 'motion')) { errors.push(`Missing motion trace/recording: ${record.caseId}`); continue }
+      const frameTimes = owned.flatMap(a => a && a.kind === 'full-frame' ? [a.timestampsMs[0] ?? -1] : []).sort((a, b) => a - b)
+      if (JSON.stringify(frameTimes) !== JSON.stringify(trace.screenshotTimesMs)) errors.push(`Motion trace/frame timing mismatch: ${record.caseId}`)
       if (trace.frameStates.some((s, i) => s.autopilot || !s.effectsEnabled || (i > 0 && s.timeMs <= trace.frameStates[i - 1]!.timeMs))) errors.push(`Not timed normal play: ${record.caseId}`)
       if (!trace.frameStates.some(s => s.tick > trace.frameStates[0]!.tick)) errors.push(`Frozen simulation: ${record.caseId}`)
       if (humanoid && !trace.frameStates.some(s => s.actors.some(a => a.kind === c.subject && a.state === c.state && a.facing === c.facing && a.visible))) errors.push(`Requested action not observed: ${record.caseId}`)
@@ -194,6 +196,7 @@ export function reviewDraft(manifest: CaptureManifest, catalog: Catalog): Review
       parentId: a.parentId, inspected: false, subjectVisible: a.state?.actors.some(actor => actor.visible) ?? false,
       width: a.width, height: a.height, timestampsMs: a.timestampsMs,
     })), observations: cases.flatMap(c => c.criteria.map(criterion => ({ caseId: c.id, criterionId: criterion.id, side: criterion.side,
-      verdict: 'UNREVIEWED', score: null, observation: 'Capture only; an image-capable reviewer must inspect this criterion.', evidenceIds: [], findingIds: [],
+      verdict: 'UNREVIEWED', score: null, confidence: null,
+      observation: 'Capture only; an image-capable reviewer must inspect this criterion.', evidenceIds: [], findingIds: [],
     }))) }
 }

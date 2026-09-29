@@ -180,9 +180,10 @@
           "caseId",
           "criterionId",
           "side",
-          "verdict",
-          "score",
-          "observation",
+            "verdict",
+            "score",
+            "confidence",
+            "observation",
           "evidenceIds",
           "findingIds"
         ],
@@ -224,6 +225,12 @@
               {
                 "type": "null"
               }
+            ]
+          },
+          "confidence": {
+            "anyOf": [
+              { "type": "string", "enum": ["low", "medium", "high"] },
+              { "type": "null" }
             ]
           },
           "observation": {

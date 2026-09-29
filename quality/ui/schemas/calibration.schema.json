@@ -116,17 +116,18 @@
             "uniqueItems": true,
             "items": { "type": "string", "minLength": 1, "pattern": "\\S" }
           },
-          "observations": {
-            "type": "array",
-            "minItems": 2,
-            "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": ["region", "text"],
-              "properties": {
-                "region": { "type": "string", "enum": ["face", "body", "detail", "motion"] },
-                "text": { "type": "string", "minLength": 40, "pattern": "\\S" }
-              }
+            "observations": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["region", "confidence", "text"],
+                "properties": {
+                  "region": { "type": "string", "enum": ["face", "body", "detail", "motion"] },
+                  "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+                  "text": { "type": "string", "minLength": 40, "pattern": "\\S" }
+                }
             }
           },
           "unresolvedObservations": {

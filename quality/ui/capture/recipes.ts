@@ -238,11 +238,12 @@ export async function captureCase(browser: Browser, writer: EvidenceWriter, c: C
   const record: CaptureResult = { caseId: c.id, status: 'failed', purpose: normal ? 'normal-play' : c.mode === 'screen' ? 'screen' : 'pose-probe',
     reason: null, artifactIds: [], setup: [], limitations: ['Phone is browser emulation, not a physical device.', 'Actor visibility metadata establishes presence and bounds, not freedom from occlusion; a reviewer must inspect the pixels.'] }
   const videoDir = `${writer.root}/artifacts/ui-review/${writer.manifest.runId}/video-work`
+  const videoSize = { width: Math.min(device.width, 640), height: Math.round(device.height * Math.min(device.width, 640) / device.width) }
   const reusable = !normal && c.mode === 'gameplay-frame'
   const sessionKey = `${device.id}-${c.renderer}`
   const cached = reusable ? sessions.get(sessionKey) : undefined
   const context = cached?.context ?? await browser.newContext({ viewport: { width: device.width, height: device.height }, deviceScaleFactor: 1,
-    hasTouch: device.touch, isMobile: device.touch, ...(normal ? { recordVideo: { dir: videoDir, size: { width: device.width, height: device.height } } } : {}) })
+    hasTouch: device.touch, isMobile: device.touch, ...(normal ? { recordVideo: { dir: videoDir, size: videoSize } } : {}) })
   const page = cached?.page ?? await context.newPage()
   // tsx/esbuild preserves function names with this helper inside serialized
   // Playwright callbacks. Supply it in the test page, never in the game bundle.
@@ -282,44 +283,31 @@ export async function captureCase(browser: Browser, writer: EvidenceWriter, c: C
         record.limitations.push('Debug-step sequence is diagnostic only; screenshot wall-clock spacing is not normal-play timing.')
       }
     } else {
-      const frames: { png: Buffer; timeMs: number }[] = []
-      const session = await context.newCDPSession(page)
-      const origin = await page.evaluate(() => performance.timeOrigin)
-      session.on('Page.screencastFrame', event => {
-        if (event.metadata.timestamp && frames.length < 600) frames.push({ png: Buffer.from(event.data, 'base64'), timeMs: event.metadata.timestamp * 1000 - origin })
-        void session.send('Page.screencastFrameAck', { sessionId: event.sessionId }).catch(() => {})
-      })
-      await session.send('Page.startScreencast', { format: 'png', maxWidth: device.width, maxHeight: device.height, everyNthFrame: 1 })
       await page.evaluate(() => {
         const scene = window.__DW_GAME__!.scene.getScene('game') as unknown as CaptureScene
         scene.bridge.autopilot = false
-        window.__UI_CAPTURE__!.begin()
+        window.__UI_CAPTURE__!.begin(true)
       })
       await performIntent(page, c)
       const traceData = await page.evaluate(() => window.__UI_CAPTURE__!.end())
-      await session.send('Page.stopScreencast'); await session.detach()
-      const trace: MotionTrace = { ...traceData, screenshotTimesMs: [], maxScreenshotGapMs: 0, timingReviewReady: false }
-      const ordered = frames.sort((a, b) => a.timeMs - b.timeMs).filter((frame, i, all) => i === 0 || frame.timeMs > all[i - 1]!.timeMs)
-      const matched = ordered.flatMap(frame => {
-        const state = trace.frameStates.reduce<FrameState | null>((best, candidate) => !best || Math.abs(candidate.timeMs - frame.timeMs) < Math.abs(best.timeMs - frame.timeMs) ? candidate : best, null)
-        return state && Math.abs(state.timeMs - frame.timeMs) <= 80 ? [{ ...frame, state }] : []
-      })
-      for (const [i, frame] of matched.entries()) {
-        writer.frame(frame.png, frame.state, c, frame.timeMs, i % 6 === 0)
-        trace.screenshotTimesMs.push(frame.timeMs)
+      const frames = traceData.motionFrames
+      for (const [i, frame] of frames.entries()) {
+        writer.frame(Buffer.from(frame.pngBase64, 'base64'), frame.state, c, frame.state.timeMs, i % 6 === 0)
       }
+      const trace: MotionTrace = { frameStates: traceData.frameStates, inputs: traceData.inputs,
+        screenshotTimesMs: frames.map(frame => frame.state.timeMs), maxScreenshotGapMs: 0, timingReviewReady: false }
       trace.maxScreenshotGapMs = Math.max(0, ...trace.screenshotTimesMs.slice(1).map((t, i) => t - trace.screenshotTimesMs[i]!))
       trace.timingReviewReady = trace.screenshotTimesMs.length >= 20 && trace.maxScreenshotGapMs <= 80
-      record.limitations.push(`Screencast metadata is matched to the nearest post-render trace within 80 ms. Maximum captured-frame gap: ${trace.maxScreenshotGapMs.toFixed(1)} ms.`)
+      record.limitations.push(`Wall-clock PNG samples are copied from the live game canvas with the state visible at sample time. Maximum sample gap: ${trace.maxScreenshotGapMs.toFixed(1)} ms.`)
       if (!trace.timingReviewReady) record.limitations.push('Still sequence is too sparse for smoothness approval; inspect the continuous video and obtain denser evidence for any uncertain interval.')
       writer.add(Buffer.from(JSON.stringify(trace)), { caseId: c.id, kind: 'trace', region: 'full', width: 0, height: 0, parentId: null, crop: null, scale: 1, state: null,
         timestampsMs: trace.frameStates.map(s => s.timeMs) }, 'json')
       const video = page.video()!
       await context.close()
       const { readFileSync } = await import('node:fs')
-      writer.add(readFileSync(await video.path()), { caseId: c.id, kind: 'motion', region: 'full', width: device.width, height: device.height, parentId: null, crop: null, scale: 1,
+      writer.add(readFileSync(await video.path()), { caseId: c.id, kind: 'motion', region: 'full', width: videoSize.width, height: videoSize.height, parentId: null, crop: null, scale: 1,
         state: trace.frameStates[0] ?? null, timestampsMs: trace.screenshotTimesMs }, 'webm')
-      if (matched.length < 3) throw new Error('Fewer than three aligned normal-play frames')
+      if (frames.length < 3) throw new Error('Fewer than three aligned normal-play frames')
       if (['heroes', 'troops', 'bosses'].includes(c.group) && !trace.frameStates.some(s => s.actors.some(a => a.kind === c.subject && a.state === c.state && a.facing === c.facing && a.visible))) {
         throw new Error(`Requested action ${c.subject}/${c.state}/${c.facing} was not observed; capture remains incomplete`)
       }

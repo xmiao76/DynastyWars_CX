@@ -30,7 +30,7 @@ export interface CaptureArtifact {
   region: 'full' | 'face' | 'body' | 'detail'
   width: number; height: number
   parentId: string | null; crop: Rect | null; scale: number
-  /** Exact renderer metadata for stills; screencast frames carry bounded time alignment. */
+  /** Exact renderer metadata for stills; wall-clock motion samples carry their sample time. */
   state: FrameState | null
   timestampsMs: number[]
 }
@@ -59,9 +59,14 @@ export interface InputEvent {
 export interface MotionTrace {
   frameStates: FrameState[]
   inputs: InputEvent[]
+  /** Wall-clock live-canvas sample times; repeated ticks reveal slow rendering rather than hiding it. */
   screenshotTimesMs: number[]
   maxScreenshotGapMs: number
   /** Sparse captures cannot support smoothness judgments even with a valid clip. */
   timingReviewReady: boolean
+}
+export interface CapturedMotionFrame {
+  pngBase64: string
+  state: FrameState
 }
 export type CaptureCase = ReviewCase

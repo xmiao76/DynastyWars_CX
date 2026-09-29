@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test'
 import type Phaser from 'phaser'
 import type { Sim } from '../../../src/core/sim'
 import type { BridgeState } from '../../../src/game/debug/bridge'
-import type { FrameState, InputEvent, Rect } from './types'
+import type { CapturedMotionFrame, FrameState, InputEvent, Rect } from './types'
 import { HERO_FIGURES, ENEMY_FIGURES } from '../../../src/game/art/figures'
 import { POSE_TABLE } from '../../../src/game/art/poses'
 import { applyBuild } from '../../../src/game/art/rig'
@@ -19,8 +19,8 @@ export interface CaptureScene extends Phaser.Scene {
 }
 interface Probe {
   read(): FrameState
-  begin(): void
-  end(): { frameStates: FrameState[]; inputs: InputEvent[] }
+  begin(captureFrames?: boolean): void
+  end(): Promise<{ frameStates: FrameState[]; inputs: InputEvent[]; motionFrames: CapturedMotionFrame[] }>
   input(adapter: InputEvent['adapter'], action: string, pressed: boolean): void
 }
 declare global { interface Window { __UI_CAPTURE__?: Probe; __UI_PAD__?: { buttons: number[]; axes: number[] } } }
@@ -46,7 +46,11 @@ export function faceMap(): Record<string, Rect> {
 export async function installProbe(page: Page): Promise<void> {
   await page.evaluate(({ faces, heroOrder }) => {
     const game = window.__DW_GAME__!
-    let states: FrameState[] = [], inputs: InputEvent[] = [], tracing = false
+    let states: FrameState[] = [], inputs: InputEvent[] = []
+    let motionCaptures: Promise<{ bitmap: ImageBitmap; state: FrameState }>[] = []
+    let tracing = false, captureFrames = false, captureRaf = 0
+    const motionCanvas = document.createElement('canvas')
+    const motionContext = motionCanvas.getContext('2d')
     const read = (): FrameState => {
       const bridge = game.registry.get('bridge') as BridgeState
       const scene = game.scene.getScene('game') as unknown as CaptureScene
@@ -84,12 +88,44 @@ export async function installProbe(page: Page): Promise<void> {
         autopilot: bridge.autopilot, effectsEnabled: !bridge.autopilot, canvas, actors, particles,
         cameraShake: activeScenes.includes('game') && cam.shakeEffect.isRunning }
     }
-    const onRender = (): void => { if (tracing && states.length < 3600) states.push(read()) }
+    const onRender = (): void => {
+      if (!tracing || states.length >= 3600) return
+      const state = read()
+      states.push(state)
+    }
     game.events.on('postrender', onRender)
     window.__UI_CAPTURE__ = {
       read,
-      begin: () => { states = []; inputs = []; tracing = true },
-      end: () => { tracing = false; return { frameStates: states, inputs } },
+      begin: capture => {
+        states = []; inputs = []; motionCaptures = []; tracing = true; captureFrames = capture ?? false
+        if (captureFrames) {
+          const sample = (): void => {
+            if (!captureFrames) return
+            if (motionCaptures.length >= 240) return
+            const state = read()
+            const width = Math.round(state.canvas.width), height = Math.round(state.canvas.height)
+            motionCaptures.push(createImageBitmap(game.canvas, { resizeWidth: width, resizeHeight: height, resizeQuality: 'high' })
+              .then(bitmap => ({ bitmap, state })))
+            captureRaf = requestAnimationFrame(sample)
+          }
+          captureRaf = requestAnimationFrame(sample)
+        }
+      },
+      end: async () => {
+        tracing = false; captureFrames = false
+        if (captureRaf) { cancelAnimationFrame(captureRaf); captureRaf = 0 }
+        const captured = (await Promise.all(motionCaptures)).sort((a, b) => a.state.timeMs - b.state.timeMs)
+        const motionFrames: CapturedMotionFrame[] = []
+        for (const { bitmap, state } of captured) {
+          const width = Math.round(state.canvas.width), height = Math.round(state.canvas.height)
+          if (!motionContext) continue
+          if (motionCanvas.width !== width || motionCanvas.height !== height) { motionCanvas.width = width; motionCanvas.height = height }
+          motionContext.drawImage(bitmap, 0, 0, width, height)
+          motionFrames.push({ pngBase64: motionCanvas.toDataURL('image/png').split(',')[1]!, state })
+          bitmap.close()
+        }
+        return { frameStates: states, inputs, motionFrames }
+      },
       input: (adapter, action, pressed) => { const state = read(); inputs.push({ adapter, action, pressed, timeMs: state.timeMs, tick: state.tick }) },
     }
   }, { faces: faceMap(), heroOrder: [...CHARACTER_ORDER] })
