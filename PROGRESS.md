@@ -22,6 +22,28 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-29 02:50 - LOOP-UI-4 (attempt 4 guard)
+
+- Status before: IN_PROGRESS after three repair attempts, with one repaired
+  motion case passing but the full catalog audit and final gates still open.
+- Work completed: ran `npm run ui:route` exactly as required. It selected
+  consumer `LOOP-UI-4 (attempt 4)` with `mustBlock: mark BLOCKED, do not
+  implement` because three consecutive repair attempts are already recorded.
+  No implementation or new capture was attempted.
+- Verification run: router decision PASS with the explicit fourth-attempt
+  guard. No code checks were run because this iteration changed no code.
+- Files changed: `TASKS.md`, `PROGRESS.md`. No `src/`, capture, deployment,
+  push, cloud or DNS action.
+- Result: BLOCKED - exhausted repair retry budget.
+- Status after: LOOP-UI-4 BLOCKED; DIFF-1 remains separately BLOCKED.
+- Remaining work or blocker: owner must reset LOOP-UI-4 to TODO to re-arm
+  supervised attempts. Remaining work is the 1,624-case review/explicit
+  unresolved coverage, broader dense motion evidence and final full
+  game/production gates.
+- Next recommended task: owner review of the capture fix and an explicit
+  re-queue if supervised audit work should continue. No loop, scheduler, push
+  or deployment started.
+
 ### 2026-09-29 02:37 - LOOP-UI-4 (attempt 3)
 
 - Status before: IN_PROGRESS after two framework attempts; the full catalog

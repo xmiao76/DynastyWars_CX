@@ -60,7 +60,15 @@ Add future enhancement tasks below this heading.
 
 ### LOOP-UI-4 - Calibrate visual judgment and audit the current game
 
-- Status: IN_PROGRESS
+- Status: BLOCKED
+- Blocked reason:
+  Retry budget exhausted after three consecutive repair attempts. Attempt 3
+  fixed and proved full-viewport dense motion capture on one phone case, but
+  the full 1,624-case catalog is not reviewed, broader motion evidence is
+  incomplete, and the final full game/production gates have not run after the
+  remaining audit scope. `ui:route` returned `mustBlock` for attempt 4. Only
+  the owner may reset this task to TODO; that re-queue re-arms supervised
+  attempts.
 - Depends on: LOOP-UI-3
 - Requirement: prove the reviewer detects known defects, then inspect the current
   game and produce the next grounded enhancement batch.
