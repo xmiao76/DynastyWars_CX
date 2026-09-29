@@ -30,12 +30,16 @@ Use only commands that actually exist in this repository.
 - Visual evidence capture: `npm run ui:capture` (`--scope smoke|full|task`, `--mode dev|production`, repeatable `--case <id>`, `--preset cast` for the cast/pose/facing matrix)
 - Capture validation: `npm run ui:check -- artifacts/ui-review/<run-id>`
 - Evidence index rebuild: `npm run ui:index -- artifacts/ui-review/<run-id>`
+- Loop routing: `npm run ui:route` (prints the next phase, task, and slice)
+- Review submission: `npm run ui:submit -- --task <id> --run <run-id> --case <id>...`
+- Iteration validation: `npm run ui:validate -- --phase <phase> --result <LOOP_RESULT>`
 
 The visual review foundation in `quality/ui/` adds a detailed coverage catalog,
 per-region observations and durable owner feedback. `npm run ui:contracts`
 checks these contracts; it does not capture or judge images. `npm run ui:capture`
 produces fresh gameplay evidence with validated manifests (see `quality/ui/README.md`);
-reviewer routing and calibrated visual judgment are queued as LOOP-UI-3..4.
+reviewer routing is implemented (see `quality/ui/README.md` and `.codex/visual-review.md`);
+calibrated visual judgment and the full audit are queued as LOOP-UI-4.
 See `docs/VISUAL_STANDARD.md`. Numerical visual-health gates remain necessary
 but cannot establish human-looking faces, connected anatomy or owner acceptance.
 

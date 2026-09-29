@@ -12,9 +12,10 @@ owner feedback in `quality/ui/`. Run `npm run ui:contracts` for contract checks;
 see `docs/VISUAL_STANDARD.md` and `quality/ui/README.md`. Individual face and
 near/far joint observations cannot be replaced by an overall visual score.
 
-The live runner still has its existing consumer/producer behavior. LOOP-UI-2
-adds fresh capture/manifests, LOOP-UI-3 integrates the sequential reviewer and
-validated routing, and LOOP-UI-4 calibrates judgment and audits the game. These
+LOOP-UI-2 added fresh capture/manifests (`npm run ui:capture`, `ui:check`,
+`ui:index`). LOOP-UI-3 adds the sequential reviewer (`.codex/visual-review.md`),
+machine routing (`npm run ui:route`, `ui:submit`) and post-iteration validation
+(`npm run ui:validate`). LOOP-UI-4 calibrates judgment and audits the game. These
 tasks are authorized in TASKS.md; continue one task per iteration. No new
 runner, timer or deployment is started by this upgrade.
 
@@ -42,14 +43,16 @@ run-loop.bat -DryRun
 run-loop.bat
 run-loop.bat -Mode Consumer
 run-loop.bat -Mode Producer
+run-loop.bat -Mode Reviewer
 run-loop.bat -Iterations 10 -IntervalSeconds 60
 run-loop.bat -Model YOUR_AVAILABLE_MODEL_ID
 run-loop.bat -Profile compatible -Model YOUR_PROVIDER_MODEL_ID
 run-loop.bat -LocalProvider ollama -Model YOUR_INSTALLED_MODEL_ID
+run-loop.bat -ReviewerModel YOUR_IMAGE_CAPABLE_MODEL_ID
 ```
 
 In PowerShell prefix the command with `.\`, for example `.\run-loop.bat`.
-Offline checks are `npm run loop:test` (15 runner cases) and `npm run deploy:test` (8 deployment cases). Both replace real external commands with local stubs.
+Offline checks are `npm run loop:test` (26 runner cases) and `npm run deploy:test` (8 deployment cases). Both replace real external commands with local stubs.
 
 The npm equivalents are `npm run loop:check`, `npm run loop`, and
 `npm run loop -- -Mode Producer`. The implementation is `scripts/run-loop.ps1`
@@ -61,11 +64,14 @@ or producer pass. Repetition is bounded by `-Iterations`; Ctrl+C stops it.
 There is no copied Claude timer, background service, installed scheduled task,
 or automatically started Codex automation.
 
-Auto chooses an IN_PROGRESS task first, then the first TODO, then a producer
-pass when signals are configured. A producer may file work for the next
-iteration, but must not implement its proposals. BLOCKED tasks remain blocked
-until the owner resets them. The three-attempt budget lives in PROGRESS.md, so
-it survives new sessions and model changes.
+Auto routes one phase per iteration through `npm run ui:route`: pending visual
+review first, then an unfinished task, then audit slices when one is due, then
+the first TODO, then a producer pass when signals are configured. Each phase
+runs as a fresh `codex exec` session with its prompt and routing scope. A
+producer may file work for the next iteration, but must not implement its
+proposals. BLOCKED tasks remain blocked until the owner resets them. The
+three-attempt repair budget lives in PROGRESS.md, so it survives new sessions
+and model changes; review rounds never consume it.
 
 The runner holds an exclusive OS lock at `artifacts/loop/run.lock` and writes
 unique final reports beside it. The empty lock file is harmless after a run;
@@ -74,9 +80,13 @@ writer alongside the runner: the lock only coordinates runner instances.
 
 Each iteration must end with the exact `LOOP_RESULT` line specified in AGENTS.md.
 COMPLETED and IN_PROGRESS permit another requested iteration. IDLE stops
-successfully; BLOCKED and REGRESSION stop with exit code 2. A failed CLI call,
-missing report or malformed result stops with exit code 1 and is not retried.
-This avoids spending repeated calls on an unknown outcome. Review the evidence
+successfully; BLOCKED and REGRESSION stop with exit code 2. After every
+iteration the runner validates the claimed result against queue, evidence,
+and review state (`npm run ui:validate`): DONE with pending or rejecting
+review, IDLE with actionable work, and inconsistent routing state all stop
+with a diagnostic instead of another model call. A failed CLI call, missing
+report or malformed result stops with exit code 1 and is not retried. This
+avoids spending repeated calls on an unknown outcome. Review the evidence
 and task state before restarting.
 
 The runner explicitly uses workspace-write and approval_policy=never. It cannot
@@ -91,6 +101,10 @@ session before starting unattended runs.
 ## Other models and providers
 
 - For another Codex-accessible model, select it in the app or pass `-Model`.
+- Review calls inherit that selection unless `-ReviewerModel`, `-ReviewerProfile`
+  or `-ReviewerLocalProvider` overrides it; when any reviewer override is set,
+  review calls use only the reviewer selection. Visual verdicts need a model
+  that can inspect images; a text-only reviewer session must stop BLOCKED.
 - For a compatible remote provider, copy `docs/codex-compatible.example.toml`
   to `~/.codex/compatible.config.toml` (on Windows,
   `%USERPROFILE%\.codex\compatible.config.toml`). Replace its URL and model,

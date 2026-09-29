@@ -42,6 +42,19 @@ command, report `PRODUCER NOT CONFIGURED` and make no changes.
 
 Execute exactly one bounded producer iteration:
 
+0. If routing context names phase producer-audit with a slice, run an AUDIT
+   SLICE instead of steps 1-3: capture the slice with `npm run ui:capture`
+   at task scope, open every frame/crop/motion artifact at native size, and
+   record one review to `quality/ui/reviews/audit-<yyyymmdd>-<nn>.json`
+   (taskId null) with a verdict per expected criterion/side. File confirmed
+   defects as reviewer findings, then continue at step 4 to turn them into
+   tasks. Advance the audit cursor in `quality/ui/state.json` past covered
+   cases; append the report ID only when the slice is accepted, and finalize
+   the audit (status, fingerprints, completion record) only when coverage is
+   whole and nothing accepted stays unresolved. An empty slice means coverage
+   is complete: verify and finalize, or record exactly what is missing. Reuse
+   unchanged technical results only while their recorded fingerprints match.
+   Never invent observations for cases you did not open.
 1. Prepare what the signals need - a build, a running instance - using
    commands that already exist in `PROJECT.md`.
 2. Run the LOGIC signal (`npm run signal`).
@@ -62,7 +75,10 @@ Execute exactly one bounded producer iteration:
      (this is the subjective "attractive" channel the consumer loop can't
      measure). Archive the note after filing so the evidence remains available.
 4. Turn findings into proposals, using the project's proposal tool if it has
-   one. Write proposals to a scratch file; never straight into `TASKS.md`.
+   one. Reviewer findings recorded in `quality/ui/findings.json` during fix
+   reviews are proposal input too: deduplicate by cause, not by wording, and
+   promote at most five ready tasks per batch. Write proposals to a scratch
+   file; never straight into `TASKS.md`.
 5. Judge every proposal (logic OR visual). A finding is evidence that
    something looked wrong, not a decision that it must be fixed. For each,
    choose exactly one:

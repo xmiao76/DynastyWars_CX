@@ -160,6 +160,8 @@ describe('capture manifests and independently verified bytes', () => {
     expect(draft.reviewer.canInspectImages).toBe(false)
     expect(draft.evidence.every(e => !e.inspected)).toBe(true)
     expect(draft.observations.every(o => o.verdict === 'UNREVIEWED' && o.score === null)).toBe(true)
+    expect(draft.taskId).toBe(null)
+    expect(draft.createdAt).toBe(manifest.createdAt)
   })
   it('provides bounded smoke and explicit task selection without claiming full coverage', () => {
     const all = expandCatalog(catalog)

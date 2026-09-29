@@ -3,13 +3,18 @@
   "rollout": {
     "contracts": "complete",
     "capture": "complete",
-    "routing": "pending",
+    "routing": "complete",
     "calibration": "pending"
   },
+  "pendingReview": [],
   "audit": {
     "status": "not-started",
     "catalogSha256": null,
-    "reportIds": []
+    "sourceSha256": null,
+    "reportIds": [],
+    "cursor": null,
+    "completedVisualTasks": 0,
+    "lastFullAudit": null
   },
   "ownerFeedbackIds": [
     "OWNER-20260928-FACES",

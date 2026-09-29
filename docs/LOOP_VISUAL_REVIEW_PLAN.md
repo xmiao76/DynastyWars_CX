@@ -2,8 +2,10 @@
 
 Status: approved for implementation; LOOP-UI-1 supplies the standard, catalog and
 review contracts as of 2026-09-28, and LOOP-UI-2 supplies capture recipes with
-validated manifests. LOOP-UI-3..4 remain queued for reviewer routing and
-calibrated audit. The live runner still uses the existing prompts. Initial
+validated manifests. LOOP-UI-3 supplies the sequential reviewer, machine routing
+and post-iteration validation. LOOP-UI-4 remains queued for the calibrated
+audit. The runner routes consumer, producer, and reviewer phases and validates
+each claimed outcome. Initial
 inspection was at `bd32785`; this revision inspected `7bdb84e` and saved gameplay
 captures plus a source-only geometry probe. See CHARACTER_GAMEPLAY_REVIEW_PLAN.md
 for the detailed mandatory review protocol and findings.

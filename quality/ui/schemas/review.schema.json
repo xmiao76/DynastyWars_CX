@@ -6,6 +6,8 @@
   "required": [
     "schemaVersion",
     "id",
+    "taskId",
+    "createdAt",
     "catalogSha256",
     "sourceSha256",
     "reviewer",
@@ -19,6 +21,23 @@
       "type": "integer"
     },
     "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "taskId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "createdAt": {
       "type": "string",
       "minLength": 1,
       "pattern": "\\S"

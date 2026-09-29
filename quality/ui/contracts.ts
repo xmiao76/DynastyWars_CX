@@ -233,6 +233,17 @@ export function assessReview(value: unknown, catalog: Catalog, findings: Finding
 }
 
 /** A complete audit is the union of accepted current slices, never an average score. */
+export function pendingReviewErrors(state: State, catalog: Catalog): string[] {
+  const errors: string[] = []
+  errors.push(...duplicates(state.pendingReview.map(p => p.taskId), 'pending reviews'))
+  const caseIds = new Set(expandCatalog(catalog).map(c => c.id))
+  for (const pending of state.pendingReview) {
+    if (pending.caseIds.length > 10) errors.push(`Review slice exceeds ten cases: ${pending.taskId}`)
+    for (const id of pending.caseIds) if (!caseIds.has(id)) errors.push(`Pending review outside catalog: ${pending.taskId}`)
+  }
+  return errors
+}
+
 export function stateErrors(value: unknown, catalog: Catalog, findings: Findings, reports: Review[], context: ReviewContext): string[] {
   const errors = schemaErrors('state', value)
   if (errors.length) return errors
@@ -240,11 +251,15 @@ export function stateErrors(value: unknown, catalog: Catalog, findings: Findings
   errors.push(...findingErrors(findings, catalog), ...duplicates(reports.map(r => r.id), 'report IDs'))
   for (const id of state.ownerFeedbackIds) if (!findings.findings.some(f => f.id === id && f.source === 'owner')) errors.push(`Unknown owner feedback: ${id}`)
   for (const finding of findings.findings.filter(f => f.source === 'owner')) if (!state.ownerFeedbackIds.includes(finding.id)) errors.push(`Dropped owner feedback: ${finding.id}`)
+  errors.push(...pendingReviewErrors(state, catalog))
+  const caseIds = new Set(expandCatalog(catalog).map(c => c.id))
   if (state.audit.status === 'not-started') {
-    if (state.audit.catalogSha256 !== null || state.audit.reportIds.length) errors.push('Unstarted audit cannot claim reports')
+    if (state.audit.catalogSha256 !== null || state.audit.sourceSha256 !== null || state.audit.reportIds.length
+      || state.audit.cursor !== null || state.audit.lastFullAudit !== null) errors.push('Unstarted audit cannot claim reports')
     return errors
   }
   if (state.audit.catalogSha256 !== context.catalogSha256) errors.push('Stale audit catalog')
+  if (state.audit.cursor !== null && !caseIds.has(state.audit.cursor)) errors.push(`Audit cursor outside catalog: ${state.audit.cursor}`)
   const covered = new Set<string>()
   for (const id of state.audit.reportIds) {
     const report = reports.find(r => r.id === id)
@@ -260,6 +275,7 @@ export function stateErrors(value: unknown, catalog: Catalog, findings: Findings
   }
   if (state.audit.status === 'complete') {
     if (Object.values(state.rollout).some(status => status !== 'complete')) errors.push('Audit complete before framework rollout')
+    if (state.audit.lastFullAudit === null) errors.push('Completed audit needs its completion record')
     if (expandCatalog(catalog).some(c => !covered.has(c.id))) errors.push('Audit coverage incomplete')
     if (findings.findings.some(f => f.status === 'open' || f.status === 'needs-review' || f.resolution.owner === 'rejected')) errors.push('Audit has unresolved findings')
   }

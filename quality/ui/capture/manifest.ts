@@ -188,6 +188,7 @@ export function reviewDraft(manifest: CaptureManifest, catalog: Catalog): Review
   const cases = expandCatalog(catalog).filter(c => ids.includes(c.id))
   return { schemaVersion: 1, id: `${manifest.runId}-unreviewed`, catalogSha256: manifest.catalogSha256, sourceSha256: manifest.source.sha256,
     reviewer: { provider: 'unassigned', model: 'unassigned', canInspectImages: false }, caseIds: ids,
+    taskId: null, createdAt: manifest.createdAt,
     evidence: manifest.artifacts.filter(a => a.caseId && ids.includes(a.caseId) && ['full-frame', 'crop', 'motion'].includes(a.kind) && a.scale === 1).map(a => ({
       id: a.id, caseId: a.caseId!, path: a.path, sha256: a.sha256, kind: a.kind as 'full-frame' | 'crop' | 'motion', region: a.region,
       parentId: a.parentId, inspected: false, subjectVisible: a.state?.actors.some(actor => actor.visible) ?? false,

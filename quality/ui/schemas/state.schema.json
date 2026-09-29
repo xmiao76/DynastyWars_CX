@@ -6,6 +6,7 @@
   "required": [
     "schemaVersion",
     "rollout",
+    "pendingReview",
     "audit",
     "ownerFeedbackIds"
   ],
@@ -59,7 +60,11 @@
       "required": [
         "status",
         "catalogSha256",
-        "reportIds"
+        "sourceSha256",
+        "reportIds",
+        "cursor",
+        "completedVisualTasks",
+        "lastFullAudit"
       ],
       "properties": {
         "status": {
@@ -90,6 +95,90 @@
           },
           "minItems": 0,
           "uniqueItems": true
+        },
+        "sourceSha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completedVisualTasks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastFullAudit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "pendingReview": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "taskId",
+          "captureRun",
+          "caseIds",
+          "submittedAt",
+          "note"
+        ],
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "captureRun": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "caseIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "uniqueItems": true
+          },
+          "submittedAt": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "note": {
+            "type": "string"
+          }
         }
       }
     },

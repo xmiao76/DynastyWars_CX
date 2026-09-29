@@ -20,6 +20,8 @@ review or art-quality pass. Fixtures are synthetic and explicitly labeled.
 | types.ts | Matching TypeScript records shared by capture and reviewer validation. |
 | contracts.ts | Structural validation plus inventory, coverage, evidence and verdict consistency checks. |
 | capture/ | Playwright recipes, provenance manifests, freshness validation and the capture/check/index CLI. |
+| routing/ | Queue/progress parsing, phase routing, post-iteration validation and the route/submit/validate CLI. |
+| reviews/ | Tracked review records (JSON verdicts only; pixels stay in ignored `artifacts/`). |
 | findings.json | Durable owner feedback, diagnosis confidence, historical repair links and separate model/owner resolution. |
 | state.json | Honest rollout and audit state; currently no audit has started. |
 
@@ -89,7 +91,18 @@ timing judgments, and sparse frame spacing is recorded as a limitation rather
 than claimed as smoothness. Phone viewports are browser emulation. Partial or
 failed runs never advance the `last-complete-<scope>-<mode>` pointer. The
 reviewer contract in the next section consumes only independently validated
-runs; LOOP-UI-3 wires that reviewer step.
+runs; LOOP-UI-3 wired that reviewer step (`.codex/visual-review.md`, `ui:route`,
+`ui:submit`, `ui:validate`).
+
+## Routing
+
+`npm run ui:route` selects exactly one phase per iteration: pending visual review first (oldest submission), then an unfinished task, then audit slices when one is due, then the first TODO, then the producer signals.
+
+The runner calls it between fresh sessions and appends the decision (phase, task, slice, evidence run, attempt budget) to the phase prompt; interactive sessions run the same command through `.codex/continue.md`. Explicit runner modes skip routing but never skip validation. Without `state.json` or `findings.json` the router degrades to the legacy queue order with no review or audit phases.
+
+`npm run ui:submit` files a review submission after the consumer captures matched evidence. The task must be IN_PROGRESS, the run must validate complete and fresh, and every submitted case must belong to the catalog and to that run. Slices hold at most ten cases. `npm run ui:validate` runs after every iteration: pending submissions rest on complete fresh runs, DONE tasks have no pending or rejecting review, review evidence bytes and run provenance back every live claim, and IDLE requires no pending review, unfinished tasks, audit slices, due audits, or actionable findings. A mismatch stops the loop.
+
+Attempt accounting: only repair attempts consume the three-attempt budget. `REVIEW` progress entries carry no attempt number. A TODO re-queue after an exhausted budget re-arms supervised attempts; only the owner may reset a blocked task that way. Audits run in bounded resumable slices from a persisted cursor; only accepted slice reports count as covered, and stale slices are re-captured rather than trusted. One writer at a time is preserved: the router and validator never mutate state except `ui:submit`, which the single active consumer session calls explicitly.
 
 ## Validation boundary and integration contract
 
@@ -138,10 +151,15 @@ tasks pass.
 - LOOP-UI-2: implemented - capture recipes, validated manifests, native crops,
   timed normal-play evidence, freshness checks and per-run aggregation. See the
   Capture section above; `npm run ui:contracts` runs the rejection tests.
-- LOOP-UI-3: sequential reviewer invocation, pending-review state, bounded audit
-  slices, cadence, validated DONE/IDLE routing and compatible-provider behavior.
+- LOOP-UI-3: implemented - sequential reviewer prompt, pending-review state, bounded
+  audit slices, cadence, validated DONE/IDLE routing and explicit reviewer provider
+  overrides. See the Routing section above; `npm run ui:contracts` and
+  `npm run loop:test` run the routing and runner tests.
 - LOOP-UI-4: real model calibration against known defects, current full-game audit,
   diagnosis and the next prioritized repair batch.
 
 The owner starts the runner. Do not launch a nested loop or scheduler, change
 provider credentials, push or deploy while integrating this work.
+`npm run ui:route` selects exactly one phase per iteration: pending visual review first (oldest submission), then an unfinished task, then audit slices when one is due, then the first TODO, then the producer signals.
+
+`npm run ui:submit` files a review submission after the consumer captures matched evidence. `npm run ui:validate` runs after every iteration against queue, evidence, and review state.

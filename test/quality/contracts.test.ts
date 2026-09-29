@@ -10,7 +10,7 @@ import { neutralInput } from '../../src/core/types'
 import { HERO_FIGURES, ENEMY_FIGURES } from '../../src/game/art/figures'
 import { POSE_TABLE } from '../../src/game/art/poses'
 import { VECTOR_ART } from '../../src/game/art/registry'
-import { assessReview, catalogErrors, expandCatalog, findingErrors, inventoryErrors, schemaErrors, stateErrors } from '../../quality/ui/contracts'
+import { assessReview, catalogErrors, expandCatalog, findingErrors, inventoryErrors, pendingReviewErrors, schemaErrors, stateErrors } from '../../quality/ui/contracts'
 import type { Catalog, Findings, Inventory, Review, ReviewContext, State } from '../../quality/ui/types'
 
 const root = resolve(import.meta.dirname, '../..')
@@ -73,6 +73,7 @@ function reviewFixture(mode: 'gameplay-frame' | 'gameplay-motion' = 'gameplay-fr
     kind: 'crop', region, parentId: frame.id, width: 80, height: 120 })
   const report: Review = { schemaVersion: 1, id: 'synthetic-contract-test', catalogSha256: catalogHash, sourceSha256: sourceHash,
     reviewer: { provider: 'fixture', model: 'no-model-was-invoked', canInspectImages: true }, caseIds: [c.id], evidence,
+    taskId: null, createdAt: '2026-09-28T00:00:00.000Z',
     observations: c.criteria.map(check => ({ caseId: c.id, criterionId: check.id, side: check.side, verdict: 'PASS', score: 4,
       observation: 'Synthetic assertion for a contract test; this is not a real visual observation.', evidenceIds: evidence.map(e => e.id), findingIds: [] })),
   }
@@ -249,12 +250,32 @@ describe('owner feedback and rollout state', () => {
   })
   it('rejects a whole-audit pass from a single passing slice or historical task status', () => {
     const { report, context } = reviewFixture()
-    const state: State = { ...initialState, audit: { status: 'complete', catalogSha256: catalogHash, reportIds: [report.id] } }
+    const state: State = { ...initialState, audit: { status: 'complete', catalogSha256: catalogHash, sourceSha256: sourceHash,
+      reportIds: [report.id], cursor: null, completedVisualTasks: 0, lastFullAudit: '2026-09-28T00:00:00.000Z' } }
     expect(stateErrors(state, catalog, findings, [report], context)).toEqual(expect.arrayContaining([
       'Audit complete before framework rollout', 'Audit coverage incomplete', 'Audit has unresolved findings',
     ]))
     state.audit.catalogSha256 = hash('old catalog')
     state.audit.reportIds = ['ART-20']
     expect(stateErrors(state, catalog, findings, [report], context)).toEqual(expect.arrayContaining(['Stale audit catalog', 'Missing audit report: ART-20']))
+  })
+  it('rejects duplicated, oversized or off-catalog pending reviews', () => {
+    const pending = { taskId: 'ART-99', captureRun: 'run-a', caseIds: [expandCatalog(catalog)[0]!.id], submittedAt: '2026-09-28T11:00:00.000Z', note: '' }
+    expect(pendingReviewErrors({ ...initialState, pendingReview: [pending] }, catalog)).toEqual([])
+    expect(pendingReviewErrors({ ...initialState, pendingReview: [pending, { ...pending }] }, catalog)).toContain('Duplicate pending reviews')
+    const big = { ...pending, caseIds: Array.from({ length: 11 }, () => pending.caseIds[0]!) }
+    expect(pendingReviewErrors({ ...initialState, pendingReview: [big] }, catalog)).toContain('Review slice exceeds ten cases: ART-99')
+    const lost = { ...pending, caseIds: ['invented-case'] }
+    expect(pendingReviewErrors({ ...initialState, pendingReview: [lost] }, catalog)).toContain('Pending review outside catalog: ART-99')
+  })
+  it('rejects audit cursors outside the catalog and completion without a record', () => {
+    const { report, context } = reviewFixture()
+    const cursor = { ...initialState, audit: { ...initialState.audit, status: 'in-progress' as const, catalogSha256: catalogHash, reportIds: [] as string[], cursor: 'invented-case' } }
+    expect(stateErrors(cursor, catalog, findings, [report], context)).toContain('Audit cursor outside catalog: invented-case')
+    const unrecorded = { ...initialState, audit: { status: 'complete' as const, catalogSha256: catalogHash, sourceSha256: sourceHash,
+      reportIds: [report.id], cursor: null, completedVisualTasks: 0, lastFullAudit: null } }
+    expect(stateErrors(unrecorded, catalog, findings, [report], context)).toContain('Completed audit needs its completion record')
+    const early = { ...initialState, audit: { ...initialState.audit, cursor: expandCatalog(catalog)[0]!.id } }
+    expect(stateErrors(early, catalog, findings, [], context)).toContain('Unstarted audit cannot claim reports')
   })
 })

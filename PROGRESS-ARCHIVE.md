@@ -3,6 +3,34 @@
 Oldest iteration entries, moved out of PROGRESS.md once it passed 500
 lines. Never read during an iteration; consult only for deep history.
 
+### 2026-09-22 20:42 - HERO-FACE-PLAN (planning attempt 1)
+
+- Status before: owner requested a plan for natural, legend-faithful faces;
+  selected naturalistic painted portraits with matching simplified game faces.
+- Work completed: documented the five-hero redesign and implementation phases
+  in docs/HERO_FACE_PLAN.md. No implementation or queue selection was performed.
+- Evidence: portrait.ts shares skull/nose/mouth geometry; figures.ts gives
+  Wei Yan a sallow tone despite chapter 53's date-red face and bright eyes;
+  Zhao Yun lacks chapter 7's individual broad face/full chin. References are
+  linked in the plan, with textual traits separated from artistic choices.
+- Visual review: artifacts/vision/select.png (September 20) shows the current
+  mask-like shared anatomy. artifacts/look/facesheet.png is an older replaced
+  three-quarter design and must not become the new baseline.
+- Integration findings: BootScene and existing portrait keys support loaded
+  images, but the old bake script shrinks them to 42x54. Plan uses imported,
+  content-hashed portrait URLs and preserves stale-manifest protection.
+- Files changed: docs/HERO_FACE_PLAN.md, PROGRESS.md.
+- Verification: source/saved-image review, primary-text lookup and document
+  diff checks only. No game tests or fresh browser captures run this turn.
+- Result: planning complete; the game and TASKS.md remain unchanged.
+- Local commit unavailable: git add could not create .git/index.lock because
+  repository metadata is read-only in this sandbox; permissions left unchanged.
+- Remaining work: implement proposed ART-16 and meet its visual and production
+  acceptance criteria; existing DIFF-1 remains BLOCKED on its separate decision.
+- Next action: capture a fresh baseline and produce the five original painted
+  identities following docs/HERO_FACE_PLAN.md when implementation begins.
+
+
 ### 2026-09-19 07:35 - PRODUCER PASS (the new faces on a phone)
 
 - Status before: ART-6 done and verified on desktop. One surface the face work

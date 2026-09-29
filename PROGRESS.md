@@ -22,6 +22,37 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-28 20:48 - LOOP-UI-3 (attempt 1)
+
+- Status before: IN_PROGRESS framework wiring task; capture existed but routing
+  was still manual prompt reading with no reviewer phase or outcome validation.
+- Work completed: implemented the full LOOP-UI-3 routing layer.
+  `quality/ui/routing/` adds queue/progress parsing, phase routing
+  (review > unfinished task > audit slices > TODO > producer), pending-review
+  submission checks, and post-iteration validation with live evidence bytes and
+  run provenance. `.codex/visual-review.md` defines the fresh reviewer phase;
+  `continue.md` routes through `ui:route`, `loop.md` submits visual work and
+  never self-marks DONE, `eval-loop.md` gains bounded audit slices, and the
+  runner adds Reviewer mode, reviewer provider overrides, per-iteration routing
+  and mandatory `check` gating. Review/state schemas gain task linkage,
+  timestamps, pending-review metadata, audit cursor and completion records.
+- Verification run: lint PASS; typecheck PASS; unit 289/289 PASS (101 quality
+  contract/routing tests); offline runner 26/26 PASS; deploy tests 8/8 PASS;
+  e2e 48/48 PASS; vision 5/5 PASS; signal 13/13 PASS zero violations; prodbuild
+  5/5 PASS. Live pipeline smoke-tested: capture > submit > route(review) >
+  validate, then reverted the smoke submission. No thresholds touched.
+- Files changed: routing/queue+consistency+routing+validate+cli, routing tests,
+  review/state schemas and types, contracts, capture manifest draft, all loop
+  prompts, AGENTS.md, FIRST_RUN_PROMPT.md, PROJECT.md, LOOP_ENGINEERING.md,
+  visual-review plan status, UI README, state.json, package scripts, runner and
+  runner tests, TASKS.md, TASKS-ARCHIVE.md, PROGRESS.md. No `src/` game-code
+  changes in this task.
+- Result: LOOP-UI-3 complete. Local checkpoint prepared after verification.
+- Status after: LOOP-UI-3 DONE; LOOP-UI-4 TODO; DIFF-1 stays BLOCKED.
+- Remaining work: LOOP-UI-4 calibration and full-game audit before the new
+  visual workflow is active. No loop, scheduler, push or deployment started.
+- Next recommended task: LOOP-UI-4.
+
 ### 2026-09-28 13:20 - LOOP-UI-2 (attempt 1)
 
 - Status before: IN_PROGRESS with recipes, manifests, freshness validation and
@@ -454,33 +485,6 @@ Next recommended task: ART-18.
 - Local commit unavailable: git add could not create .git/index.lock because
   repository metadata is read-only in this sandbox. Permissions left unchanged.
 - Next action: owner visual/play review. No push or deployment occurred.
-
-### 2026-09-22 20:42 - HERO-FACE-PLAN (planning attempt 1)
-
-- Status before: owner requested a plan for natural, legend-faithful faces;
-  selected naturalistic painted portraits with matching simplified game faces.
-- Work completed: documented the five-hero redesign and implementation phases
-  in docs/HERO_FACE_PLAN.md. No implementation or queue selection was performed.
-- Evidence: portrait.ts shares skull/nose/mouth geometry; figures.ts gives
-  Wei Yan a sallow tone despite chapter 53's date-red face and bright eyes;
-  Zhao Yun lacks chapter 7's individual broad face/full chin. References are
-  linked in the plan, with textual traits separated from artistic choices.
-- Visual review: artifacts/vision/select.png (September 20) shows the current
-  mask-like shared anatomy. artifacts/look/facesheet.png is an older replaced
-  three-quarter design and must not become the new baseline.
-- Integration findings: BootScene and existing portrait keys support loaded
-  images, but the old bake script shrinks them to 42x54. Plan uses imported,
-  content-hashed portrait URLs and preserves stale-manifest protection.
-- Files changed: docs/HERO_FACE_PLAN.md, PROGRESS.md.
-- Verification: source/saved-image review, primary-text lookup and document
-  diff checks only. No game tests or fresh browser captures run this turn.
-- Result: planning complete; the game and TASKS.md remain unchanged.
-- Local commit unavailable: git add could not create .git/index.lock because
-  repository metadata is read-only in this sandbox; permissions left unchanged.
-- Remaining work: implement proposed ART-16 and meet its visual and production
-  acceptance criteria; existing DIFF-1 remains BLOCKED on its separate decision.
-- Next action: capture a fresh baseline and produce the five original painted
-  identities following docs/HERO_FACE_PLAN.md when implementation begins.
 
 ### 2026-09-19 15:10 - ART-10 (attempt 1) + a DIFF-1 finding
 

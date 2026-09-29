@@ -33,7 +33,8 @@ export interface Finding {
 }
 export interface Findings { schemaVersion: 1; findings: Finding[] }
 export interface Review {
-  schemaVersion: 1; id: string; catalogSha256: string; sourceSha256: string
+  schemaVersion: 1; id: string; taskId: string | null; createdAt: string
+  catalogSha256: string; sourceSha256: string
   reviewer: { provider: string; model: string; canInspectImages: boolean }
   caseIds: string[]
   evidence: {
@@ -63,6 +64,8 @@ export interface ReviewAssessment {
 export interface State {
   schemaVersion: 1
   rollout: { contracts: 'complete'; capture: 'pending' | 'complete'; routing: 'pending' | 'complete'; calibration: 'pending' | 'complete' }
-  audit: { status: 'not-started' | 'in-progress' | 'complete'; catalogSha256: string | null; reportIds: string[] }
+  pendingReview: { taskId: string; captureRun: string; caseIds: string[]; submittedAt: string; note: string }[]
+  audit: { status: 'not-started' | 'in-progress' | 'complete'; catalogSha256: string | null; sourceSha256: string | null; reportIds: string[]
+    cursor: string | null; completedVisualTasks: number; lastFullAudit: string | null }
   ownerFeedbackIds: string[]
 }
