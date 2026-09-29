@@ -47,8 +47,8 @@ export async function installProbe(page: Page): Promise<void> {
   await page.evaluate(({ faces, heroOrder }) => {
     const game = window.__DW_GAME__!
     let states: FrameState[] = [], inputs: InputEvent[] = []
-    let motionCaptures: Promise<{ bitmap: ImageBitmap; state: FrameState }>[] = []
-    let tracing = false, captureFrames = false, captureRaf = 0
+    let motionCaptures: Promise<{ bitmap: ImageBitmap; state: FrameState; viewport: { width: number; height: number } }>[] = []
+    let tracing = false, captureFrames = false
     const motionCanvas = document.createElement('canvas')
     const motionContext = motionCanvas.getContext('2d')
     const read = (): FrameState => {
@@ -92,35 +92,29 @@ export async function installProbe(page: Page): Promise<void> {
       if (!tracing || states.length >= 3600) return
       const state = read()
       states.push(state)
+      if (captureFrames && motionCaptures.length < 240) {
+        const width = Math.round(state.canvas.width), height = Math.round(state.canvas.height)
+        motionCaptures.push(createImageBitmap(game.canvas, { resizeWidth: width, resizeHeight: height, resizeQuality: 'high' })
+          .then(bitmap => ({ bitmap, state, viewport: { width: window.innerWidth, height: window.innerHeight } })))
+      }
     }
     game.events.on('postrender', onRender)
     window.__UI_CAPTURE__ = {
       read,
       begin: capture => {
         states = []; inputs = []; motionCaptures = []; tracing = true; captureFrames = capture ?? false
-        if (captureFrames) {
-          const sample = (): void => {
-            if (!captureFrames) return
-            if (motionCaptures.length >= 240) return
-            const state = read()
-            const width = Math.round(state.canvas.width), height = Math.round(state.canvas.height)
-            motionCaptures.push(createImageBitmap(game.canvas, { resizeWidth: width, resizeHeight: height, resizeQuality: 'high' })
-              .then(bitmap => ({ bitmap, state })))
-            captureRaf = requestAnimationFrame(sample)
-          }
-          captureRaf = requestAnimationFrame(sample)
-        }
       },
       end: async () => {
         tracing = false; captureFrames = false
-        if (captureRaf) { cancelAnimationFrame(captureRaf); captureRaf = 0 }
         const captured = (await Promise.all(motionCaptures)).sort((a, b) => a.state.timeMs - b.state.timeMs)
         const motionFrames: CapturedMotionFrame[] = []
-        for (const { bitmap, state } of captured) {
-          const width = Math.round(state.canvas.width), height = Math.round(state.canvas.height)
+        for (const { bitmap, state, viewport } of captured) {
+          const width = Math.round(viewport.width), height = Math.round(viewport.height)
           if (!motionContext) continue
           if (motionCanvas.width !== width || motionCanvas.height !== height) { motionCanvas.width = width; motionCanvas.height = height }
-          motionContext.drawImage(bitmap, 0, 0, width, height)
+          motionContext.fillStyle = getComputedStyle(document.body).backgroundColor || '#000'
+          motionContext.fillRect(0, 0, width, height)
+          motionContext.drawImage(bitmap, state.canvas.x, state.canvas.y, state.canvas.width, state.canvas.height)
           motionFrames.push({ pngBase64: motionCanvas.toDataURL('image/png').split(',')[1]!, state })
           bitmap.close()
         }

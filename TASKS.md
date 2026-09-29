@@ -77,10 +77,11 @@ Add future enhancement tasks below this heading.
     current repairs are assessed afresh without claiming owner approval.
   - [ ] Framework checks and full relevant game/production gates pass after the
     remaining audit scope is completed.
-- Framework status: implementation complete in attempt 2. The unchecked items
-  are the full catalog/dense-motion evidence workload, not missing framework
-  code. Best current motion sample gap is 100.20ms versus the 80ms readiness
-  threshold; motion remains explicitly unresolved.
+- Framework status: implementation complete in attempt 2 and capture provenance
+  repaired in attempt 3. The unchecked items are the full catalog/dense-motion
+  evidence workload, not missing framework code. One repaired phone case now
+  has 32 full-viewport samples with a 77.9ms maximum gap and passes the timing
+  readiness gate; broader motion coverage remains unresolved.
 
 ### ART-17 - Shared limb primitives draw hollow, self-crossed fills
 
