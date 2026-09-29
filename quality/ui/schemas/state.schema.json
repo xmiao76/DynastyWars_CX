@@ -8,7 +8,8 @@
     "rollout",
     "pendingReview",
     "audit",
-    "ownerFeedbackIds"
+    "ownerFeedbackIds",
+    "calibrationIds"
   ],
   "properties": {
     "schemaVersion": {
@@ -183,6 +184,16 @@
       }
     },
     "ownerFeedbackIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "calibrationIds": {
       "type": "array",
       "items": {
         "type": "string",

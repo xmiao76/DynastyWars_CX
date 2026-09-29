@@ -1,5 +1,5 @@
-import { assessReview, catalogErrors, findingErrors, pendingReviewErrors, schemaErrors } from '../contracts'
-import type { Catalog, Findings, Review, ReviewContext, State } from '../types'
+import { assessCalibration, assessReview, catalogErrors, findingErrors, pendingReviewErrors, schemaErrors } from '../contracts'
+import type { Calibration, CalibrationContext, Catalog, Findings, Review, ReviewContext, State } from '../types'
 import type { QueueTask } from './queue'
 import { repairAttempts } from './queue'
 
@@ -23,6 +23,8 @@ export interface StaticInputs {
   findings: Findings | null
   catalog: Catalog
   reviews: { fileId: string; report: Review }[]
+  calibrations?: Calibration[]
+  calibrationContexts?: ReadonlyMap<string, CalibrationContext>
 }
 
 /**
@@ -30,7 +32,7 @@ export interface StaticInputs {
  * Shared by the router (fail closed before selecting a phase) and the validator.
  */
 export function staticErrors(inputs: StaticInputs): string[] {
-  const { queue, progressMd, state, findings, catalog, reviews } = inputs
+  const { queue, progressMd, state, findings, catalog, reviews, calibrations = [], calibrationContexts = new Map() } = inputs
   const errors = catalogErrors(catalog)
   if (errors.length) return errors
   const usableFindings: Findings = findings ?? { schemaVersion: 1, findings: [] }
@@ -38,6 +40,26 @@ export function staticErrors(inputs: StaticInputs): string[] {
   errors.push(...findingIssues)
   if (state) {
     errors.push(...schemaErrors('state', state), ...pendingReviewErrors(state, catalog))
+    const calibrationById = new Map(calibrations.map(c => [c.id, c]))
+    const completeCalibrations = new Set<string>()
+    for (const id of state.calibrationIds) {
+      const calibration = calibrationById.get(id)
+      const context = calibrationContexts.get(id)
+      if (!calibration) {
+        errors.push(`Missing calibration record: ${id}`)
+        continue
+      }
+      if (!context) {
+        errors.push(`Missing independent calibration verification: ${id}`)
+        continue
+      }
+      const assessment = assessCalibration(calibration, catalog, context)
+      errors.push(...assessment.errors.map(error => `${id}: ${error}`))
+      if (assessment.complete) completeCalibrations.add(id)
+    }
+    if (state.rollout.calibration === 'complete' && completeCalibrations.size === 0) {
+      errors.push('Calibration rollout cannot be complete without an accepted real calibration record')
+    }
     if (state.audit.status === 'not-started' && (state.audit.catalogSha256 !== null || state.audit.sourceSha256 !== null
       || state.audit.reportIds.length > 0 || state.audit.cursor !== null || state.audit.lastFullAudit !== null)) {
       errors.push('Unstarted audit cannot claim reports')

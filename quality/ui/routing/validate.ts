@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
-import { expandCatalog, stateErrors } from '../contracts'
-import type { Catalog, Findings, Review, ReviewContext, State } from '../types'
+import { assessCalibration, expandCatalog, stateErrors } from '../contracts'
+import type { Calibration, CalibrationContext, Catalog, Findings, Review, ReviewContext, State } from '../types'
 import { validateCapture } from '../capture/manifest'
 import { safePath, sha256 } from '../capture/files'
 import type { QueueTask } from './queue'
@@ -22,6 +22,8 @@ export interface ValidateInputs {
   catalogSha256: string
   phase: LoopPhase
   result: LoopResult
+  calibrations?: Calibration[]
+  calibrationContexts?: ReadonlyMap<string, CalibrationContext>
 }
 
 interface RunManifest {
@@ -74,8 +76,8 @@ export function submitErrors(args: SubmitArgs): string[] {
  * then outcome rules for IDLE. Findings-free output means the claim stands.
  */
 export function validateIteration(inputs: ValidateInputs): string[] {
-  const { root, queue, progressMd, state, findings, catalog, reviews, sourceSha256, catalogSha256, result } = inputs
-  const errors = staticErrors({ queue, progressMd, state, findings, catalog, reviews })
+  const { root, queue, progressMd, state, findings, catalog, reviews, sourceSha256, catalogSha256, result, calibrations = [], calibrationContexts = new Map() } = inputs
+  const errors = staticErrors({ queue, progressMd, state, findings, catalog, reviews, calibrations, calibrationContexts })
   if (!state || !findings) return errors
   if (errors.length) return errors
   for (const pending of state.pendingReview) {
@@ -125,24 +127,27 @@ export function validateIteration(inputs: ValidateInputs): string[] {
   for (const id of state.audit.reportIds) {
     if (!byId.has(id)) errors.push('Missing audit report: ' + id)
   }
-  if (state.audit.status === 'complete') {
-    if (sourceSha256 === null) {
-      errors.push('Cannot verify a completed audit without a current source fingerprint')
-    } else {
-      const verified = new Map<string, string>()
-      for (const { report } of reviews) {
-        for (const item of report.evidence) {
-          try {
-            const bytes = readFileSync(safePath(root, item.path))
-            if (sha256(bytes) === item.sha256) verified.set(item.id, item.sha256)
-          } catch { /* absent: the assessment fails the claim closed */ }
-        }
-      }
-      const context: ReviewContext = { catalogSha256, sourceSha256, verifiedEvidence: verified }
-      const auditReports = state.audit.reportIds.map(id => byId.get(id)).filter((r): r is Review => !!r)
-      errors.push(...stateErrors(state, catalog, findings, auditReports, context))
+  const verified = new Map<string, string>()
+  for (const { report } of reviews) {
+    for (const item of report.evidence) {
+      try {
+        const bytes = readFileSync(safePath(root, item.path))
+        if (sha256(bytes) === item.sha256) verified.set(item.id, item.sha256)
+      } catch { /* absent: the assessment fails the claim closed */ }
     }
   }
+  const reviewContext: ReviewContext = { catalogSha256, sourceSha256: sourceSha256 ?? state.audit.sourceSha256 ?? '', verifiedEvidence: verified }
+  const auditReports = state.audit.reportIds.map(id => byId.get(id)).filter((r): r is Review => !!r)
+  errors.push(...stateErrors(state, catalog, findings, auditReports, reviewContext, calibrations, calibrationContexts))
+  if (state.audit.status === 'complete' && sourceSha256 === null) {
+    errors.push('Cannot verify a completed audit without a current source fingerprint')
+  }
+  const calibrationById = new Map(calibrations.map(c => [c.id, c]))
+  const calibrationComplete = state.calibrationIds.some(id => {
+    const calibration = calibrationById.get(id)
+    const context = calibrationContexts.get(id)
+    return !!calibration && !!context && assessCalibration(calibration, catalog, context).complete
+  })
   if (result === 'IDLE') {
     if (state.pendingReview.length > 0) {
       errors.push('IDLE with tasks awaiting review: ' + state.pendingReview.map(p => p.taskId).join(', '))
@@ -150,7 +155,7 @@ export function validateIteration(inputs: ValidateInputs): string[] {
     const unfinished = queue.filter(t => t.status === 'TODO' || t.status === 'IN_PROGRESS')
     if (unfinished.length > 0) errors.push('IDLE with unfinished tasks: ' + unfinished.map(t => t.id).join(', '))
     if (state.audit.status === 'in-progress') errors.push('IDLE with audit slices pending')
-    const due = auditDue({ state, queue, sourceSha256, catalogSha256 })
+    const due = auditDue({ state, queue, sourceSha256, catalogSha256, calibrationComplete })
     if (due.due) errors.push('IDLE while an audit is due: ' + due.reasons.join('; '))
     const open = actionableFindings(findings)
     if (open.length > 0) errors.push('IDLE with actionable findings: ' + open.join(', '))

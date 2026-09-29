@@ -1,5 +1,5 @@
-import { expandCatalog } from '../contracts'
-import type { Catalog, Findings, Review, State } from '../types'
+import { assessCalibration, expandCatalog } from '../contracts'
+import type { Calibration, CalibrationContext, Catalog, Findings, Review, State } from '../types'
 import type { QueueTask } from './queue'
 import { repairAttempts } from './queue'
 import { staticErrors } from './consistency'
@@ -27,6 +27,8 @@ export interface RouteInputs {
   sourceSha256: string | null
   catalogSha256: string
   signalsConfigured: boolean
+  calibrations?: Calibration[]
+  calibrationContexts?: ReadonlyMap<string, CalibrationContext>
 }
 
 /** Model-resolved findings with a pending owner verdict are owner action, not loop action. */
@@ -70,13 +72,14 @@ export function nextAuditSlice(catalog: Catalog, covered: Set<string>, cursor: s
   return uncovered.slice(0, MAX_SLICE)
 }
 
-export function auditDue(args: { state: State | null; queue: QueueTask[]; sourceSha256: string | null; catalogSha256: string }): { due: boolean; reasons: string[] } {
+export function auditDue(args: { state: State | null; queue: QueueTask[]; sourceSha256: string | null; catalogSha256: string; calibrationComplete?: boolean }): { due: boolean; reasons: string[] } {
   const { state, queue, sourceSha256, catalogSha256 } = args
   if (!state) return { due: false, reasons: ['No routing state: legacy queue without audits'] }
   if (state.audit.status === 'in-progress') return { due: true, reasons: ['Audit in progress: finish pending slices before new TODO work'] }
   if (state.audit.status === 'not-started') {
     const ready = state.rollout.contracts === 'complete' && state.rollout.capture === 'complete'
       && state.rollout.routing === 'complete' && state.rollout.calibration === 'complete'
+      && args.calibrationComplete === true
     return ready
       ? { due: true, reasons: ['Initial audit due: framework setup and calibration complete'] }
       : { due: false, reasons: ['Initial audit waits for framework setup and calibration'] }
@@ -105,10 +108,16 @@ export function auditDue(args: { state: State | null; queue: QueueTask[]; source
  * Throws on inconsistent routing state so the runner stops with a diagnostic.
  */
 export function decideRoute(inputs: RouteInputs): RouteDecision {
-  const { queue, progressMd, state, findings, catalog, reviews, sourceSha256, catalogSha256, signalsConfigured } = inputs
-  const problems = staticErrors({ queue, progressMd, state, findings, catalog, reviews })
+  const { queue, progressMd, state, findings, catalog, reviews, sourceSha256, catalogSha256, signalsConfigured, calibrations = [], calibrationContexts = new Map() } = inputs
+  const problems = staticErrors({ queue, progressMd, state, findings, catalog, reviews, calibrations, calibrationContexts })
   if (problems.length) throw new Error('Routing state inconsistent:\n' + problems.join('\n'))
   const plainReviews = reviews.map(r => r.report)
+  const calibrationById = new Map(calibrations.map(c => [c.id, c]))
+  const calibrationComplete = state ? state.calibrationIds.some(id => {
+    const calibration = calibrationById.get(id)
+    const context = calibrationContexts.get(id)
+    return !!calibration && !!context && assessCalibration(calibration, catalog, context).complete
+  }) : false
   const pending = state?.pendingReview ?? []
   if (pending.length > 0) {
     const first = pending[0]!
@@ -131,7 +140,7 @@ export function decideRoute(inputs: RouteInputs): RouteDecision {
     return { phase: 'producer-audit', taskId: null, slice, captureRun: null, mustBlock: false, attempt: null,
       reasons: slice.length ? ['Audit slice: ' + slice.length + ' cases'] : ['Audit coverage complete: finalize the audit'] }
   }
-  const due = auditDue({ state, queue, sourceSha256, catalogSha256 })
+  const due = auditDue({ state, queue, sourceSha256, catalogSha256, calibrationComplete })
   if (due.due && state) {
     const slice = nextAuditSlice(catalog, auditCoverage(state, plainReviews, { sourceSha256, catalogSha256 }), state.audit.cursor)
     return { phase: 'producer-audit', taskId: null, slice, captureRun: null, mustBlock: false, attempt: null, reasons: due.reasons }

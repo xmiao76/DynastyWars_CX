@@ -22,6 +22,42 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-28 23:58 - LOOP-UI-4 (attempt 1)
+
+- Status before: TODO after LOOP-UI-3; calibration schema work was partially
+  present but state/tests lacked calibration IDs and routing trusted the
+  rollout flag without independent evidence verification.
+- Work completed: implemented real calibration records and strict rollout
+  gating. `quality/ui/calibration.ts` loads tracked records and independently
+  hashes every referenced artifact; routing/consistency/validate now require
+  verified records and `auditDue` requires a complete assessment, not just
+  `rollout.calibration`. Added the portable calibration schema/types,
+  positive/negative contract tests, fixture-boundary checks and state wiring.
+  Recorded `CAL-20260928-REAL-01` from inspected face, joint and weapon
+  before/after sheets, with localized known failures and passing controls.
+  Motion remains explicitly UNRESOLVED: the linked normal-play WebM/trace has
+  36 screenshots, a 229.86ms maximum gap and `timingReviewReady: false`, so no
+  smoothness defect or pass was fabricated. Added the deduplicated historical
+  weapon baseline finding linked to ART-15; owner findings remain pending.
+- Verification run: lint PASS; typecheck PASS; unit 299/299 PASS; quality
+  contracts 110/110 PASS; offline runner 26/26 PASS; vision 5/5 PASS including
+  renderer parity and both negative controls; signal 13/13 PASS; e2e 48/48
+  PASS; prodbuild 5/5 PASS; `ui:route` selects LOOP-UI-4 attempt 1;
+  `ui:validate --phase consumer --result IN_PROGRESS` PASS.
+- Files changed: quality/ui calibration schema/loader/types/contracts, routing
+  consistency/routing/validate/cli, state/findings, README, TASKS.md,
+  test/quality contract/routing fixtures and calibration tests, PROGRESS.md.
+  No `src/` game-code changes, deployment, push, cloud or DNS action.
+- Result: calibration framework implemented and verified; task remains
+  IN_PROGRESS because the full 1,624-case catalog audit and dense motion review
+  are not complete.
+- Status after: LOOP-UI-4 IN_PROGRESS; rollout.calibration remains pending.
+- Remaining work or blocker: capture/review the full catalog or explicitly
+  unresolved slices, obtain dense continuous motion evidence, then diagnose and
+  file the next ranked enhancement batch. No owner acceptance is claimed.
+- Next recommended task: continue LOOP-UI-4 with a bounded real audit slice and
+  denser motion evidence. No loop, scheduler, push or deployment started.
+
 ### 2026-09-28 20:48 - LOOP-UI-3 (attempt 1)
 
 - Status before: IN_PROGRESS framework wiring task; capture existed but routing

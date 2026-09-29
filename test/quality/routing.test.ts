@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path'
 import { PNG } from 'pngjs'
 import { describe, expect, it } from 'vitest'
 import { expandCatalog } from '../../quality/ui/contracts'
-import type { Catalog, Findings, Review, State } from '../../quality/ui/types'
+import type { Calibration, CalibrationContext, Catalog, Findings, Review, State } from '../../quality/ui/types'
 import { EvidenceWriter } from '../../quality/ui/capture/evidence'
 import { fingerprint, jsonHash, safePath, sha256 } from '../../quality/ui/capture/files'
 import type { CaptureManifest, FrameState } from '../../quality/ui/capture/types'
@@ -18,8 +18,26 @@ const catalogText = readFileSync(resolve(repository, 'quality/ui/catalog.json'),
 const catalog: Catalog = JSON.parse(catalogText)
 const catalogHash = sha256(catalogText)
 const sourceHash = 'a'.repeat(64)
+const calibrationEvidenceHash = 'c'.repeat(64)
 const sceneCase = expandCatalog(catalog).find(c => c.group === 'scenes' && c.subject === 'title' && c.mode === 'screen' && c.deviceId === 'desktop')!
 const heroCase = expandCatalog(catalog).find(c => c.subject === 'guanyu' && c.state === 'attack' && c.mode === 'gameplay-frame' && c.deviceId === 'desktop')!
+const calibrationFixture: Calibration = {
+  schemaVersion: 1, id: 'CAL-TEST', createdAt: '2026-09-28T00:00:00.000Z',
+  catalogSha256: catalogHash, sourceSha256: sourceHash,
+  reviewer: { provider: 'codex', model: 'mimo-v2.6-pro', canInspectImages: true, sessionId: 'test-session', startedAt: '2026-09-28T00:00:00.000Z', completedAt: '2026-09-28T00:01:00.000Z' },
+  declarations: { realModelJudgment: true, imageCapable: true, fixtureFree: true, noModelSubstitution: true, evidenceIndependentlyVerified: true, syntheticEvidenceUsed: false },
+  evidence: [{ id: 'CAL-EVIDENCE', path: 'artifacts/test-only/calibration.png', sha256: calibrationEvidenceHash, kind: 'image', region: 'full', inspected: true, subjectVisible: true, width: 100, height: 100, timestampsMs: [0] }],
+  cases: [
+    { id: 'CAL-FACE-FAIL', domain: 'face', role: 'known-failure', criterionId: 'face-human', side: 'whole', expectedVerdict: 'FAIL', observedVerdict: 'FAIL', score: 2, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'face', text: 'Synthetic known failure used only to exercise calibration contract semantics.' }, { region: 'face', text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: ['OWNER-20260928-FACES'] },
+    { id: 'CAL-FACE-PASS', domain: 'face', role: 'positive-control', criterionId: 'face-human', side: 'whole', expectedVerdict: 'PASS', observedVerdict: 'PASS', score: 5, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'face', text: 'Synthetic positive control used only to exercise calibration contract semantics.' }, { region: 'face', text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: [] },
+    { id: 'CAL-JOINT-FAIL', domain: 'joint', role: 'known-failure', criterionId: 'forearm-hand', side: 'near', expectedVerdict: 'FAIL', observedVerdict: 'FAIL', score: 2, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'body', text: 'Synthetic known failure used only to exercise calibration contract semantics.' }, { region: 'detail', text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: ['OWNER-20260928-JOINTS'] },
+    { id: 'CAL-JOINT-PASS', domain: 'joint', role: 'positive-control', criterionId: 'hand-weapon', side: 'near', expectedVerdict: 'PASS', observedVerdict: 'PASS', score: 5, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'body', text: 'Synthetic positive control used only to exercise calibration contract semantics.' }, { region: 'detail', text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: [] },
+    { id: 'CAL-MOTION-FAIL', domain: 'motion', role: 'known-failure', criterionId: 'motion', side: 'whole', expectedVerdict: 'FAIL', observedVerdict: 'FAIL', score: 2, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'motion', text: 'Synthetic known failure used only to exercise calibration contract semantics.' }, { region: 'motion', text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: ['OWNER-20260928-JOINTS'] },
+    { id: 'CAL-MOTION-PASS', domain: 'motion', role: 'positive-control', criterionId: 'interaction', side: 'whole', expectedVerdict: 'PASS', observedVerdict: 'PASS', score: 5, evidenceIds: ['CAL-EVIDENCE'], observations: [{ region: 'motion', text: 'Synthetic positive control used only to exercise calibration contract semantics.' }, { region: 'motion', text: 'The observation is intentionally detailed enough for schema validation.' }], unresolvedObservations: [], findingIds: [] },
+  ],
+  limitations: ['Synthetic contract fixture; never a real visual approval or model calibration result.'],
+}
+const calibrationContext: CalibrationContext = { catalogSha256: catalogHash, sourceSha256: sourceHash, verifiedEvidence: new Map([['CAL-EVIDENCE', calibrationEvidenceHash]]) }
 
 function queueMd(tasks: [string, string][]): string {
   return '# Queue\n\n' + tasks.map(pair => '### ' + pair[0] + ' - Test task\n\n- Status: ' + pair[1] + '\n').join('\n')
@@ -32,13 +50,14 @@ function stateFixture(over: Partial<State> = {}): State {
     rollout: { contracts: 'complete', capture: 'complete', routing: 'complete', calibration: 'pending' },
     pendingReview: [],
     audit: { status: 'not-started', catalogSha256: null, sourceSha256: null, reportIds: [], cursor: null, completedVisualTasks: 0, lastFullAudit: null },
-    ownerFeedbackIds: [], ...over }
+    ownerFeedbackIds: [], calibrationIds: [], ...over }
 }
 const emptyFindings: Findings = { schemaVersion: 1, findings: [] }
 function routeInputs(over: Partial<RouteInputs> = {}): RouteInputs {
   return { queue: parseQueue(queueMd([['ART-99', 'IN_PROGRESS']])), progressMd: progressMd([]),
     state: stateFixture(), findings: emptyFindings, catalog, reviews: [],
-    sourceSha256: sourceHash, catalogSha256: catalogHash, signalsConfigured: true, ...over }
+    sourceSha256: sourceHash, catalogSha256: catalogHash, signalsConfigured: true,
+    calibrations: [calibrationFixture], calibrationContexts: new Map([[calibrationFixture.id, calibrationContext]]), ...over }
 }
 function passObservations(caseIds: string[], evidenceIds: string[]): Review['observations'] {
   const cases = expandCatalog(catalog).filter(c => caseIds.includes(c.id))
@@ -122,7 +141,7 @@ describe('routing priority', () => {
   it('holds the initial audit until calibration completes', () => {
     const queue = parseQueue(queueMd([['ART-99', 'TODO']]))
     expect(decideRoute(routeInputs({ queue })).phase).toBe('consumer')
-    const calibrated = stateFixture({ rollout: { contracts: 'complete', capture: 'complete', routing: 'complete', calibration: 'complete' } })
+    const calibrated = stateFixture({ rollout: { contracts: 'complete', capture: 'complete', routing: 'complete', calibration: 'complete' }, calibrationIds: [calibrationFixture.id] })
     const decision = decideRoute(routeInputs({ queue, state: calibrated }))
     expect(decision.phase).toBe('producer-audit')
     expect(decision.slice.length).toBeLessThanOrEqual(10)
@@ -157,7 +176,7 @@ describe('routing priority', () => {
 
 describe('audit cadence and slices', () => {
   function completeAudit(over: Partial<State['audit']> = {}): State {
-    return stateFixture({ rollout: { contracts: 'complete', capture: 'complete', routing: 'complete', calibration: 'complete' },
+    return stateFixture({ rollout: { contracts: 'complete', capture: 'complete', routing: 'complete', calibration: 'complete' }, calibrationIds: [calibrationFixture.id],
       audit: { status: 'complete', catalogSha256: catalogHash, sourceSha256: sourceHash, reportIds: [],
         cursor: null, completedVisualTasks: 0, lastFullAudit: '2026-09-28T10:00:00.000Z', ...over } })
   }
@@ -271,7 +290,8 @@ describe('IDLE validation', () => {
   function idleInputs(over: Partial<ValidateArgs> = {}): ValidateArgs {
     return { root: repository, queue: parseQueue(queueMd([['ART-1', 'DONE'], ['ART-2', 'BLOCKED']])), progressMd: progressMd([]),
       state: stateFixture(), findings: emptyFindings, catalog, reviews: [],
-      sourceSha256: sourceHash, catalogSha256: catalogHash, phase: 'producer', result: 'IDLE', ...over }
+      sourceSha256: sourceHash, catalogSha256: catalogHash, phase: 'producer', result: 'IDLE',
+      calibrations: [calibrationFixture], calibrationContexts: new Map([[calibrationFixture.id, calibrationContext]]), ...over }
   }
   it('accepts IDLE only with no pending work, audit or actionable findings', () => {
     expect(validateIteration(idleInputs())).toEqual([])
@@ -291,7 +311,7 @@ describe('IDLE validation', () => {
       reportIds: [], cursor: null, completedVisualTasks: 0, lastFullAudit: null } })
     const sliced = validateIteration(idleInputs({ state: progress }))
     expect(sliced.some(e => e.startsWith('IDLE with audit slices pending'))).toBe(true)
-    const calibrated = stateFixture({ rollout: { contracts: 'complete', capture: 'complete', routing: 'complete', calibration: 'complete' } })
+    const calibrated = stateFixture({ rollout: { contracts: 'complete', capture: 'complete', routing: 'complete', calibration: 'complete' }, calibrationIds: [calibrationFixture.id] })
     const due = validateIteration(idleInputs({ state: calibrated }))
     expect(due.some(e => e.startsWith('IDLE while an audit is due'))).toBe(true)
     const real: Findings = JSON.parse(readFileSync(resolve(repository, 'quality/ui/findings.json'), 'utf8'))

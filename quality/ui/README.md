@@ -19,6 +19,8 @@ review or art-quality pass. Fixtures are synthetic and explicitly labeled.
 | schemas/*.schema.json | Strict portable JSON Schema draft 7 definitions for catalog, review, findings and state. |
 | types.ts | Matching TypeScript records shared by capture and reviewer validation. |
 | contracts.ts | Structural validation plus inventory, coverage, evidence and verdict consistency checks. |
+| calibrations/ | Real-model calibration records with known failures, positive controls and explicit unresolved cases. |
+| calibration.ts | Calibration loading and independent SHA-256 verification of every referenced artifact. |
 | capture/ | Playwright recipes, provenance manifests, freshness validation and the capture/check/index CLI. |
 | routing/ | Queue/progress parsing, phase routing, post-iteration validation and the route/submit/validate CLI. |
 | reviews/ | Tracked review records (JSON verdicts only; pixels stay in ignored `artifacts/`). |
@@ -139,6 +141,27 @@ Attempt accounting: only repair attempts consume the three-attempt budget. `REVI
    Model audit completion and owner acceptance are separate. This function does
    not authorize IDLE, task DONE, deployment or dismissal of owner feedback.
 
+## Calibration and rollout
+
+Calibration is a real-model judgment exercise, not a synthetic contract fixture.
+Each record under `quality/ui/calibrations/` names an image-capable reviewer
+session and declares that the judgment used real model reasoning, no fixture or
+model substitution, and independently verified evidence. The loader hashes every
+`artifacts/...` byte from disk before the record can pass. A record must localize
+known failures and passing positive controls for face, joint and motion quality;
+an `unresolved` case is valid only when it has no score and states the exact
+evidence limitation. Synthetic review fixtures remain useful for parser and
+rejection tests, but their provider/model or declarations can never satisfy this
+calibration layer.
+
+`state.json` tracks calibration record IDs separately from the rollout flag.
+`rollout.calibration` may become `complete` only when a referenced record is
+valid, independently verified, and complete across the required domains. An
+explicitly unresolved case keeps rollout `pending` and prevents the initial full
+audit from starting. This is intentional: sparse motion captures cannot support
+a human-like smoothness verdict, and a green schema check never substitutes for
+opening the pixels or recording a real reviewer observation.
+
 The contract can verify records, not whether someone really looked, whether a
 face looks human, or whether a model is a good critic. A fabricated observation
 can be schema-valid. Independent evidence validation, fresh reviewer sessions,
@@ -155,8 +178,10 @@ tasks pass.
   audit slices, cadence, validated DONE/IDLE routing and explicit reviewer provider
   overrides. See the Routing section above; `npm run ui:contracts` and
   `npm run loop:test` run the routing and runner tests.
-- LOOP-UI-4: real model calibration against known defects, current full-game audit,
-  diagnosis and the next prioritized repair batch.
+- LOOP-UI-4: in progress - real model calibration against known defects is
+  recorded and verified; current full-game audit, diagnosis and the next
+  prioritized repair batch remain open because motion evidence is explicitly
+  unresolved and the 1,624-case catalog has not been fully reviewed.
 
 The owner starts the runner. Do not launch a nested loop or scheduler, change
 provider credentials, push or deploy while integrating this work.

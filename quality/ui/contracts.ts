@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs'
 import Ajv from 'ajv'
-import type { Catalog, Findings, Inventory, Review, ReviewAssessment, ReviewCase, ReviewContext, State } from './types'
+import type { Calibration, CalibrationAssessment, CalibrationContext, Catalog, Findings, Inventory, Review, ReviewAssessment, ReviewCase, ReviewContext, State } from './types'
 
 const ajv = new Ajv({ allErrors: true, strict: true })
-const schemaNames = ['catalog', 'review', 'findings', 'state'] as const
+const schemaNames = ['catalog', 'review', 'findings', 'state', 'calibration'] as const
 export type DocumentKind = typeof schemaNames[number]
 const validators = Object.fromEntries(schemaNames.map(name => [name,
   ajv.compile(JSON.parse(readFileSync(new URL(`./schemas/${name}.schema.json`, import.meta.url), 'utf8'))),
@@ -151,6 +151,94 @@ export function findingErrors(value: unknown, catalog: Catalog): string[] {
   return errors
 }
 
+const calibrationDomainCriteria: Record<Calibration['cases'][number]['domain'], string[]> = {
+  face: ['face-human', 'identity'],
+  joint: jointCriteria,
+  motion: ['motion', 'interaction'],
+  weapon: ['weapon-shape', 'silhouette'],
+}
+
+/** Validate real-model calibration records. Fixtures can never satisfy these declarations. */
+export function calibrationErrors(value: unknown, catalog: Catalog, context: CalibrationContext): string[] {
+  const errors = schemaErrors('calibration', value)
+  if (errors.length) return errors
+  const calibration = value as Calibration
+  errors.push(...catalogErrors(catalog))
+  if (errors.length) return errors
+  if (calibration.catalogSha256 !== context.catalogSha256) errors.push('Stale calibration catalog fingerprint')
+  if (calibration.sourceSha256 !== context.sourceSha256) errors.push('Stale calibration source fingerprint')
+  if (!calibration.reviewer.canInspectImages) errors.push('Calibration reviewer cannot inspect images')
+  if (/\b(?:fixture|stub|synthetic|no-model)\b/i.test(`${calibration.reviewer.provider} ${calibration.reviewer.model}`)) {
+    errors.push('Calibration reviewer must be a real model, not a fixture or stub')
+  }
+  const declarations = calibration.declarations
+  if (!declarations.realModelJudgment || !declarations.imageCapable || !declarations.fixtureFree
+    || !declarations.noModelSubstitution || !declarations.evidenceIndependentlyVerified || declarations.syntheticEvidenceUsed) {
+    errors.push('Calibration requires real, image-capable, fixture-free model judgment with independently verified evidence')
+  }
+  errors.push(...duplicates(calibration.evidence.map(e => e.id), 'calibration evidence IDs'))
+  errors.push(...duplicates(calibration.cases.map(c => c.id), 'calibration case IDs'))
+  const evidence = new Map(calibration.evidence.map(e => [e.id, e]))
+  for (const item of calibration.evidence) {
+    if (item.path.split('/').some(part => !part || part === '.' || part === '..')) errors.push(`Unsafe calibration evidence path: ${item.id}`)
+    if (context.verifiedEvidence.get(item.id) !== item.sha256) errors.push(`Unverified calibration evidence bytes: ${item.id}`)
+    if (!item.inspected || !item.subjectVisible) errors.push(`Calibration evidence was not inspected and visible: ${item.id}`)
+    if (item.kind === 'motion' && (item.region !== 'motion' || item.timestampsMs.length < 3
+      || item.timestampsMs.some((t, i) => i > 0 && t <= item.timestampsMs[i - 1]!))) errors.push(`Motion calibration needs ordered timestamps: ${item.id}`)
+    if (item.kind === 'image' && item.timestampsMs.length !== 1) errors.push(`Image calibration needs one timestamp: ${item.id}`)
+  }
+  const criteria = new Map(catalog.criteria.map(c => [c.id, c]))
+  for (const item of calibration.cases) {
+    const criterion = criteria.get(item.criterionId)
+    if (!criterion) { errors.push(`Unknown calibration criterion: ${item.criterionId}`); continue }
+    if (!criterion.sides.includes(item.side)) errors.push(`Invalid calibration side: ${item.id}`)
+    if (!calibrationDomainCriteria[item.domain].includes(item.criterionId)) errors.push(`Criterion does not belong to ${item.domain}: ${item.id}`)
+    const items = item.evidenceIds.map(id => evidence.get(id))
+    if (items.some(e => !e)) errors.push(`Unknown calibration evidence: ${item.id}`)
+    if (item.observations.length < 2 || item.observations.some(o => o.text.trim().length < 40)) errors.push(`Calibration needs detailed localized observations: ${item.id}`)
+    if (item.expectedVerdict !== item.observedVerdict) errors.push(`Calibration expectation mismatch: ${item.id}`)
+    if (item.role === 'known-failure') {
+      if (item.expectedVerdict !== 'FAIL' || item.observedVerdict !== 'FAIL' || item.score === null || item.score > 3) errors.push(`Known failure must be observed as a low-score failure: ${item.id}`)
+      if (!item.findingIds.length) errors.push(`Known failure needs a linked finding: ${item.id}`)
+    } else if (item.role === 'positive-control') {
+      if (item.expectedVerdict !== 'PASS' || item.observedVerdict !== 'PASS' || item.score === null || item.score < 4) errors.push(`Positive control must pass at score 4-5: ${item.id}`)
+      if (item.findingIds.length) errors.push(`Positive control cannot carry a finding: ${item.id}`)
+    } else if (item.role === 'unresolved') {
+      if (item.expectedVerdict !== 'UNRESOLVED' || item.observedVerdict !== 'UNRESOLVED' || item.score !== null || !item.unresolvedObservations.length) {
+        errors.push(`Unresolved calibration must remain unscored and explicit: ${item.id}`)
+      }
+    } else if (item.expectedVerdict === 'UNRESOLVED' || item.observedVerdict === 'UNRESOLVED' || item.score === null) {
+      errors.push(`Additional calibration must be judged: ${item.id}`)
+    }
+  }
+  return [...new Set(errors)]
+}
+
+/** A calibration is complete only when known failures and passing controls cover every required domain. */
+export function assessCalibration(value: unknown, catalog: Catalog, context: CalibrationContext): CalibrationAssessment {
+  const errors = calibrationErrors(value, catalog, context)
+  const result: CalibrationAssessment = { valid: errors.length === 0, complete: false, errors }
+  if (!result.valid) return result
+  const calibration = value as Calibration
+  const unresolvedDomains = new Set(calibration.cases.filter(c => c.role === 'unresolved').map(c => c.domain))
+  if (!calibration.cases.some(c => c.role === 'known-failure')) errors.push('Calibration lacks a known failure')
+  if (!calibration.cases.some(c => c.role === 'positive-control')) errors.push('Calibration lacks a positive control')
+  for (const domain of ['face', 'joint', 'motion'] as const) {
+    if (!unresolvedDomains.has(domain) && !calibration.cases.some(c => c.domain === domain && c.role === 'known-failure')) {
+      errors.push(`Calibration lacks a known ${domain} failure`)
+    }
+    if (!unresolvedDomains.has(domain) && !calibration.cases.some(c => c.domain === domain && c.role === 'positive-control')) {
+      errors.push(`Calibration lacks a passing ${domain} control`)
+    }
+  }
+  result.valid = errors.length === 0
+  result.complete = result.valid && unresolvedDomains.size === 0
+    && ['face', 'joint', 'motion'].every(domain =>
+      calibration.cases.some(c => c.domain === domain && c.role === 'known-failure')
+      && calibration.cases.some(c => c.domain === domain && c.role === 'positive-control'))
+  return result
+}
+
 /**
  * Assess a bounded slice. A valid partial/failed review is not accepted.
  * verifiedEvidence MUST come from independently hash-checked captures. This
@@ -244,11 +332,27 @@ export function pendingReviewErrors(state: State, catalog: Catalog): string[] {
   return errors
 }
 
-export function stateErrors(value: unknown, catalog: Catalog, findings: Findings, reports: Review[], context: ReviewContext): string[] {
+export function stateErrors(value: unknown, catalog: Catalog, findings: Findings, reports: Review[], context: ReviewContext,
+  calibrations: Calibration[] = [], calibrationContexts: ReadonlyMap<string, CalibrationContext> = new Map()): string[] {
   const errors = schemaErrors('state', value)
   if (errors.length) return errors
   const state = value as State
   errors.push(...findingErrors(findings, catalog), ...duplicates(reports.map(r => r.id), 'report IDs'))
+  errors.push(...duplicates(state.calibrationIds, 'calibration IDs'))
+  const calibrationById = new Map(calibrations.map(c => [c.id, c]))
+  const calibrationAssessments = new Map<string, CalibrationAssessment>()
+  for (const id of state.calibrationIds) {
+    const calibration = calibrationById.get(id)
+    if (!calibration) { errors.push(`Missing calibration record: ${id}`); continue }
+    const calibrationContext = calibrationContexts.get(id)
+    if (!calibrationContext) { errors.push(`Missing independent calibration verification: ${id}`); continue }
+    const assessment = assessCalibration(calibration, catalog, calibrationContext)
+    calibrationAssessments.set(id, assessment)
+    errors.push(...assessment.errors.map(error => `${id}: ${error}`))
+  }
+  if (state.rollout.calibration === 'complete' && ![...calibrationAssessments.values()].some(a => a.complete)) {
+    errors.push('Calibration rollout cannot be complete without an accepted real calibration record')
+  }
   for (const id of state.ownerFeedbackIds) if (!findings.findings.some(f => f.id === id && f.source === 'owner')) errors.push(`Unknown owner feedback: ${id}`)
   for (const finding of findings.findings.filter(f => f.source === 'owner')) if (!state.ownerFeedbackIds.includes(finding.id)) errors.push(`Dropped owner feedback: ${finding.id}`)
   errors.push(...pendingReviewErrors(state, catalog))

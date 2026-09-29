@@ -61,6 +61,54 @@ export interface ReviewAssessment {
   valid: boolean; accepted: boolean; errors: string[]
   expected: number; inspected: number; passed: number; failed: number; unresolved: number
 }
+export type CalibrationDomain = 'face' | 'joint' | 'motion' | 'weapon'
+export type CalibrationRole = 'known-failure' | 'positive-control' | 'additional' | 'unresolved'
+export interface CalibrationEvidence {
+  id: string; path: string; sha256: string
+  kind: 'image' | 'motion'
+  region: 'full' | 'face' | 'body' | 'detail' | 'motion'
+  inspected: boolean; subjectVisible: boolean
+  width: number; height: number; timestampsMs: number[]
+}
+export interface CalibrationObservation {
+  region: 'face' | 'body' | 'detail' | 'motion'
+  text: string
+}
+export interface CalibrationCase {
+  id: string; domain: CalibrationDomain; role: CalibrationRole
+  criterionId: string; side: Side
+  expectedVerdict: 'PASS' | 'FAIL' | 'UNRESOLVED'
+  observedVerdict: 'PASS' | 'FAIL' | 'UNRESOLVED'
+  score: number | null
+  evidenceIds: string[]
+  observations: CalibrationObservation[]
+  unresolvedObservations: string[]
+  findingIds: string[]
+}
+export interface Calibration {
+  schemaVersion: 1; id: string; createdAt: string
+  catalogSha256: string; sourceSha256: string
+  reviewer: {
+    provider: string; model: string; canInspectImages: boolean
+    sessionId: string; startedAt: string; completedAt: string
+  }
+  declarations: {
+    realModelJudgment: boolean; imageCapable: boolean; fixtureFree: boolean
+    noModelSubstitution: boolean; evidenceIndependentlyVerified: boolean
+    syntheticEvidenceUsed: boolean
+  }
+  evidence: CalibrationEvidence[]
+  cases: CalibrationCase[]
+  limitations: string[]
+}
+export interface CalibrationContext {
+  catalogSha256: string
+  sourceSha256: string
+  verifiedEvidence: ReadonlyMap<string, string>
+}
+export interface CalibrationAssessment {
+  valid: boolean; complete: boolean; errors: string[]
+}
 export interface State {
   schemaVersion: 1
   rollout: { contracts: 'complete'; capture: 'pending' | 'complete'; routing: 'pending' | 'complete'; calibration: 'pending' | 'complete' }
@@ -68,4 +116,5 @@ export interface State {
   audit: { status: 'not-started' | 'in-progress' | 'complete'; catalogSha256: string | null; sourceSha256: string | null; reportIds: string[]
     cursor: string | null; completedVisualTasks: number; lastFullAudit: string | null }
   ownerFeedbackIds: string[]
+  calibrationIds: string[]
 }

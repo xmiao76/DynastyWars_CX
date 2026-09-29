@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "id": "CAL-20260928-REAL-01",
+  "createdAt": "2026-09-28T23:40:00.000Z",
+  "catalogSha256": "935c17c05f7e38638705063457fa34a4074e57f893467ae3a66570046be81ca1",
+  "sourceSha256": "6932ec3cd0c188ce66037e79a4cf17fad77e512984eab1b2c7ee021d7f28aa78",
+  "reviewer": {
+    "provider": "codex",
+    "model": "mimo-v2.6-pro",
+    "canInspectImages": true,
+    "sessionId": "codex-local-calibration-20260928",
+    "startedAt": "2026-09-28T23:32:00.000Z",
+    "completedAt": "2026-09-28T23:40:00.000Z"
+  },
+  "declarations": {
+    "realModelJudgment": true,
+    "imageCapable": true,
+    "fixtureFree": true,
+    "noModelSubstitution": true,
+    "evidenceIndependentlyVerified": true,
+    "syntheticEvidenceUsed": false
+  },
+  "evidence": [
+    {
+      "id": "CAL-FACE-BEFORE",
+      "path": "artifacts/gameface-review/gamefaces-before.png",
+      "sha256": "8fd9619ba0f301d11879a97fa5c8f55c9b25c8afbe5710768fd34ca6932ecc97",
+      "kind": "image",
+      "region": "face",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1620,
+      "height": 1240,
+      "timestampsMs": [0]
+    },
+    {
+      "id": "CAL-FACE-AFTER",
+      "path": "artifacts/gameface-review/gamefaces-art20.png",
+      "sha256": "11a0d1dff5f5c22ba870a93c022000b0abc52a83a3634c303576090b2f24b7d9",
+      "kind": "image",
+      "region": "face",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 3420,
+      "height": 1240,
+      "timestampsMs": [0]
+    },
+    {
+      "id": "CAL-JOINT-BEFORE",
+      "path": "artifacts/joint-review/guanyu-joints-before.png",
+      "sha256": "ac359d33faef9adf7c0b750bb91ff869627b1d6ac640ba39b6418efbef953707",
+      "kind": "image",
+      "region": "body",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1850,
+      "height": 2040,
+      "timestampsMs": [0]
+    },
+    {
+      "id": "CAL-JOINT-AFTER",
+      "path": "artifacts/joint-review/guanyu-joints-after.png",
+      "sha256": "c31f07a586645b691fe611563195b2a88599834ac83d8d88f0dbd8072b282dfd",
+      "kind": "image",
+      "region": "body",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1850,
+      "height": 2040,
+      "timestampsMs": [0]
+    },
+    {
+      "id": "CAL-WEAPON-BEFORE",
+      "path": "artifacts/weapon-review/weapon-shapes-before.png",
+      "sha256": "515c847f3b037764fc3150b517e38068cc5362cd47ebade59dce4ac773a7840d",
+      "kind": "image",
+      "region": "detail",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1500,
+      "height": 1080,
+      "timestampsMs": [0]
+    },
+    {
+      "id": "CAL-WEAPON-AFTER",
+      "path": "artifacts/weapon-review/weapon-shapes-after.png",
+      "sha256": "4776c8adbc19d498699f65951be44f8e84c105dbb99bc16b9e62fc39a82b5c69",
+      "kind": "image",
+      "region": "detail",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1500,
+      "height": 1080,
+      "timestampsMs": [0]
+    },
+    {
+      "id": "CAL-MOTION-ATTACK",
+      "path": "artifacts/ui-review/20260928193331316-27ece0ed/20260928193331316-27ece0ed-00067-motion-full.webm",
+      "sha256": "926ad749fe657a570cd419f5ce5232440437b24f321c9c1f597259d33422f8a7",
+      "kind": "motion",
+      "region": "motion",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [2849.862060546875, 2883.30810546875, 2963.22607421875]
+    }
+  ],
+  "cases": [
+    {
+      "id": "CAL-FACE-FAILURE-BASELINE",
+      "domain": "face",
+      "role": "known-failure",
+      "criterionId": "face-human",
+      "side": "whole",
+      "expectedVerdict": "FAIL",
+      "observedVerdict": "FAIL",
+      "score": 2,
+      "evidenceIds": ["CAL-FACE-BEFORE"],
+      "observations": [
+        {
+          "region": "face",
+          "text": "The before sheet shows flat mask-like heads with disconnected eye and mouth marks; the skull, cheek and nose planes do not read as one face at gameplay size."
+        },
+        {
+          "region": "face",
+          "text": "The same crop repeats the problem across heroes and troops, so this is a shared facial-construction failure rather than one character's styling choice."
+        }
+      ],
+      "unresolvedObservations": [],
+      "findingIds": ["OWNER-20260928-FACES"]
+    },
+    {
+      "id": "CAL-FACE-CONTROL-ART20",
+      "domain": "face",
+      "role": "positive-control",
+      "criterionId": "face-human",
+      "side": "whole",
+      "expectedVerdict": "PASS",
+      "observedVerdict": "PASS",
+      "score": 5,
+      "evidenceIds": ["CAL-FACE-AFTER"],
+      "observations": [
+        {
+          "region": "face",
+          "text": "The after sheet shows connected stylized facial anatomy with a readable eye line, nose direction, mouth placement and jaw silhouette at display size."
+        },
+        {
+          "region": "face",
+          "text": "The cast remains varied by skin, headgear, hair and facial hair while each head reads as a coherent human face rather than isolated marks."
+        }
+      ],
+      "unresolvedObservations": [],
+      "findingIds": []
+    },
+    {
+      "id": "CAL-JOINT-FAILURE-BASELINE",
+      "domain": "joint",
+      "role": "known-failure",
+      "criterionId": "forearm-hand",
+      "side": "near",
+      "expectedVerdict": "FAIL",
+      "observedVerdict": "FAIL",
+      "score": 2,
+      "evidenceIds": ["CAL-JOINT-BEFORE"],
+      "observations": [
+        {
+          "region": "body",
+          "text": "The before crops show hollow or pinched joins where the forearm meets the hand, with no clear wrist transition into the weapon grip."
+        },
+        {
+          "region": "detail",
+          "text": "Fingers do not visibly wrap the shaft and the weapon contact reads as a detached bar crossing the hand rather than a held object."
+        }
+      ],
+      "unresolvedObservations": [],
+      "findingIds": ["OWNER-20260928-JOINTS"]
+    },
+    {
+      "id": "CAL-JOINT-CONTROL-AFTER",
+      "domain": "joint",
+      "role": "positive-control",
+      "criterionId": "hand-weapon",
+      "side": "near",
+      "expectedVerdict": "PASS",
+      "observedVerdict": "PASS",
+      "score": 5,
+      "evidenceIds": ["CAL-JOINT-AFTER"],
+      "observations": [
+        {
+          "region": "body",
+          "text": "The after crops show a continuous elbow, forearm and hand construction with a clear wrist transition and no pinched fill through the joint."
+        },
+        {
+          "region": "detail",
+          "text": "The palm and finger bands visibly close around the shaft, so the weapon contact reads as a grip instead of a floating bar."
+        }
+      ],
+      "unresolvedObservations": [],
+      "findingIds": []
+    },
+    {
+      "id": "CAL-WEAPON-FAILURE-BASELINE",
+      "domain": "weapon",
+      "role": "known-failure",
+      "criterionId": "weapon-shape",
+      "side": "whole",
+      "expectedVerdict": "FAIL",
+      "observedVerdict": "FAIL",
+      "score": 2,
+      "evidenceIds": ["CAL-WEAPON-BEFORE"],
+      "observations": [
+        {
+          "region": "detail",
+          "text": "The before sheet shows broad rounded guandao and dao heads that read like paddles, while Zhang Fei's thick curled spear head reads like a bent leaf."
+        },
+        {
+          "region": "detail",
+          "text": "The bow limbs are thick and offset from the grip, so the weapon construction and the intended legend-faithful silhouettes are not legible."
+        }
+      ],
+      "unresolvedObservations": [],
+      "findingIds": ["CAL-WEAPON-BASELINE"]
+    },
+    {
+      "id": "CAL-WEAPON-CONTROL-AFTER",
+      "domain": "weapon",
+      "role": "positive-control",
+      "criterionId": "weapon-shape",
+      "side": "whole",
+      "expectedVerdict": "PASS",
+      "observedVerdict": "PASS",
+      "score": 5,
+      "evidenceIds": ["CAL-WEAPON-AFTER"],
+      "observations": [
+        {
+          "region": "detail",
+          "text": "The after sheet separates the crescent blade, slender undulating serpent spear, narrow ridged spear, recurved bow and elongated single-edged dao into distinct silhouettes."
+        },
+        {
+          "region": "detail",
+          "text": "Each weapon has a readable tip, socket or grip transition and controlled edge shape while retaining the project's cel-shaded outlines."
+        }
+      ],
+      "unresolvedObservations": [],
+      "findingIds": []
+    },
+    {
+      "id": "CAL-MOTION-UNRESOLVED-SPARSE",
+      "domain": "motion",
+      "role": "unresolved",
+      "criterionId": "motion",
+      "side": "whole",
+      "expectedVerdict": "UNRESOLVED",
+      "observedVerdict": "UNRESOLVED",
+      "score": null,
+      "evidenceIds": ["CAL-MOTION-ATTACK"],
+      "observations": [
+        {
+          "region": "motion",
+          "text": "The linked normal-play trace contains real keyboard attack inputs and advancing ticks, but its screenshot timing is too sparse to judge smoothness as a human would."
+        },
+        {
+          "region": "motion",
+          "text": "The trace records a 229.86ms maximum screenshot gap and explicitly sets timingReviewReady to false, so no motion quality verdict is defensible from this capture alone."
+        }
+      ],
+      "unresolvedObservations": [
+        "Motion smoothness and transition timing require a denser continuous recording or frame sequence before they can be judged."
+      ],
+      "findingIds": []
+    }
+  ],
+  "limitations": [
+    "Motion remains unresolved because the captured normal-play trace has a 229.86ms maximum screenshot gap and timingReviewReady is false.",
+    "The before/after sheets are historical review artifacts; their bytes are independently hash-verified here, but they are not a substitute for a full catalog audit.",
+    "This record calibrates detection of known visual failures and positive controls only; it does not establish owner acceptance or authorize deployment."
+  ]
+}

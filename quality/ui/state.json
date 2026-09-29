@@ -19,5 +19,8 @@
   "ownerFeedbackIds": [
     "OWNER-20260928-FACES",
     "OWNER-20260928-JOINTS"
+  ],
+  "calibrationIds": [
+    "CAL-20260928-REAL-01"
   ]
 }

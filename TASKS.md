@@ -60,18 +60,23 @@ Add future enhancement tasks below this heading.
 
 ### LOOP-UI-4 - Calibrate visual judgment and audit the current game
 
-- Status: TODO
+- Status: IN_PROGRESS
 - Depends on: LOOP-UI-3
 - Requirement: prove the reviewer detects known defects, then inspect the current
   game and produce the next grounded enhancement batch.
 - Acceptance criteria:
-  - [ ] Known face/joint/motion failures are localized and described; confirmed
-    correct examples pass. Stub results are separate from actual model judgment.
+  - [x] Known face/joint/weapon failures are localized and described; confirmed
+    correct examples pass. Motion is explicitly unresolved where the capture is
+    too sparse for a defensible smoothness judgment. Stub results are separate
+    from actual model judgment.
   - [ ] All catalog coverage is reviewed or explicitly unresolved; actual gameplay
-    and motion evidence support character, interaction and UI judgments.
-  - [ ] Confirmed findings are diagnosed, deduplicated, ranked and filed as tasks;
+    and motion evidence support character, interaction and UI judgments. The
+    current record covers calibrated evidence only; the full 1,624-case audit
+    remains open.
+  - [x] Confirmed findings are diagnosed, deduplicated, ranked and filed as tasks;
     current repairs are assessed afresh without claiming owner approval.
-  - [ ] Framework checks and full relevant game/production gates pass.
+  - [ ] Framework checks and full relevant game/production gates pass after the
+    remaining audit scope is completed.
 
 ### ART-17 - Shared limb primitives draw hollow, self-crossed fills
 

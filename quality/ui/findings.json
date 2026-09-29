@@ -94,6 +94,31 @@
       },
       "previousMiss": "Previous automatic gates accepted structurally implausible limbs. Shared geometry measurements did not require reviewers to inspect every visible connection and grip.",
       "nextAction": "LOOP-UI-4 must inspect both near and far anatomical chains across poses, facings and real action sequences, record occlusion as unresolved, and diagnose any remaining symptoms before filing repairs."
+    },
+    {
+      "id": "CAL-WEAPON-BASELINE",
+      "source": "reviewer",
+      "status": "model-resolved",
+      "summary": "Historical weapon sheets show paddle-like blades, a thick curled serpent head and an offset bow before the ART-15 silhouette repair.",
+      "severity": "major",
+      "scope": {
+        "groups": ["heroes"],
+        "criteria": ["weapon-shape", "silhouette"]
+      },
+      "evidenceIds": ["CAL-WEAPON-BEFORE"],
+      "relatedTaskIds": ["ART-15"],
+      "rootCause": {
+        "status": "confirmed",
+        "description": "The baseline weapon paths used broad rounded heads and an unclear bow grip; ART-15 replaced those shapes with distinct legend-faithful silhouettes.",
+        "codeLocations": ["src/game/art/weapons.ts"]
+      },
+      "resolution": {
+        "model": "ART-15 recorded matched before/after weapon sheets and regression coverage for the corrected silhouettes.",
+        "owner": "pending",
+        "ownerEvidence": null
+      },
+      "previousMiss": "Earlier visual checks accepted recognizable weapon categories without comparing their silhouettes to the legend-faithful targets.",
+      "nextAction": "Keep the corrected weapon shapes under the visual review contract and include shared weapon users in future regression slices."
     }
   ]
 }

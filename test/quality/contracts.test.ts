@@ -10,18 +10,24 @@ import { neutralInput } from '../../src/core/types'
 import { HERO_FIGURES, ENEMY_FIGURES } from '../../src/game/art/figures'
 import { POSE_TABLE } from '../../src/game/art/poses'
 import { VECTOR_ART } from '../../src/game/art/registry'
-import { assessReview, catalogErrors, expandCatalog, findingErrors, inventoryErrors, pendingReviewErrors, schemaErrors, stateErrors } from '../../quality/ui/contracts'
-import type { Catalog, Findings, Inventory, Review, ReviewContext, State } from '../../quality/ui/types'
+import { assessCalibration, assessReview, calibrationErrors, catalogErrors, expandCatalog, findingErrors, inventoryErrors, pendingReviewErrors, schemaErrors, stateErrors } from '../../quality/ui/contracts'
+import type { Calibration, CalibrationContext, Catalog, Findings, Inventory, Review, ReviewContext, State } from '../../quality/ui/types'
 
 const root = resolve(import.meta.dirname, '../..')
 const read = (path: string) => readFileSync(resolve(root, path), 'utf8')
 const catalog: Catalog = JSON.parse(read('quality/ui/catalog.json'))
 const findings: Findings = JSON.parse(read('quality/ui/findings.json'))
 const initialState: State = JSON.parse(read('quality/ui/state.json'))
+const realCalibration: Calibration = JSON.parse(read('quality/ui/calibrations/calibration-20260928.json'))
 const hash = (value: string) => createHash('sha256').update(value).digest('hex')
 const catalogHash = hash(read('quality/ui/catalog.json'))
 const sourceHash = hash('fixture source, not a real gameplay capture')
 const bytesHash = hash('synthetic test evidence, never a visual approval')
+const realCalibrationContext: CalibrationContext = {
+  catalogSha256: realCalibration.catalogSha256,
+  sourceSha256: realCalibration.sourceSha256,
+  verifiedEvidence: new Map(realCalibration.evidence.map(e => [e.id, e.sha256])),
+}
 
 function nodes(path: string): ts.Node[] {
   const source = ts.createSourceFile(path, read(path), ts.ScriptTarget.Latest, true)
@@ -234,11 +240,11 @@ describe('review records fail closed', () => {
 describe('owner feedback and rollout state', () => {
   it('preserves both owner reports, historical repairs and pending acceptance', () => {
     expect(findingErrors(findings, catalog)).toEqual([])
-    expect(findings.findings.map(f => f.id).sort()).toEqual(['OWNER-20260928-FACES', 'OWNER-20260928-JOINTS'])
-    expect(findings.findings.every(f => f.status === 'needs-review' && f.resolution.owner === 'pending')).toBe(true)
+    expect(findings.findings.map(f => f.id).sort()).toEqual(['CAL-WEAPON-BASELINE', 'OWNER-20260928-FACES', 'OWNER-20260928-JOINTS'])
+    expect(findings.findings.filter(f => f.source === 'owner').every(f => f.status === 'needs-review' && f.resolution.owner === 'pending')).toBe(true)
     expect(findings.findings.flatMap(f => f.relatedTaskIds)).toEqual(expect.arrayContaining(['ART-17', 'ART-18', 'ART-19', 'ART-20']))
     const { context } = reviewFixture()
-    expect(stateErrors(initialState, catalog, findings, [], context)).toEqual([])
+    expect(stateErrors(initialState, catalog, findings, [], context, [realCalibration], new Map([[realCalibration.id, realCalibrationContext]]))).toEqual([])
     expect(initialState.audit.status).toBe('not-started')
   })
   it('rejects simulated owner acceptance and silently dropped feedback', () => {
@@ -277,5 +283,46 @@ describe('owner feedback and rollout state', () => {
     expect(stateErrors(unrecorded, catalog, findings, [report], context)).toContain('Completed audit needs its completion record')
     const early = { ...initialState, audit: { ...initialState.audit, cursor: expandCatalog(catalog)[0]!.id } }
     expect(stateErrors(early, catalog, findings, [], context)).toContain('Unstarted audit cannot claim reports')
+  })
+})
+
+describe('real-model calibration records fail closed', () => {
+  it('accepts independently verified real evidence but keeps sparse motion incomplete', () => {
+    const result = assessCalibration(realCalibration, catalog, realCalibrationContext)
+    expect(result.errors).toEqual([])
+    expect(result.valid).toBe(true)
+    expect(result.complete).toBe(false)
+    expect(realCalibration.cases.some(c => c.domain === 'motion' && c.role === 'unresolved')).toBe(true)
+  })
+  it('rejects fixture or stub reviewer declarations and unverified evidence bytes', () => {
+    const stub = structuredClone(realCalibration)
+    stub.reviewer.model = 'fixture-no-model-was-invoked'
+    expect(calibrationErrors(stub, catalog, realCalibrationContext)).toContain('Calibration reviewer must be a real model, not a fixture or stub')
+    expect(calibrationErrors(realCalibration, catalog, { ...realCalibrationContext, verifiedEvidence: new Map() }))
+      .toContain('Unverified calibration evidence bytes: CAL-FACE-BEFORE')
+  })
+  it.each(['face', 'joint', 'motion'] as const)('rejects a calibration with no known %s failure', domain => {
+    const changed = structuredClone(realCalibration)
+    changed.cases = changed.cases.filter(c => c.domain !== domain)
+    const result = assessCalibration(changed, catalog, realCalibrationContext)
+    expect(result.valid).toBe(false)
+    expect(result.errors).toContain(`Calibration lacks a known ${domain} failure`)
+  })
+  it.each(['face', 'joint', 'motion'] as const)('rejects a calibration with no passing %s control', domain => {
+    const changed = structuredClone(realCalibration)
+    changed.cases = changed.cases.filter(c => c.domain !== domain)
+    const result = assessCalibration(changed, catalog, realCalibrationContext)
+    expect(result.valid).toBe(false)
+    expect(result.errors).toContain(`Calibration lacks a passing ${domain} control`)
+  })
+  it('rejects an unresolved case that claims a score', () => {
+    const changed = structuredClone(realCalibration)
+    changed.cases.find(c => c.role === 'unresolved')!.score = 3
+    expect(calibrationErrors(changed, catalog, realCalibrationContext)).toContain('Unresolved calibration must remain unscored and explicit: CAL-MOTION-UNRESOLVED-SPARSE')
+  })
+  it('rejects a complete rollout flag without a complete calibration record', () => {
+    const state: State = { ...structuredClone(initialState), rollout: { ...initialState.rollout, calibration: 'complete' } }
+    const errors = stateErrors(state, catalog, findings, [], realCalibrationContext, [realCalibration], new Map([[realCalibration.id, realCalibrationContext]]))
+    expect(errors).toContain('Calibration rollout cannot be complete without an accepted real calibration record')
   })
 })

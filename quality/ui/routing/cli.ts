@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
-import type { Catalog, Findings, Review, State } from '../types'
+import type { Calibration, CalibrationContext, Catalog, Findings, Review, State } from '../types'
+import { loadCalibrations } from '../calibration'
 import { atomicJson, fingerprint, safePath, sha256 } from '../capture/files'
 import { parseQueue } from './queue'
 import { decideRoute } from './routing'
@@ -43,6 +44,16 @@ function loadReviews(): { fileId: string; report: Review }[] {
   }
   return files.map(f => ({ fileId: f.replace(/\.json$/, ''), report: readJson<Review>('quality/ui/reviews/' + f) }))
 }
+function loadCalibrationInputs(): {
+  calibrations: Calibration[]
+  calibrationContexts: Map<string, CalibrationContext>
+} {
+  const loaded = loadCalibrations(root)
+  return {
+    calibrations: loaded.map(item => item.record),
+    calibrationContexts: new Map(loaded.map(item => [item.record.id, item.context])),
+  }
+}
 function message(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
 }
@@ -53,6 +64,7 @@ try {
     if (format !== 'json' && format !== 'text') throw new Error('Use --format json|text')
     const catalog = readJson<Catalog>('quality/ui/catalog.json')
     const catalogSha256 = sha256(readText('quality/ui/catalog.json'))
+    const calibrationInputs = loadCalibrationInputs()
     let sourceSha256: string | null = null
     try {
       sourceSha256 = fingerprint(root).sha256
@@ -68,7 +80,7 @@ try {
     }
     const decision = decideRoute({ queue: parseQueue(readText('TASKS.md')), progressMd: readText('PROGRESS.md'),
       state: readOptional<State>('quality/ui/state.json'), findings: readOptional<Findings>('quality/ui/findings.json'),
-      catalog, reviews: loadReviews(), sourceSha256, catalogSha256, signalsConfigured })
+      catalog, reviews: loadReviews(), sourceSha256, catalogSha256, signalsConfigured, ...calibrationInputs })
     if (format === 'json') {
       console.log(JSON.stringify(decision, null, 2))
     } else {
@@ -106,6 +118,7 @@ try {
     const state = readOptional<State>('quality/ui/state.json')
     const findings = readOptional<Findings>('quality/ui/findings.json')
     const catalogSha256 = sha256(readText('quality/ui/catalog.json'))
+    const calibrationInputs = loadCalibrationInputs()
     let sourceSha256: string | null = null
     try {
       sourceSha256 = fingerprint(root).sha256
@@ -114,7 +127,7 @@ try {
     }
     const errors = validateIteration({ root, queue: parseQueue(readText('TASKS.md')), progressMd: readText('PROGRESS.md'),
       state, findings, catalog, reviews: loadReviews(), sourceSha256, catalogSha256,
-      phase: phase as LoopPhase, result: result as LoopResult })
+      phase: phase as LoopPhase, result: result as LoopResult, ...calibrationInputs })
     if (errors.length) {
       for (const error of errors) console.error('INVALID: ' + error)
       process.exitCode = 1
