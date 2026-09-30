@@ -125,6 +125,11 @@ describe('queue and attempt parsing', () => {
       'LOOP-VISUAL-PLAN (planning attempt 1)', 'LOOP-UI-3 (attempt 1)', 'ART-20 (attempt 1)', 'LOOP-UI-3 (attempt 0)'])
     expect(repairAttempts(md, 'LOOP-UI-3')).toBe(2)
   })
+  it('does not count attempts from before an owner re-queue', () => {
+    const md = progressMd(['LOOP-UI-4 (attempt 4)', 'OWNER REQUEUE', 'LOOP-UI-4 (attempt 3)', 'LOOP-UI-4 (attempt 2)', 'LOOP-UI-4 (attempt 1)'])
+      .replace('### 2026-09-28 12:00 - OWNER REQUEUE\n', '### 2026-09-28 12:00 - OWNER REQUEUE\n\n- Status before: LOOP-UI-4 BLOCKED.\n- Work completed: owner reset LOOP-UI-4 to TODO and re-armed attempts.\n')
+    expect(repairAttempts(md, 'LOOP-UI-4')).toBe(1)
+  })
 })
 
 describe('routing priority', () => {

@@ -4,7 +4,7 @@
     "contracts": "complete",
     "capture": "complete",
     "routing": "complete",
-    "calibration": "pending"
+    "calibration": "complete"
   },
   "pendingReview": [],
   "audit": {
@@ -21,6 +21,6 @@
     "OWNER-20260928-JOINTS"
   ],
   "calibrationIds": [
-    "CAL-20260928-REAL-01"
+    "CAL-20260929-REAL-02"
   ]
 }

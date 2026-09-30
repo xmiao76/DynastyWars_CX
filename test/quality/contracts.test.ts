@@ -286,9 +286,8 @@ describe('owner feedback and rollout state', () => {
     const { report, context } = reviewFixture()
     const state: State = { ...initialState, audit: { status: 'complete', catalogSha256: catalogHash, sourceSha256: sourceHash,
       reportIds: [report.id], cursor: null, completedVisualTasks: 0, lastFullAudit: '2026-09-28T00:00:00.000Z' } }
-    expect(stateErrors(state, catalog, findings, [report], context)).toEqual(expect.arrayContaining([
-      'Audit complete before framework rollout', 'Audit coverage incomplete', 'Audit has unresolved findings',
-    ]))
+    expect(stateErrors(state, catalog, findings, [report], context, [realCalibration], new Map([[realCalibration.id, realCalibrationContext]])))
+      .toEqual(expect.arrayContaining(['Audit coverage incomplete', 'Audit has unresolved findings']))
     state.audit.catalogSha256 = hash('old catalog')
     state.audit.reportIds = ['ART-20']
     expect(stateErrors(state, catalog, findings, [report], context)).toEqual(expect.arrayContaining(['Stale audit catalog', 'Missing audit report: ART-20']))
@@ -315,12 +314,13 @@ describe('owner feedback and rollout state', () => {
 })
 
 describe('real-model calibration records fail closed', () => {
-  it('accepts independently verified real evidence but keeps sparse motion incomplete', () => {
+  it('accepts independently verified dense motion evidence as complete', () => {
     const result = assessCalibration(realCalibration, catalog, realCalibrationContext)
     expect(result.errors).toEqual([])
     expect(result.valid).toBe(true)
-    expect(result.complete).toBe(false)
-    expect(realCalibration.cases.some(c => c.domain === 'motion' && c.role === 'unresolved')).toBe(true)
+    expect(result.complete).toBe(true)
+    expect(realCalibration.cases.some(c => c.domain === 'motion' && c.role === 'known-failure')).toBe(true)
+    expect(realCalibration.cases.some(c => c.domain === 'motion' && c.role === 'positive-control')).toBe(true)
   })
   it('rejects fixture or stub reviewer declarations and unverified evidence bytes', () => {
     const stub = structuredClone(realCalibration)
@@ -345,12 +345,25 @@ describe('real-model calibration records fail closed', () => {
   })
   it('rejects an unresolved case that claims a score', () => {
     const changed = structuredClone(realCalibration)
-    changed.cases.find(c => c.role === 'unresolved')!.score = 3
-    expect(calibrationErrors(changed, catalog, realCalibrationContext)).toContain('Unresolved calibration must remain unscored and explicit: CAL-MOTION-UNRESOLVED-SPARSE')
+    const motion = changed.cases.find(c => c.id === 'CAL-MOTION-FAILURE-POSE-POPS')!
+    motion.role = 'unresolved'
+    motion.expectedVerdict = 'UNRESOLVED'
+    motion.observedVerdict = 'UNRESOLVED'
+    motion.unresolvedObservations = ['The test fixture intentionally keeps this motion case unresolved.']
+    motion.findingIds = []
+    expect(calibrationErrors(changed, catalog, realCalibrationContext)).toContain('Unresolved calibration must remain unscored and explicit: CAL-MOTION-FAILURE-POSE-POPS')
   })
   it('rejects a complete rollout flag without a complete calibration record', () => {
+    const incomplete = structuredClone(realCalibration)
+    const motion = incomplete.cases.find(c => c.id === 'CAL-MOTION-FAILURE-POSE-POPS')!
+    motion.role = 'unresolved'
+    motion.expectedVerdict = 'UNRESOLVED'
+    motion.observedVerdict = 'UNRESOLVED'
+    motion.score = null
+    motion.unresolvedObservations = ['The dense motion evidence is intentionally unavailable in this negative control.']
+    motion.findingIds = []
     const state: State = { ...structuredClone(initialState), rollout: { ...initialState.rollout, calibration: 'complete' } }
-    const errors = stateErrors(state, catalog, findings, [], realCalibrationContext, [realCalibration], new Map([[realCalibration.id, realCalibrationContext]]))
+    const errors = stateErrors(state, catalog, findings, [], realCalibrationContext, [incomplete], new Map([[incomplete.id, realCalibrationContext]]))
     expect(errors).toContain('Calibration rollout cannot be complete without an accepted real calibration record')
   })
 })

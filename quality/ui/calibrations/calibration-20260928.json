@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "id": "CAL-20260928-REAL-01",
-  "createdAt": "2026-09-28T23:40:00.000Z",
+  "id": "CAL-20260929-REAL-02",
+  "createdAt": "2026-09-30T01:21:00.000Z",
   "catalogSha256": "935c17c05f7e38638705063457fa34a4074e57f893467ae3a66570046be81ca1",
   "sourceSha256": "6932ec3cd0c188ce66037e79a4cf17fad77e512984eab1b2c7ee021d7f28aa78",
   "reviewer": {
     "provider": "codex",
-    "model": "mimo-v2.6-pro",
+    "model": "gpt-5",
     "canInspectImages": true,
-    "sessionId": "codex-local-calibration-20260928",
-    "startedAt": "2026-09-28T23:32:00.000Z",
-    "completedAt": "2026-09-28T23:40:00.000Z"
+    "sessionId": "codex-local-calibration-20260929-dense",
+    "startedAt": "2026-09-30T01:10:00.000Z",
+    "completedAt": "2026-09-30T01:21:00.000Z"
   },
   "declarations": {
     "realModelJudgment": true,
@@ -116,6 +116,18 @@
       "width": 640,
       "height": 360,
       "timestampsMs": [2746.0999999940395, 3975.7000000029802, 5198.70000000298]
+    },
+    {
+      "id": "CAL-MOTION-DENSE-PHONE",
+      "path": "artifacts/ui-review/20260929093501156-03a21833/20260929093501156-03a21833-00058-motion-full.webm",
+      "sha256": "458c231b039ebeba0b11b3f603afd20c76b639c685888762fab2794cc561277f",
+      "kind": "motion",
+      "region": "motion",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 390,
+      "height": 844,
+      "timestampsMs": [2791.7000000029802, 3377.3999999910593, 3829.2000000029802, 4551.29999999702, 5040.29999999702]
     }
   ],
   "cases": [
@@ -270,36 +282,59 @@
       "findingIds": []
     },
     {
-      "id": "CAL-MOTION-UNRESOLVED-SPARSE",
+      "id": "CAL-MOTION-FAILURE-POSE-POPS",
       "domain": "motion",
-      "role": "unresolved",
+      "role": "known-failure",
       "criterionId": "motion",
       "side": "whole",
-      "expectedVerdict": "UNRESOLVED",
-      "observedVerdict": "UNRESOLVED",
-      "score": null,
-      "evidenceIds": ["CAL-MOTION-ATTACK", "CAL-MOTION-DENSE-ATTEMPT"],
+      "expectedVerdict": "FAIL",
+      "observedVerdict": "FAIL",
+      "score": 3,
+      "evidenceIds": ["CAL-MOTION-DENSE-PHONE"],
       "observations": [
         {
           "region": "motion",
           "confidence": "high",
-          "text": "The linked normal-play traces contain real keyboard attack inputs and advancing ticks, but their sampled frame timing remains too sparse to judge smoothness as a human would."
+          "text": "From 2937ms through 3305ms Guan Yu holds one unchanged windup silhouette, then at 3377ms the weapon and both arms jump directly to full extension with no connecting body pose."
         },
         {
           "region": "motion",
           "confidence": "high",
-          "text": "The final trace records a 100.20ms maximum wall-clock sample gap and explicitly sets timingReviewReady to false, so no motion quality verdict is defensible from these captures alone."
+          "text": "The strike similarly switches to one recovery silhouette at 3829ms and holds it through 4480ms; the 77.9ms sampling proves these are pose holds and hard pops rather than missing capture intervals."
         }
       ],
-      "unresolvedObservations": [
-        "Motion smoothness and transition timing require a denser continuous recording or frame sequence before they can be judged."
+      "unresolvedObservations": [],
+      "findingIds": ["OWNER-20260928-JOINTS"]
+    },
+    {
+      "id": "CAL-MOTION-CONTROL-CONTACT",
+      "domain": "motion",
+      "role": "positive-control",
+      "criterionId": "interaction",
+      "side": "whole",
+      "expectedVerdict": "PASS",
+      "observedVerdict": "PASS",
+      "score": 4,
+      "evidenceIds": ["CAL-MOTION-DENSE-PHONE"],
+      "observations": [
+        {
+          "region": "motion",
+          "confidence": "high",
+          "text": "At 3377ms the extended guandao, soldier hurt pose and bright contact spark occupy the same impact point, so the attack result is immediate and spatially legible."
+        },
+        {
+          "region": "motion",
+          "confidence": "high",
+          "text": "The soldier remains in hitstun while recoil displacement advances across the following samples and the particles clear before the next strike, preserving a readable contact-response sequence."
+        }
       ],
+      "unresolvedObservations": [],
       "findingIds": []
     }
   ],
   "limitations": [
-    "Motion remains unresolved because the captured normal-play trace has a 229.86ms maximum screenshot gap and timingReviewReady is false.",
-    "The final 2026-09-29 capture improves coverage but still records a 100.20ms maximum sample gap; repeated samples are retained rather than interpolated.",
+    "The two earlier normal-play captures remain too sparse for judgment; they are retained as provenance but do not support the motion verdicts.",
+    "The final 2026-09-29 phone capture has 32 exact post-render samples, a 77.9ms maximum gap and timingReviewReady true; no samples were interpolated.",
     "The before/after sheets are historical review artifacts; their bytes are independently hash-verified here, but they are not a substitute for a full catalog audit.",
     "This record calibrates detection of known visual failures and positive controls only; it does not establish owner acceptance or authorize deployment."
   ]

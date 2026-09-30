@@ -82,10 +82,11 @@ Add future enhancement tasks below this heading.
   - [ ] Framework checks and full relevant game/production gates pass after the
     remaining audit scope is completed.
 - Framework status: implementation complete in attempt 2 and capture provenance
-  repaired in attempt 3. The unchecked items are the full catalog/dense-motion
-  evidence workload, not missing framework code. One repaired phone case now
-  has 32 full-viewport samples with a 77.9ms maximum gap and passes the timing
-  readiness gate; broader motion coverage remains unresolved.
+  repaired in attempt 3. Attempt 4 inspected the repaired 32-sample phone case:
+  contact feedback is a passing interaction control, while the static windup and
+  recovery holds with hard pose changes are a confirmed motion failure linked to
+  OWNER-20260928-JOINTS. Calibration rollout is complete. The unchecked items are
+  the full catalog audit, broader motion coverage and final gates.
 
 ### ART-17 - Shared limb primitives draw hollow, self-crossed fills
 

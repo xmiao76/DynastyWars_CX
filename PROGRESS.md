@@ -22,6 +22,39 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-29 18:21 - LOOP-UI-4 (attempt 4)
+
+- Status before: TODO after the owner's explicit re-queue; framework complete,
+  but calibration rollout was pending because the recorded motion evidence had
+  a 100.20ms maximum gap and remained unresolved.
+- Work completed: independently inspected the historical face, joint and weapon
+  controls plus the repaired phone motion case
+  `artifacts/ui-review/20260929093501156-03a21833`. The final sequence has 32
+  exact post-render samples and a 77.9ms maximum gap. It passes interaction:
+  weapon contact, hit spark, hurt pose and recoil progression align. It fails
+  motion at score 3: windup and recovery each hold one static silhouette for
+  several samples, then the weapon and both arms pop directly between poses.
+  Revised the real-model calibration record with separate PASS/FAIL judgments,
+  linked the failure to OWNER-20260928-JOINTS and completed calibration rollout.
+- Files changed: `quality/ui/calibrations/calibration-20260928.json`,
+  `quality/ui/state.json`, `quality/ui/README.md`,
+  `quality/ui/routing/queue.ts`, `test/quality/contracts.test.ts`,
+  `test/quality/routing.test.ts`, `TASKS.md`, `PROGRESS.md`.
+  No game code, deployment, push, cloud or DNS action.
+- Verification run: lint PASS; typecheck PASS; unit 304/304 PASS; visual
+  contracts 115/115 PASS; vision 5/5 PASS including Canvas/WebGL parity,
+  202/202 sprites, 34/34 weapons, 68/68 retracts, both negative controls and
+  HUD paint. `ui:validate --phase consumer --result IN_PROGRESS` PASS.
+- Result: calibration can now route the initial catalog audit; LOOP-UI-4 remains
+  IN_PROGRESS because the 1,624-case audit, broader motion coverage and final
+  full gates are still open.
+- Status after: LOOP-UI-4 remains TODO behind the now-due producer-audit
+  slices; calibration rollout complete.
+- Remaining work or blocker: inspect the full catalog in bounded audit slices or
+  explicitly mark evidence-limited cases unresolved, then run final gates.
+- Next recommended task: the router's first producer-audit slice in a fresh
+  iteration. No nested loop, scheduler, push or deployment started.
+
 ### 2026-09-29 02:55 - OWNER REQUEUE
 
 - Status before: LOOP-UI-4 BLOCKED after the three-attempt guard.

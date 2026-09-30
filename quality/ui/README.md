@@ -185,8 +185,10 @@ tasks pass.
 - LOOP-UI-4: framework implementation complete; real model calibration against
   known defects is recorded and verified, live-canvas motion samples are tied to
   exact states, and findings carry confidence, reproduction, bounded proposals,
-  deduplication and rank. The task remains in progress for the 1,624-case audit
-  and denser motion evidence because the best current sample gap is 100.20ms.
+  deduplication and rank. Calibration now includes a 32-sample phone sequence
+  with a 77.9ms maximum gap: contact feedback passes, while static pose holds and
+  hard attack/recovery pops fail. The task remains in progress for the 1,624-case
+  audit and broader motion coverage.
 
 The owner starts the runner. Do not launch a nested loop or scheduler, change
 provider credentials, push or deploy while integrating this work.

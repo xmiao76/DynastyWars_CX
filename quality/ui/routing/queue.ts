@@ -31,6 +31,7 @@ export function parseQueue(tasksMd: string): QueueTask[] {
 }
 
 const progressHeader = /^### \d{4}-\d{2}-\d{2} \d{2}:\d{2} - (\S+?)(?:\s+\(attempt (\d+)\))?\s*$/
+const ownerRequeueHeader = /^### \d{4}-\d{2}-\d{2} \d{2}:\d{2} - OWNER REQUEUE\s*$/
 
 /**
  * Consecutive repair attempts on a task, newest-first. Producer passes, planning
@@ -39,7 +40,15 @@ const progressHeader = /^### \d{4}-\d{2}-\d{2} \d{2}:\d{2} - (\S+?)(?:\s+\(attem
  */
 export function repairAttempts(progressMd: string, taskId: string): number {
   let count = 0
-  for (const line of progressMd.split(/\r?\n/)) {
+  const lines = progressMd.split(/\r?\n/)
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index]!
+    if (ownerRequeueHeader.test(line)) {
+      const body: string[] = []
+      while (index + 1 < lines.length && !lines[index + 1]!.startsWith('### ')) body.push(lines[++index]!)
+      if (body.join('\n').includes(taskId)) break
+      continue
+    }
     const match = progressHeader.exec(line)
     if (!match) continue
     if (match[2] === undefined) continue
