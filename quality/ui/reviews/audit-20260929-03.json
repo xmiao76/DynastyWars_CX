@@ -1,0 +1,4871 @@
+{
+  "schemaVersion": 1,
+  "id": "audit-20260929-03",
+  "catalogSha256": "935c17c05f7e38638705063457fa34a4074e57f893467ae3a66570046be81ca1",
+  "sourceSha256": "52d3090d915e57dc795d3b9d710a31b1b0c9720aae2c2759f86bc32be00a58e2",
+  "reviewer": {
+    "provider": "openai",
+    "model": "gpt-5",
+    "canInspectImages": true
+  },
+  "caseIds": [
+    "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+    "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+    "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+    "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+    "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+    "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+    "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+    "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+    "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+    "heroes-anatomy/guanyu/attack2/right/desktop/webgl"
+  ],
+  "taskId": null,
+  "createdAt": "2026-09-30T04:26:01.678Z",
+  "evidence": [
+    {
+      "id": "20260930042246440-d9598e6f-00001",
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00001-full-frame-full.png",
+      "sha256": "cf8eee7816e1d06c1e414b3acc2dcef036873e4c2e83b69cc6f2e146ec7b0dd0",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        2779.699999988079
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00003",
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00003-crop-face.png",
+      "sha256": "5f5b5c92bcea6674fb464d498ba1f69bee33a918045a1409f670b38e1fa75ffc",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00001",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 84,
+      "timestampsMs": [
+        2779.699999988079
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00005",
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00005-crop-body.png",
+      "sha256": "1248e7078082acd861d1565d15d74b2842e4f63e9a5b99b9c70cd66b7d1b30f8",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00001",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 283,
+      "height": 318,
+      "timestampsMs": [
+        2779.699999988079
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00006",
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00006-full-frame-full.png",
+      "sha256": "363cc450e9a97d312aefd36b06f219cd4b78bbc6185e46dff465675fa57be776",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        4245.799999982119
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00008",
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00008-crop-face.png",
+      "sha256": "fa05bd66ce1a1dfc5b83f957425f86487f7897dda62e91fbad24a5af1395773d",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00006",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 84,
+      "timestampsMs": [
+        4245.799999982119
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00010",
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00010-crop-body.png",
+      "sha256": "41713f986d9a001a6eb73afae015a736f29066d63f07f8fc8e455963a6266894",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00006",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 283,
+      "height": 318,
+      "timestampsMs": [
+        4245.799999982119
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00011",
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00011-full-frame-full.png",
+      "sha256": "737a4fe3cd8b8db70a0462296b6f9d21574fdf1bcd2826e75371a45885e7720e",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        5755.299999982119
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00013",
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00013-crop-face.png",
+      "sha256": "aa43eab02d4617ebe7f228078ffd79b4d2ad84149806c3d70b955075416d2c66",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00011",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 84,
+      "timestampsMs": [
+        5755.299999982119
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00015",
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00015-crop-body.png",
+      "sha256": "ce33ba5b4ce4fa00f8ab9d3b24c72fe5d08ca54b32ba9018a552f71cac2c59ae",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00011",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 283,
+      "height": 318,
+      "timestampsMs": [
+        5755.299999982119
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00016",
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00016-full-frame-full.png",
+      "sha256": "bc8f6384378953bcf7f7c4cdcac913bb22ccd38160573e9d8b5f603db552c764",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        7037.799999982119
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00018",
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00018-crop-face.png",
+      "sha256": "b71ba22fd9f8ed0ae6760a92cd112686e2cd94d27dbd6f884912556d26a19f28",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00016",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 84,
+      "timestampsMs": [
+        7037.799999982119
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00020",
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00020-crop-body.png",
+      "sha256": "0fddea99baa908f29ca8e196af3201c5f9542da90ef5f59c968d7a8f421e16e6",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00016",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 283,
+      "height": 318,
+      "timestampsMs": [
+        7037.799999982119
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00021",
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00021-full-frame-full.png",
+      "sha256": "d938c6cd1efabd833ae94993d0638b85375adf37c85116b34f28d4104e35f3aa",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        8297.09999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00023",
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00023-crop-face.png",
+      "sha256": "36461d6405a679f736d1e55d6d026f3b9994afd69494ed46a2f641309e11ced3",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00021",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 85,
+      "timestampsMs": [
+        8297.09999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00025",
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00025-crop-body.png",
+      "sha256": "3ff095684f055cbce234d7e4b9cadfed2293f5895c62877ced20a16153652212",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00021",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 283,
+      "height": 318,
+      "timestampsMs": [
+        8297.09999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00026",
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00026-full-frame-full.png",
+      "sha256": "9fe7e729a71b7695fd2417ecc11b1cd62fef19d1af32ad84403ccdfb95e0297f",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        9739.399999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00028",
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00028-crop-face.png",
+      "sha256": "c8aa04d7b194aa9113a7b991982d0f2ac2632f1e663d1a7d288d9bf7412728c5",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00026",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        9739.399999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00030",
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00030-crop-body.png",
+      "sha256": "15d4b465fc702e9a6509cf8a926ab79d00ed5c7c64b0cbe774a72590ac238a5b",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00026",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 283,
+      "height": 318,
+      "timestampsMs": [
+        9739.399999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00031",
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00031-full-frame-full.png",
+      "sha256": "0453a39ed35f5e6370fad641904ca78904723433eedf755e0f5425fb05e0643a",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        11114.899999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00033",
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00033-crop-face.png",
+      "sha256": "b5100fa4a6440453fccdf8eae5f81c53d4e8efd4b391129a5deef1db1a4481eb",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00031",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 84,
+      "timestampsMs": [
+        11114.899999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00035",
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00035-crop-body.png",
+      "sha256": "1cc4fc838414984d2e34b0a8e678c17e18bf1b59d0798932b645aaaabc4efc3f",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00031",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 598,
+      "height": 318,
+      "timestampsMs": [
+        11114.899999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00036",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00036-full-frame-full.png",
+      "sha256": "6a9897864f03265ce7ebfa738c8d164241d84f2d8aff932c940e26aa6b151279",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        12369.199999988079
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00038",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00038-crop-face.png",
+      "sha256": "3611b86cac8951ae9e007b2645ad12d3ee077a6ec52faedeada0b319dd8e7398",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00036",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 84,
+      "timestampsMs": [
+        12369.199999988079
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00040",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00040-crop-body.png",
+      "sha256": "2b942b04fc3e6122c322396646d96886beef5466a20643494e7c6acaf2231bda",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00036",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 598,
+      "height": 318,
+      "timestampsMs": [
+        12369.199999988079
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00041",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00041-full-frame-full.png",
+      "sha256": "04e88420177193e9eb06c8420aff8a6ee41dc6c467fd182381621a94102a2faa",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        13591.199999988079
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00043",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00043-crop-face.png",
+      "sha256": "6c23b1a87b4bdc9610c0cb4deaff67d0285c77bfba8b664e8276f82996cb86ee",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00041",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        13591.199999988079
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00045",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00045-crop-body.png",
+      "sha256": "1072fa85d1a385b586e1f31e455a67500d84368d20d2b76f90cfd686027f9fc9",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00041",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 326,
+      "height": 318,
+      "timestampsMs": [
+        13591.199999988079
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00046",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00046-full-frame-full.png",
+      "sha256": "04e88420177193e9eb06c8420aff8a6ee41dc6c467fd182381621a94102a2faa",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        14683.59999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00048",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00048-crop-face.png",
+      "sha256": "6c23b1a87b4bdc9610c0cb4deaff67d0285c77bfba8b664e8276f82996cb86ee",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00046",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        14683.59999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00050",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00050-crop-body.png",
+      "sha256": "1072fa85d1a385b586e1f31e455a67500d84368d20d2b76f90cfd686027f9fc9",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00046",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 326,
+      "height": 318,
+      "timestampsMs": [
+        14683.59999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00051",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00051-full-frame-full.png",
+      "sha256": "04e88420177193e9eb06c8420aff8a6ee41dc6c467fd182381621a94102a2faa",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        15959.09999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00053",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00053-crop-face.png",
+      "sha256": "6c23b1a87b4bdc9610c0cb4deaff67d0285c77bfba8b664e8276f82996cb86ee",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00051",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        15959.09999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00055",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00055-crop-body.png",
+      "sha256": "1072fa85d1a385b586e1f31e455a67500d84368d20d2b76f90cfd686027f9fc9",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00051",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 326,
+      "height": 318,
+      "timestampsMs": [
+        15959.09999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00056",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00056-full-frame-full.png",
+      "sha256": "04e88420177193e9eb06c8420aff8a6ee41dc6c467fd182381621a94102a2faa",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        17001.399999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00058",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00058-crop-face.png",
+      "sha256": "6c23b1a87b4bdc9610c0cb4deaff67d0285c77bfba8b664e8276f82996cb86ee",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00056",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        17001.399999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00060",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00060-crop-body.png",
+      "sha256": "1072fa85d1a385b586e1f31e455a67500d84368d20d2b76f90cfd686027f9fc9",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00056",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 326,
+      "height": 318,
+      "timestampsMs": [
+        17001.399999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00061",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00061-full-frame-full.png",
+      "sha256": "04e88420177193e9eb06c8420aff8a6ee41dc6c467fd182381621a94102a2faa",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        18155.79999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00063",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00063-crop-face.png",
+      "sha256": "6c23b1a87b4bdc9610c0cb4deaff67d0285c77bfba8b664e8276f82996cb86ee",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00061",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        18155.79999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00065",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00065-crop-body.png",
+      "sha256": "1072fa85d1a385b586e1f31e455a67500d84368d20d2b76f90cfd686027f9fc9",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00061",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 326,
+      "height": 318,
+      "timestampsMs": [
+        18155.79999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00066",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00066-full-frame-full.png",
+      "sha256": "04e88420177193e9eb06c8420aff8a6ee41dc6c467fd182381621a94102a2faa",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        19249.899999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00068",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00068-crop-face.png",
+      "sha256": "6c23b1a87b4bdc9610c0cb4deaff67d0285c77bfba8b664e8276f82996cb86ee",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00066",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        19249.899999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00070",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00070-crop-body.png",
+      "sha256": "1072fa85d1a385b586e1f31e455a67500d84368d20d2b76f90cfd686027f9fc9",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00066",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 326,
+      "height": 318,
+      "timestampsMs": [
+        19249.899999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00071",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00071-full-frame-full.png",
+      "sha256": "c4ca848b73e0b34969f1600112d040b8687233cf7bcc1429e458020079d1de27",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        20350.399999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00073",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00073-crop-face.png",
+      "sha256": "3611b86cac8951ae9e007b2645ad12d3ee077a6ec52faedeada0b319dd8e7398",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00071",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 84,
+      "timestampsMs": [
+        20350.399999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00075",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00075-crop-body.png",
+      "sha256": "2b942b04fc3e6122c322396646d96886beef5466a20643494e7c6acaf2231bda",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00071",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 598,
+      "height": 318,
+      "timestampsMs": [
+        20350.399999976158
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00076",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00076-full-frame-full.png",
+      "sha256": "c4ca848b73e0b34969f1600112d040b8687233cf7bcc1429e458020079d1de27",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        21567.29999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00078",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00078-crop-face.png",
+      "sha256": "3611b86cac8951ae9e007b2645ad12d3ee077a6ec52faedeada0b319dd8e7398",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00076",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 84,
+      "timestampsMs": [
+        21567.29999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00080",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00080-crop-body.png",
+      "sha256": "2b942b04fc3e6122c322396646d96886beef5466a20643494e7c6acaf2231bda",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00076",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 598,
+      "height": 318,
+      "timestampsMs": [
+        21567.29999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00081",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00081-full-frame-full.png",
+      "sha256": "c4ca848b73e0b34969f1600112d040b8687233cf7bcc1429e458020079d1de27",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        22773.69999998808
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00083",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00083-crop-face.png",
+      "sha256": "3611b86cac8951ae9e007b2645ad12d3ee077a6ec52faedeada0b319dd8e7398",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00081",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 84,
+      "timestampsMs": [
+        22773.69999998808
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00085",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00085-crop-body.png",
+      "sha256": "2b942b04fc3e6122c322396646d96886beef5466a20643494e7c6acaf2231bda",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00081",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 598,
+      "height": 318,
+      "timestampsMs": [
+        22773.69999998808
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00086",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00086-full-frame-full.png",
+      "sha256": "c4ca848b73e0b34969f1600112d040b8687233cf7bcc1429e458020079d1de27",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        24192.59999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00088",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00088-crop-face.png",
+      "sha256": "3611b86cac8951ae9e007b2645ad12d3ee077a6ec52faedeada0b319dd8e7398",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00086",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 84,
+      "timestampsMs": [
+        24192.59999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00090",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00090-crop-body.png",
+      "sha256": "2b942b04fc3e6122c322396646d96886beef5466a20643494e7c6acaf2231bda",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00086",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 598,
+      "height": 318,
+      "timestampsMs": [
+        24192.59999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00091",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00091-full-frame-full.png",
+      "sha256": "d0bf084a939696cbc418ff391156279413290a68c5c1b98d261d31c13f0d3b44",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        25399.29999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00093",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00093-crop-face.png",
+      "sha256": "e43011eb2b670a608b6c628aa66f7577352b3a49ec57f5112593e846a0716d02",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00091",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        25399.29999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00095",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00095-crop-body.png",
+      "sha256": "b87f8e346040c3f6aaf5c237af3f8f24f91e117ea58a6229c05cafe254870720",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00091",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 379,
+      "height": 318,
+      "timestampsMs": [
+        25399.29999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00096",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00096-full-frame-full.png",
+      "sha256": "d0bf084a939696cbc418ff391156279413290a68c5c1b98d261d31c13f0d3b44",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        26457.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00098",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00098-crop-face.png",
+      "sha256": "e43011eb2b670a608b6c628aa66f7577352b3a49ec57f5112593e846a0716d02",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00096",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        26457.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00100",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00100-crop-body.png",
+      "sha256": "b87f8e346040c3f6aaf5c237af3f8f24f91e117ea58a6229c05cafe254870720",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00096",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 379,
+      "height": 318,
+      "timestampsMs": [
+        26457.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00101",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00101-full-frame-full.png",
+      "sha256": "d0bf084a939696cbc418ff391156279413290a68c5c1b98d261d31c13f0d3b44",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        27601
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00103",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00103-crop-face.png",
+      "sha256": "e43011eb2b670a608b6c628aa66f7577352b3a49ec57f5112593e846a0716d02",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00101",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        27601
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00105",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00105-crop-body.png",
+      "sha256": "b87f8e346040c3f6aaf5c237af3f8f24f91e117ea58a6229c05cafe254870720",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00101",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 379,
+      "height": 318,
+      "timestampsMs": [
+        27601
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00106",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00106-full-frame-full.png",
+      "sha256": "d0bf084a939696cbc418ff391156279413290a68c5c1b98d261d31c13f0d3b44",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        28683.09999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00108",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00108-crop-face.png",
+      "sha256": "e43011eb2b670a608b6c628aa66f7577352b3a49ec57f5112593e846a0716d02",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00106",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        28683.09999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00110",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00110-crop-body.png",
+      "sha256": "b87f8e346040c3f6aaf5c237af3f8f24f91e117ea58a6229c05cafe254870720",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00106",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 379,
+      "height": 318,
+      "timestampsMs": [
+        28683.09999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00111",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00111-full-frame-full.png",
+      "sha256": "d0bf084a939696cbc418ff391156279413290a68c5c1b98d261d31c13f0d3b44",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        29938.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00113",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00113-crop-face.png",
+      "sha256": "e43011eb2b670a608b6c628aa66f7577352b3a49ec57f5112593e846a0716d02",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00111",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        29938.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00115",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00115-crop-body.png",
+      "sha256": "b87f8e346040c3f6aaf5c237af3f8f24f91e117ea58a6229c05cafe254870720",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00111",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 379,
+      "height": 318,
+      "timestampsMs": [
+        29938.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00116",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00116-full-frame-full.png",
+      "sha256": "d0bf084a939696cbc418ff391156279413290a68c5c1b98d261d31c13f0d3b44",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        31201.09999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00118",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00118-crop-face.png",
+      "sha256": "e43011eb2b670a608b6c628aa66f7577352b3a49ec57f5112593e846a0716d02",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00116",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        31201.09999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00120",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00120-crop-body.png",
+      "sha256": "b87f8e346040c3f6aaf5c237af3f8f24f91e117ea58a6229c05cafe254870720",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00116",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 379,
+      "height": 318,
+      "timestampsMs": [
+        31201.09999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00121",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00121-full-frame-full.png",
+      "sha256": "d0bf084a939696cbc418ff391156279413290a68c5c1b98d261d31c13f0d3b44",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        32449.79999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00123",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00123-crop-face.png",
+      "sha256": "e43011eb2b670a608b6c628aa66f7577352b3a49ec57f5112593e846a0716d02",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00121",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        32449.79999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00125",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00125-crop-body.png",
+      "sha256": "b87f8e346040c3f6aaf5c237af3f8f24f91e117ea58a6229c05cafe254870720",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00121",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 379,
+      "height": 318,
+      "timestampsMs": [
+        32449.79999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00126",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00126-full-frame-full.png",
+      "sha256": "d0bf084a939696cbc418ff391156279413290a68c5c1b98d261d31c13f0d3b44",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        33553.29999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00128",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00128-crop-face.png",
+      "sha256": "e43011eb2b670a608b6c628aa66f7577352b3a49ec57f5112593e846a0716d02",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00126",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        33553.29999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00130",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00130-crop-body.png",
+      "sha256": "b87f8e346040c3f6aaf5c237af3f8f24f91e117ea58a6229c05cafe254870720",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00126",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 379,
+      "height": 318,
+      "timestampsMs": [
+        33553.29999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00131",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00131-full-frame-full.png",
+      "sha256": "d0bf084a939696cbc418ff391156279413290a68c5c1b98d261d31c13f0d3b44",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        34847.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00133",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00133-crop-face.png",
+      "sha256": "e43011eb2b670a608b6c628aa66f7577352b3a49ec57f5112593e846a0716d02",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00131",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        34847.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00135",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00135-crop-body.png",
+      "sha256": "b87f8e346040c3f6aaf5c237af3f8f24f91e117ea58a6229c05cafe254870720",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00131",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 379,
+      "height": 318,
+      "timestampsMs": [
+        34847.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00136",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00136-full-frame-full.png",
+      "sha256": "d0bf084a939696cbc418ff391156279413290a68c5c1b98d261d31c13f0d3b44",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        36090.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00138",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00138-crop-face.png",
+      "sha256": "e43011eb2b670a608b6c628aa66f7577352b3a49ec57f5112593e846a0716d02",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00136",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 85,
+      "timestampsMs": [
+        36090.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00140",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00140-crop-body.png",
+      "sha256": "b87f8e346040c3f6aaf5c237af3f8f24f91e117ea58a6229c05cafe254870720",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00136",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 379,
+      "height": 318,
+      "timestampsMs": [
+        36090.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00141",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00141-full-frame-full.png",
+      "sha256": "1aa044a5bba704f816a5bbb88eafd9c56e71edba39efc6e723b7e099fc1501a8",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        37130.89999997616
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00143",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00143-crop-face.png",
+      "sha256": "fa05bd66ce1a1dfc5b83f957425f86487f7897dda62e91fbad24a5af1395773d",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00141",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 84,
+      "timestampsMs": [
+        37130.89999997616
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00145",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00145-crop-body.png",
+      "sha256": "41713f986d9a001a6eb73afae015a736f29066d63f07f8fc8e455963a6266894",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00141",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 283,
+      "height": 318,
+      "timestampsMs": [
+        37130.89999997616
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00146",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00146-full-frame-full.png",
+      "sha256": "1aa044a5bba704f816a5bbb88eafd9c56e71edba39efc6e723b7e099fc1501a8",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        38314.29999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00148",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00148-crop-face.png",
+      "sha256": "fa05bd66ce1a1dfc5b83f957425f86487f7897dda62e91fbad24a5af1395773d",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00146",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 84,
+      "timestampsMs": [
+        38314.29999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00150",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00150-crop-body.png",
+      "sha256": "41713f986d9a001a6eb73afae015a736f29066d63f07f8fc8e455963a6266894",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00146",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 283,
+      "height": 318,
+      "timestampsMs": [
+        38314.29999998212
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00151",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00151-full-frame-full.png",
+      "sha256": "1aa044a5bba704f816a5bbb88eafd9c56e71edba39efc6e723b7e099fc1501a8",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        39407.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00153",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00153-crop-face.png",
+      "sha256": "fa05bd66ce1a1dfc5b83f957425f86487f7897dda62e91fbad24a5af1395773d",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00151",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 84,
+      "timestampsMs": [
+        39407.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00155",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00155-crop-body.png",
+      "sha256": "41713f986d9a001a6eb73afae015a736f29066d63f07f8fc8e455963a6266894",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00151",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 283,
+      "height": 318,
+      "timestampsMs": [
+        39407.5
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00156",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00156-full-frame-full.png",
+      "sha256": "1aa044a5bba704f816a5bbb88eafd9c56e71edba39efc6e723b7e099fc1501a8",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        40434.59999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00158",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00158-crop-face.png",
+      "sha256": "fa05bd66ce1a1dfc5b83f957425f86487f7897dda62e91fbad24a5af1395773d",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00156",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 84,
+      "timestampsMs": [
+        40434.59999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00160",
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00160-crop-body.png",
+      "sha256": "41713f986d9a001a6eb73afae015a736f29066d63f07f8fc8e455963a6266894",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00156",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 283,
+      "height": 318,
+      "timestampsMs": [
+        40434.59999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00162",
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00162-full-frame-full.png",
+      "sha256": "f660c188096b1dca926a8c7d4114ea94e50de8e7250b78d7c893b2d88a637e80",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        41591.69999998808
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00164",
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00164-crop-face.png",
+      "sha256": "52374415f76b6ee9faca2a06bd045cf32bda0063cee23edf7340d6f884cd8861",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00162",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 87,
+      "height": 84,
+      "timestampsMs": [
+        41591.69999998808
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00166",
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00166-crop-body.png",
+      "sha256": "f7d534734d33df8c4618636d630c83039fa064deaeaa15b304b5a6846d9e93d1",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00162",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 502,
+      "height": 318,
+      "timestampsMs": [
+        41591.69999998808
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00167",
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00167-full-frame-full.png",
+      "sha256": "b45aeb571fc039cf03a9241b8e2504f6f215717aa0ca5c1685647f650153853b",
+      "kind": "full-frame",
+      "region": "full",
+      "parentId": null,
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 1280,
+      "height": 720,
+      "timestampsMs": [
+        42890.59999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00169",
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00169-crop-face.png",
+      "sha256": "983d435c917abc76e11054407d77ebbef6be66c79e0fc55eb5ced7eb0fb76d85",
+      "kind": "crop",
+      "region": "face",
+      "parentId": "20260930042246440-d9598e6f-00167",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 88,
+      "height": 84,
+      "timestampsMs": [
+        42890.59999999404
+      ]
+    },
+    {
+      "id": "20260930042246440-d9598e6f-00171",
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "path": "artifacts/ui-review/20260930042246440-d9598e6f/20260930042246440-d9598e6f-00171-crop-body.png",
+      "sha256": "4fb33a3f9f1e5431efd80baa461c330645b916e7d2476256bd5be3a366fe8e6d",
+      "kind": "crop",
+      "region": "body",
+      "parentId": "20260930042246440-d9598e6f-00167",
+      "inspected": true,
+      "subjectVisible": true,
+      "width": 502,
+      "height": 318,
+      "timestampsMs": [
+        42890.59999999404
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "face-human",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The native face crop shows a coherent side-view skull, brow and eye line, projecting nose, mouth, jaw, and expression in the idle left pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00003"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "identity",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Date-red complexion, heavy curved brow, long beard, green headgear, and guandao keep Guan Yu recognizable in the idle left gameplay frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00003"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "proportions",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Head, torso, pelvis, and visible limbs retain coherent heroic proportions without stretching in the idle left pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "head-neck",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The jaw, neck shadow, collar, and torso meet continuously in the idle left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near shoulder reads as attached to the torso with continuous armour overlap in the idle left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side torso-shoulder chain is hidden behind the torso, near arm, or guandao in Guan Yu's idle left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near upper arm emerges continuously from the shoulder without a floating cap or hollow fill in the idle left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side shoulder-upperarm chain is hidden behind the torso, near arm, or guandao in Guan Yu's idle left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near elbow preserves a continuous bend and stable thickness in the idle left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side upperarm-forearm chain is hidden behind the torso, near arm, or guandao in Guan Yu's idle left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near wrist joins the mitten-shaped palm continuously with readable orientation in the idle left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side forearm-hand chain is hidden behind the torso, near arm, or guandao in Guan Yu's idle left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near palm and finger bands visibly wrap the guandao shaft in the idle left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side hand-weapon chain is hidden behind the torso, near arm, or guandao in Guan Yu's idle left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the idle left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the idle left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near knee connects thigh and shin with stable length and a plausible bend in the idle left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far knee connects thigh and shin with stable length and a plausible bend in the idle left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near boot joins the shin continuously and points consistently with the stance in the idle left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far boot joins the shin continuously and points consistently with the stance in the idle left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "ground-contact",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Both visible boots meet the ground line and the shadow sits beneath the planted stance in the idle left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "depth-layering",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Cape, torso, visible limbs, hands, and guandao overlap in a coherent front-to-back order in the idle left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "weapon-shape",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The guandao has a readable curved blade, collar, tassel, shaft, grip, and clear head separation in the idle left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+      "criterionId": "silhouette",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Guan Yu and the full guandao remain clearly separated from the field with no clipping or fused outer contour in the idle left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00001",
+        "20260930042246440-d9598e6f-00005"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "face-human",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The native face crop shows a coherent side-view skull, brow and eye line, projecting nose, mouth, jaw, and expression in the idle right pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00008"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "identity",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Date-red complexion, heavy curved brow, long beard, green headgear, and guandao keep Guan Yu recognizable in the idle right gameplay frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00008"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "proportions",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Head, torso, pelvis, and visible limbs retain coherent heroic proportions without stretching in the idle right pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "head-neck",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The jaw, neck shadow, collar, and torso meet continuously in the idle right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near shoulder reads as attached to the torso with continuous armour overlap in the idle right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side torso-shoulder chain is hidden behind the torso, near arm, or guandao in Guan Yu's idle right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near upper arm emerges continuously from the shoulder without a floating cap or hollow fill in the idle right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side shoulder-upperarm chain is hidden behind the torso, near arm, or guandao in Guan Yu's idle right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near elbow preserves a continuous bend and stable thickness in the idle right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side upperarm-forearm chain is hidden behind the torso, near arm, or guandao in Guan Yu's idle right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near wrist joins the mitten-shaped palm continuously with readable orientation in the idle right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side forearm-hand chain is hidden behind the torso, near arm, or guandao in Guan Yu's idle right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near palm and finger bands visibly wrap the guandao shaft in the idle right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side hand-weapon chain is hidden behind the torso, near arm, or guandao in Guan Yu's idle right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the idle right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the idle right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near knee connects thigh and shin with stable length and a plausible bend in the idle right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far knee connects thigh and shin with stable length and a plausible bend in the idle right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near boot joins the shin continuously and points consistently with the stance in the idle right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far boot joins the shin continuously and points consistently with the stance in the idle right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "ground-contact",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Both visible boots meet the ground line and the shadow sits beneath the planted stance in the idle right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "depth-layering",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Cape, torso, visible limbs, hands, and guandao overlap in a coherent front-to-back order in the idle right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "weapon-shape",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The guandao has a readable curved blade, collar, tassel, shaft, grip, and clear head separation in the idle right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+      "criterionId": "silhouette",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Guan Yu and the full guandao remain clearly separated from the field with no clipping or fused outer contour in the idle right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00006",
+        "20260930042246440-d9598e6f-00010"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "face-human",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The native face crop shows a coherent side-view skull, brow and eye line, projecting nose, mouth, jaw, and expression in the walk0 left pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00013"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "identity",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Date-red complexion, heavy curved brow, long beard, green headgear, and guandao keep Guan Yu recognizable in the walk0 left gameplay frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00013"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "proportions",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Head, torso, pelvis, and visible limbs retain coherent heroic proportions without stretching in the walk0 left pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "head-neck",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The jaw, neck shadow, collar, and torso meet continuously in the walk0 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near shoulder reads as attached to the torso with continuous armour overlap in the walk0 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side torso-shoulder chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk0 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near upper arm emerges continuously from the shoulder without a floating cap or hollow fill in the walk0 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side shoulder-upperarm chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk0 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near elbow preserves a continuous bend and stable thickness in the walk0 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side upperarm-forearm chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk0 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near wrist joins the mitten-shaped palm continuously with readable orientation in the walk0 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side forearm-hand chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk0 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near palm and finger bands visibly wrap the guandao shaft in the walk0 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side hand-weapon chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk0 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the walk0 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the walk0 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near knee connects thigh and shin with stable length and a plausible bend in the walk0 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far knee connects thigh and shin with stable length and a plausible bend in the walk0 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near boot joins the shin continuously and points consistently with the stance in the walk0 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far boot joins the shin continuously and points consistently with the stance in the walk0 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "ground-contact",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Both visible boots meet the ground line and the shadow sits beneath the planted stance in the walk0 left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "depth-layering",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Cape, torso, visible limbs, hands, and guandao overlap in a coherent front-to-back order in the walk0 left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "weapon-shape",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The guandao has a readable curved blade, collar, tassel, shaft, grip, and clear head separation in the walk0 left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+      "criterionId": "silhouette",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Guan Yu and the full guandao remain clearly separated from the field with no clipping or fused outer contour in the walk0 left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00011",
+        "20260930042246440-d9598e6f-00015"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "face-human",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The native face crop shows a coherent side-view skull, brow and eye line, projecting nose, mouth, jaw, and expression in the walk0 right pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00018"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "identity",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Date-red complexion, heavy curved brow, long beard, green headgear, and guandao keep Guan Yu recognizable in the walk0 right gameplay frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00018"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "proportions",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Head, torso, pelvis, and visible limbs retain coherent heroic proportions without stretching in the walk0 right pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "head-neck",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The jaw, neck shadow, collar, and torso meet continuously in the walk0 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near shoulder reads as attached to the torso with continuous armour overlap in the walk0 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side torso-shoulder chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk0 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near upper arm emerges continuously from the shoulder without a floating cap or hollow fill in the walk0 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side shoulder-upperarm chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk0 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near elbow preserves a continuous bend and stable thickness in the walk0 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side upperarm-forearm chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk0 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near wrist joins the mitten-shaped palm continuously with readable orientation in the walk0 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side forearm-hand chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk0 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near palm and finger bands visibly wrap the guandao shaft in the walk0 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side hand-weapon chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk0 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the walk0 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the walk0 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near knee connects thigh and shin with stable length and a plausible bend in the walk0 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far knee connects thigh and shin with stable length and a plausible bend in the walk0 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near boot joins the shin continuously and points consistently with the stance in the walk0 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far boot joins the shin continuously and points consistently with the stance in the walk0 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "ground-contact",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Both visible boots meet the ground line and the shadow sits beneath the planted stance in the walk0 right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "depth-layering",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Cape, torso, visible limbs, hands, and guandao overlap in a coherent front-to-back order in the walk0 right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "weapon-shape",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The guandao has a readable curved blade, collar, tassel, shaft, grip, and clear head separation in the walk0 right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+      "criterionId": "silhouette",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Guan Yu and the full guandao remain clearly separated from the field with no clipping or fused outer contour in the walk0 right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00016",
+        "20260930042246440-d9598e6f-00020"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "face-human",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The native face crop shows a coherent side-view skull, brow and eye line, projecting nose, mouth, jaw, and expression in the walk1 left pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00023"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "identity",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Date-red complexion, heavy curved brow, long beard, green headgear, and guandao keep Guan Yu recognizable in the walk1 left gameplay frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00023"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "proportions",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Head, torso, pelvis, and visible limbs retain coherent heroic proportions without stretching in the walk1 left pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "head-neck",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The jaw, neck shadow, collar, and torso meet continuously in the walk1 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near shoulder reads as attached to the torso with continuous armour overlap in the walk1 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side torso-shoulder chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk1 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near upper arm emerges continuously from the shoulder without a floating cap or hollow fill in the walk1 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side shoulder-upperarm chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk1 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near elbow preserves a continuous bend and stable thickness in the walk1 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side upperarm-forearm chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk1 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near wrist joins the mitten-shaped palm continuously with readable orientation in the walk1 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side forearm-hand chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk1 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near palm and finger bands visibly wrap the guandao shaft in the walk1 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side hand-weapon chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk1 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the walk1 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the walk1 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near knee connects thigh and shin with stable length and a plausible bend in the walk1 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far knee connects thigh and shin with stable length and a plausible bend in the walk1 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near boot joins the shin continuously and points consistently with the stance in the walk1 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far boot joins the shin continuously and points consistently with the stance in the walk1 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "ground-contact",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Both visible boots meet the ground line and the shadow sits beneath the planted stance in the walk1 left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "depth-layering",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Cape, torso, visible limbs, hands, and guandao overlap in a coherent front-to-back order in the walk1 left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "weapon-shape",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The guandao has a readable curved blade, collar, tassel, shaft, grip, and clear head separation in the walk1 left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+      "criterionId": "silhouette",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Guan Yu and the full guandao remain clearly separated from the field with no clipping or fused outer contour in the walk1 left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00021",
+        "20260930042246440-d9598e6f-00025"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "face-human",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The native face crop shows a coherent side-view skull, brow and eye line, projecting nose, mouth, jaw, and expression in the walk1 right pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00028"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "identity",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Date-red complexion, heavy curved brow, long beard, green headgear, and guandao keep Guan Yu recognizable in the walk1 right gameplay frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00028"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "proportions",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Head, torso, pelvis, and visible limbs retain coherent heroic proportions without stretching in the walk1 right pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "head-neck",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The jaw, neck shadow, collar, and torso meet continuously in the walk1 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near shoulder reads as attached to the torso with continuous armour overlap in the walk1 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side torso-shoulder chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk1 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near upper arm emerges continuously from the shoulder without a floating cap or hollow fill in the walk1 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side shoulder-upperarm chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk1 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near elbow preserves a continuous bend and stable thickness in the walk1 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side upperarm-forearm chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk1 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near wrist joins the mitten-shaped palm continuously with readable orientation in the walk1 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side forearm-hand chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk1 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near palm and finger bands visibly wrap the guandao shaft in the walk1 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side hand-weapon chain is hidden behind the torso, near arm, or guandao in Guan Yu's walk1 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the walk1 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the walk1 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near knee connects thigh and shin with stable length and a plausible bend in the walk1 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far knee connects thigh and shin with stable length and a plausible bend in the walk1 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near boot joins the shin continuously and points consistently with the stance in the walk1 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far boot joins the shin continuously and points consistently with the stance in the walk1 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "ground-contact",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Both visible boots meet the ground line and the shadow sits beneath the planted stance in the walk1 right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "depth-layering",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Cape, torso, visible limbs, hands, and guandao overlap in a coherent front-to-back order in the walk1 right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "weapon-shape",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The guandao has a readable curved blade, collar, tassel, shaft, grip, and clear head separation in the walk1 right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+      "criterionId": "silhouette",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Guan Yu and the full guandao remain clearly separated from the field with no clipping or fused outer contour in the walk1 right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00026",
+        "20260930042246440-d9598e6f-00030"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "face-human",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The native face crop shows a coherent side-view skull, brow and eye line, projecting nose, mouth, jaw, and expression in the attack left pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00033"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "identity",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Date-red complexion, heavy curved brow, long beard, green headgear, and guandao keep Guan Yu recognizable in the attack left gameplay frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00033"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "proportions",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Head, torso, pelvis, and visible limbs retain coherent heroic proportions without stretching in the attack left pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "head-neck",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The jaw, neck shadow, collar, and torso meet continuously in the attack left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near shoulder reads as attached to the torso with continuous armour overlap in the attack left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side torso-shoulder chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near upper arm emerges continuously from the shoulder without a floating cap or hollow fill in the attack left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side shoulder-upperarm chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near elbow preserves a continuous bend and stable thickness in the attack left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side upperarm-forearm chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near wrist joins the mitten-shaped palm continuously with readable orientation in the attack left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side forearm-hand chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near palm and finger bands visibly wrap the guandao shaft in the attack left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side hand-weapon chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the attack left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the attack left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near knee connects thigh and shin with stable length and a plausible bend in the attack left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far knee connects thigh and shin with stable length and a plausible bend in the attack left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near boot joins the shin continuously and points consistently with the stance in the attack left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far boot joins the shin continuously and points consistently with the stance in the attack left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "ground-contact",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Both visible boots meet the ground line and the shadow sits beneath the planted stance in the attack left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "depth-layering",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Cape, torso, visible limbs, hands, and guandao overlap in a coherent front-to-back order in the attack left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "weapon-shape",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The guandao has a readable curved blade, collar, tassel, shaft, grip, and clear head separation in the attack left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+      "criterionId": "silhouette",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Guan Yu and the full guandao remain clearly separated from the field with no clipping or fused outer contour in the attack left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00031",
+        "20260930042246440-d9598e6f-00035"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "face-human",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The native face crop shows a coherent side-view skull, brow and eye line, projecting nose, mouth, jaw, and expression in the attack right pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00038"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "identity",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Date-red complexion, heavy curved brow, long beard, green headgear, and guandao keep Guan Yu recognizable in the attack right gameplay frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00038"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "proportions",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Head, torso, pelvis, and visible limbs retain coherent heroic proportions without stretching in the attack right pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "head-neck",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The jaw, neck shadow, collar, and torso meet continuously in the attack right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near shoulder reads as attached to the torso with continuous armour overlap in the attack right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side torso-shoulder chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near upper arm emerges continuously from the shoulder without a floating cap or hollow fill in the attack right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side shoulder-upperarm chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near elbow preserves a continuous bend and stable thickness in the attack right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side upperarm-forearm chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near wrist joins the mitten-shaped palm continuously with readable orientation in the attack right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side forearm-hand chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near palm and finger bands visibly wrap the guandao shaft in the attack right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side hand-weapon chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the attack right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the attack right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near knee connects thigh and shin with stable length and a plausible bend in the attack right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far knee connects thigh and shin with stable length and a plausible bend in the attack right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near boot joins the shin continuously and points consistently with the stance in the attack right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far boot joins the shin continuously and points consistently with the stance in the attack right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "ground-contact",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Both visible boots meet the ground line and the shadow sits beneath the planted stance in the attack right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "depth-layering",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Cape, torso, visible limbs, hands, and guandao overlap in a coherent front-to-back order in the attack right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "weapon-shape",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The guandao has a readable curved blade, collar, tassel, shaft, grip, and clear head separation in the attack right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+      "criterionId": "silhouette",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Guan Yu and the full guandao remain clearly separated from the field with no clipping or fused outer contour in the attack right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00036",
+        "20260930042246440-d9598e6f-00040"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "face-human",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The native face crop shows a coherent side-view skull, brow and eye line, projecting nose, mouth, jaw, and expression in the attack2 left pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00164"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "identity",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Date-red complexion, heavy curved brow, long beard, green headgear, and guandao keep Guan Yu recognizable in the attack2 left gameplay frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00164"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "proportions",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Head, torso, pelvis, and visible limbs retain coherent heroic proportions without stretching in the attack2 left pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "head-neck",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The jaw, neck shadow, collar, and torso meet continuously in the attack2 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near shoulder reads as attached to the torso with continuous armour overlap in the attack2 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side torso-shoulder chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack2 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near upper arm emerges continuously from the shoulder without a floating cap or hollow fill in the attack2 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side shoulder-upperarm chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack2 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near elbow preserves a continuous bend and stable thickness in the attack2 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side upperarm-forearm chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack2 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near wrist joins the mitten-shaped palm continuously with readable orientation in the attack2 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side forearm-hand chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack2 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near palm and finger bands visibly wrap the guandao shaft in the attack2 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side hand-weapon chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack2 left frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the attack2 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the attack2 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near knee connects thigh and shin with stable length and a plausible bend in the attack2 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far knee connects thigh and shin with stable length and a plausible bend in the attack2 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near boot joins the shin continuously and points consistently with the stance in the attack2 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far boot joins the shin continuously and points consistently with the stance in the attack2 left crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "ground-contact",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Both visible boots meet the ground line and the shadow sits beneath the planted stance in the attack2 left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "depth-layering",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Cape, torso, visible limbs, hands, and guandao overlap in a coherent front-to-back order in the attack2 left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "weapon-shape",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The guandao has a readable curved blade, collar, tassel, shaft, grip, and clear head separation in the attack2 left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+      "criterionId": "silhouette",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Guan Yu and the full guandao remain clearly separated from the field with no clipping or fused outer contour in the attack2 left frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00162",
+        "20260930042246440-d9598e6f-00166"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "face-human",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The native face crop shows a coherent side-view skull, brow and eye line, projecting nose, mouth, jaw, and expression in the attack2 right pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00169"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "identity",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Date-red complexion, heavy curved brow, long beard, green headgear, and guandao keep Guan Yu recognizable in the attack2 right gameplay frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00169"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "proportions",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Head, torso, pelvis, and visible limbs retain coherent heroic proportions without stretching in the attack2 right pose.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "head-neck",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The jaw, neck shadow, collar, and torso meet continuously in the attack2 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near shoulder reads as attached to the torso with continuous armour overlap in the attack2 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "torso-shoulder",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side torso-shoulder chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack2 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near upper arm emerges continuously from the shoulder without a floating cap or hollow fill in the attack2 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "shoulder-upperarm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side shoulder-upperarm chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack2 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near elbow preserves a continuous bend and stable thickness in the attack2 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "upperarm-forearm",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side upperarm-forearm chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack2 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near wrist joins the mitten-shaped palm continuously with readable orientation in the attack2 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "forearm-hand",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side forearm-hand chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack2 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The visible near palm and finger bands visibly wrap the guandao shaft in the attack2 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "hand-weapon",
+      "side": "far",
+      "verdict": "OCCLUDED",
+      "score": null,
+      "confidence": null,
+      "observation": "The far-side hand-weapon chain is hidden behind the torso, near arm, or guandao in Guan Yu's attack2 right frame; no retained frame exposes the connection for judgment.",
+      "evidenceIds": [],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the attack2 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "hip-thigh",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far leg emerges continuously from the skirted pelvis without doubling or a floating pivot in the attack2 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near knee connects thigh and shin with stable length and a plausible bend in the attack2 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "thigh-shin",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far knee connects thigh and shin with stable length and a plausible bend in the attack2 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "near",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The near boot joins the shin continuously and points consistently with the stance in the attack2 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "ankle-foot",
+      "side": "far",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The far boot joins the shin continuously and points consistently with the stance in the attack2 right crop.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "ground-contact",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Both visible boots meet the ground line and the shadow sits beneath the planted stance in the attack2 right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "depth-layering",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Cape, torso, visible limbs, hands, and guandao overlap in a coherent front-to-back order in the attack2 right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "weapon-shape",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "The guandao has a readable curved blade, collar, tassel, shaft, grip, and clear head separation in the attack2 right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    },
+    {
+      "caseId": "heroes-anatomy/guanyu/attack2/right/desktop/webgl",
+      "criterionId": "silhouette",
+      "side": "whole",
+      "verdict": "PASS",
+      "score": 4,
+      "confidence": "high",
+      "observation": "Guan Yu and the full guandao remain clearly separated from the field with no clipping or fused outer contour in the attack2 right frame.",
+      "evidenceIds": [
+        "20260930042246440-d9598e6f-00167",
+        "20260930042246440-d9598e6f-00171"
+      ],
+      "findingIds": []
+    }
+  ]
+}
