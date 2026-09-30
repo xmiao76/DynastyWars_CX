@@ -249,6 +249,95 @@
       },
       "previousMiss": "Earlier visual checks accepted recognizable weapon categories without comparing their silhouettes to the legend-faithful targets.",
       "nextAction": "Keep the corrected weapon shapes under the visual review contract and include shared weapon users in future regression slices."
+    },
+    {
+      "id": "AUDIT-20260929-FAR-ARM-EVIDENCE",
+      "source": "reviewer",
+      "status": "open",
+      "summary": "Side-on hero captures do not expose Guan Yu's far shoulder-to-grip chain for criterion-level audit judgment.",
+      "severity": "major",
+      "scope": {
+        "groups": ["heroes"],
+        "criteria": ["torso-shoulder", "shoulder-upperarm", "upperarm-forearm", "forearm-hand", "hand-weapon"],
+        "caseIds": [
+          "heroes-anatomy/guanyu/idle/left/desktop/webgl",
+          "heroes-anatomy/guanyu/idle/right/desktop/webgl",
+          "heroes-anatomy/guanyu/walk0/left/desktop/webgl",
+          "heroes-anatomy/guanyu/walk0/right/desktop/webgl",
+          "heroes-anatomy/guanyu/walk1/left/desktop/webgl",
+          "heroes-anatomy/guanyu/walk1/right/desktop/webgl",
+          "heroes-anatomy/guanyu/attack/left/desktop/webgl",
+          "heroes-anatomy/guanyu/attack/right/desktop/webgl",
+          "heroes-anatomy/guanyu/attack2/left/desktop/webgl",
+          "heroes-anatomy/guanyu/attack2/right/desktop/webgl"
+        ]
+      },
+      "evidenceIds": [
+        "20260930022127119-b002d819-00005",
+        "20260930022127119-b002d819-00010",
+        "20260930022127119-b002d819-00015",
+        "20260930022127119-b002d819-00020",
+        "20260930022127119-b002d819-00025",
+        "20260930022127119-b002d819-00030",
+        "20260930022127119-b002d819-00035",
+        "20260930022127119-b002d819-00040",
+        "20260930022127119-b002d819-00166",
+        "20260930022127119-b002d819-00171"
+      ],
+      "relatedTaskIds": ["LOOP-UI-5"],
+      "priorityRank": 4,
+      "reproduction": {
+        "deviceIds": ["desktop"],
+        "renderers": ["webgl"],
+        "seed": 42,
+        "subject": "guanyu",
+        "state": null,
+        "facing": "na",
+        "mode": "gameplay-frame",
+        "steps": [
+          "Capture Guan Yu in idle, walk0, walk1, attack and attack2 from both facings at desktop/WebGL.",
+          "Inspect each native body crop for the far shoulder, upper arm, elbow, wrist, palm and shaft contact independently of the near arm."
+        ]
+      },
+      "appearance": {
+        "observed": "Across all ten routed cases, the far arm remains behind the torso, near arm or guandao; the retained attack sequence changes pose but never exposes the complete far-side chain.",
+        "expected": "Audit evidence must expose each required far-side connection in current gameplay pixels, with any isolation overlay linked to the unmodified full frame."
+      },
+      "impact": "Fifty criterion-side observations remain unresolved, so the audit cannot honestly certify or reject Guan Yu's far arm and grip construction.",
+      "rootCause": {
+        "status": "uninvestigated",
+        "confidence": "low",
+        "description": "The current side-view pose capture may need a linked diagnostic layer or another gameplay-visible pose that separates the far chain; no capture implementation diagnosis was performed in this producer iteration.",
+        "codeLocations": []
+      },
+      "proposal": {
+        "summary": "Add bounded actor-linked evidence that exposes the far arm without replacing the unmodified gameplay frame, then re-review this ten-case slice.",
+        "acceptanceCriteria": [
+          "Every far shoulder-to-grip criterion has visible current pixels linked to its original full gameplay frame.",
+          "The capture remains provenance-validated and does not infer passes from symmetry or source geometry.",
+          "The ten Guan Yu cases receive complete near/far observations in a fresh audit report."
+        ],
+        "regressionNeighborhood": [
+          "All humanoid anatomy recipes that require near and far shoulder, elbow, wrist and grip observations."
+        ],
+        "tests": [
+          "npm run ui:contracts",
+          "npm run ui:capture -- --scope task --case <routed-cases>",
+          "npm run ui:check -- artifacts/ui-review/<run-id>"
+        ]
+      },
+      "disposition": {
+        "status": "detector-issue",
+        "rationale": "The pixels support visible-side passes but do not support any far-chain verdict; changing the art before exposing the hidden layer would confuse an evidence gap with a confirmed defect.",
+        "duplicateOf": null
+      },
+      "resolution": {
+        "model": null,
+        "owner": "pending",
+        "ownerEvidence": null
+      },
+      "previousMiss": "Historical anatomy checks used geometry and aggregate sprite gates, neither of which proves that a reviewer saw every required near/far connection in gameplay.",
+      "nextAction": "Implement LOOP-UI-5, recapture this exact slice, and replace the fifty OCCLUDED observations with evidence-backed verdicts."
     }
   ]
 }

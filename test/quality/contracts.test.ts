@@ -248,12 +248,17 @@ describe('review records fail closed', () => {
 describe('owner feedback and rollout state', () => {
   it('preserves both owner reports, historical repairs and pending acceptance', () => {
     expect(findingErrors(findings, catalog)).toEqual([])
-    expect(findings.findings.map(f => f.id).sort()).toEqual(['CAL-WEAPON-BASELINE', 'OWNER-20260928-FACES', 'OWNER-20260928-JOINTS'])
+    expect(findings.findings.map(f => f.id).sort()).toEqual([
+      'AUDIT-20260929-FAR-ARM-EVIDENCE',
+      'CAL-WEAPON-BASELINE',
+      'OWNER-20260928-FACES',
+      'OWNER-20260928-JOINTS',
+    ])
     expect(findings.findings.filter(f => f.source === 'owner').every(f => f.status === 'needs-review' && f.resolution.owner === 'pending')).toBe(true)
     expect(findings.findings.flatMap(f => f.relatedTaskIds)).toEqual(expect.arrayContaining(['ART-17', 'ART-18', 'ART-19', 'ART-20']))
     const { context } = reviewFixture()
     expect(stateErrors(initialState, catalog, findings, [], context, [realCalibration], new Map([[realCalibration.id, realCalibrationContext]]))).toEqual([])
-    expect(initialState.audit.status).toBe('not-started')
+    expect(initialState.audit.status).toBe('in-progress')
   })
   it('rejects simulated owner acceptance and silently dropped feedback', () => {
     const changed = structuredClone(findings)
@@ -308,7 +313,8 @@ describe('owner feedback and rollout state', () => {
     const unrecorded = { ...initialState, audit: { status: 'complete' as const, catalogSha256: catalogHash, sourceSha256: sourceHash,
       reportIds: [report.id], cursor: null, completedVisualTasks: 0, lastFullAudit: null } }
     expect(stateErrors(unrecorded, catalog, findings, [report], context)).toContain('Completed audit needs its completion record')
-    const early = { ...initialState, audit: { ...initialState.audit, cursor: expandCatalog(catalog)[0]!.id } }
+    const early = { ...initialState, audit: { ...initialState.audit, status: 'not-started' as const,
+      catalogSha256: null, sourceSha256: null, cursor: expandCatalog(catalog)[0]!.id } }
     expect(stateErrors(early, catalog, findings, [], context)).toContain('Unstarted audit cannot claim reports')
   })
 })

@@ -58,6 +58,26 @@ Add future enhancement tasks below this heading.
   - [x] Provider overrides remain explicit, backward compatibility and stop
     outcomes are covered by offline runner tests; no nested or scheduled runs.
 
+### LOOP-UI-5 - Expose far-side anatomy in audit evidence
+
+- Status: TODO
+- Finding: `AUDIT-20260929-FAR-ARM-EVIDENCE` from audit report
+  `audit-20260929-01` and capture
+  `artifacts/ui-review/20260930022127119-b002d819`.
+- Requirement: extend the actor-linked capture/review evidence so required
+  far shoulder, upper-arm, elbow, wrist, palm and weapon-contact observations
+  can be judged without inferring hidden anatomy from symmetry or source code.
+- Acceptance criteria:
+  - [ ] Every far shoulder-to-grip criterion in the ten routed Guan Yu cases
+    has visible current pixels linked to its unmodified full gameplay frame.
+  - [ ] Any isolation or diagnostic overlay remains supplemental, preserves
+    source/catalog/artifact provenance, and cannot replace gameplay context.
+  - [ ] A fresh validated report resolves all 50 currently `OCCLUDED`
+    observations with evidence-backed PASS or FAIL verdicts.
+  - [ ] Contract, capture/check, routing and relevant regression tests pass.
+- Scope: capture/review evidence only. Do not redesign character art or weaken
+  the rule that unseen links remain unresolved.
+
 ### LOOP-UI-4 - Calibrate visual judgment and audit the current game
 
 - Status: TODO

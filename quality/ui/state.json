@@ -8,9 +8,9 @@
   },
   "pendingReview": [],
   "audit": {
-    "status": "not-started",
-    "catalogSha256": null,
-    "sourceSha256": null,
+    "status": "in-progress",
+    "catalogSha256": "935c17c05f7e38638705063457fa34a4074e57f893467ae3a66570046be81ca1",
+    "sourceSha256": "52d3090d915e57dc795d3b9d710a31b1b0c9720aae2c2759f86bc32be00a58e2",
     "reportIds": [],
     "cursor": null,
     "completedVisualTasks": 0,

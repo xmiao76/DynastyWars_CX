@@ -22,6 +22,44 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-29 19:29 - PRODUCER AUDIT (Guan Yu anatomy slice 1)
+
+- Status before: calibration complete and the 1,624-case audit not started;
+  router selected the first ten Guan Yu desktop/WebGL anatomy cases.
+- Work completed: captured and independently validated
+  `artifacts/ui-review/20260930022127119-b002d819`, then inspected every
+  routed full frame and native face/body crop. The retained 25-frame
+  `attack/right` sequence contained five distinct pixel states; duplicate
+  artifacts were verified by identical SHA-256 values rather than counted as
+  new views. Recorded `audit-20260929-01`: 190 PASS observations cover the
+  visible face, identity, proportions, near-side anatomy, legs, ground/depth,
+  weapon and silhouette. Fifty far shoulder-to-grip observations remain
+  explicitly OCCLUDED because every side-on pose keeps that chain behind the
+  torso, near arm or guandao. No hidden joint was inferred from symmetry or
+  source geometry.
+- Proposal judgment: filed reviewer finding
+  `AUDIT-20260929-FAR-ARM-EVIDENCE` as a detector/evidence problem and accepted
+  bounded TODO `LOOP-UI-5`. No art defect was claimed from unseen pixels and
+  no game/source implementation was changed. The report is valid but not an
+  accepted audit slice, so it is intentionally absent from `audit.reportIds`.
+- Files changed: `quality/ui/reviews/audit-20260929-01.json`,
+  `quality/ui/findings.json`, `quality/ui/state.json`, `TASKS.md`,
+  `test/quality/contracts.test.ts`, `PROGRESS.md`. The proposal scratch record
+  remains under the ignored capture run. No deployment, push, cloud or DNS
+  action.
+- Verification run: task capture 10/10 PASS; independent `ui:check` PASS;
+  typecheck PASS; lint PASS; visual contracts 115/115 PASS after updating the
+  live-state fixture expectations.
+- Result: the initial audit is now IN_PROGRESS with an honest evidence blocker;
+  no regression was found in the 190 visible judgments.
+- Status after: audit IN_PROGRESS; LOOP-UI-5 TODO; LOOP-UI-4 remains TODO;
+  DIFF-1 remains BLOCKED on its owner design decision.
+- Remaining work or blocker: expose the far-side arm chain in actor-linked
+  current evidence, re-review these ten cases to an accepted slice, then
+  continue the remaining 1,614 catalog cases and final gates.
+- Next recommended task: LOOP-UI-5 capture-evidence repair. No nested loop,
+  scheduler, push or deployment started.
+
 ### 2026-09-29 18:21 - LOOP-UI-4 (attempt 4)
 
 - Status before: TODO after the owner's explicit re-queue; framework complete,
