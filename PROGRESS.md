@@ -22,6 +22,39 @@ history slowly crowds out the work it is supposed to support.
 
 ## Entries
 
+### 2026-09-29 23:33 - PRODUCER AUDIT (Guan Yu anatomy slice 1 recheck 4)
+
+- Status before: the first ten-case Guan Yu anatomy slice remained routed and
+  unaccepted after four reports, with 50 far shoulder-to-grip observations
+  still blocked on `LOOP-UI-5`.
+- Work completed: captured fresh task-scoped evidence in
+  `artifacts/ui-review/20260930062557770-01c7ede7`, independently validated all
+  10 cases, and opened all 65 hash-distinct full frames, annotations, native
+  face/body crops and the detail sheet at original resolution; the remaining
+  retained attack artifacts were verified as byte-identical duplicates.
+  Recorded `audit-20260929-05`: 190 visible observations remain PASS, while all
+  50 far torso-shoulder, shoulder-upperarm, upperarm-forearm, forearm-hand and
+  hand-weapon observations remain OCCLUDED behind the torso, near arm or
+  guandao.
+- Proposal judgment: no duplicate proposal was filed. Existing finding
+  `AUDIT-20260929-FAR-ARM-EVIDENCE` and TODO `LOOP-UI-5` already cover the
+  unchanged evidence-detector cause and bounded repair. Hidden anatomy was not
+  inferred from symmetry or source code.
+- Files changed: `quality/ui/reviews/audit-20260929-05.json`, `PROGRESS.md`.
+  The generated capture remains ignored. No source/game code, task status,
+  audit cursor, deployment, push, cloud or DNS action changed.
+- Verification run: fresh task capture 10/10 PASS; independent `ui:check` PASS;
+  visual contracts 115/115 PASS.
+- Result: audit remains IN_PROGRESS; this repeated slice cannot be accepted or
+  advance until `LOOP-UI-5` supplies visible actor-linked far-side evidence.
+- Status after: audit IN_PROGRESS with no accepted report IDs; LOOP-UI-5 TODO;
+  LOOP-UI-4 TODO; DIFF-1 BLOCKED on its separate owner decision.
+- Remaining work or blocker: producer-audit routing will keep returning this
+  slice until a consumer iteration implements LOOP-UI-5 and fresh review turns
+  all 50 OCCLUDED observations into evidence-backed PASS or FAIL verdicts.
+- Next recommended task: LOOP-UI-5 in a consumer iteration. No nested loop,
+  scheduler, push or deployment started.
+
 ### 2026-09-29 22:27 - PRODUCER AUDIT (Guan Yu anatomy slice 1 recheck 3)
 
 - Status before: the first ten-case Guan Yu anatomy slice remained routed and
