@@ -1,0 +1,20 @@
+{
+  "action": "land",
+  "video": "guan-yu-jump-muse-01.mp4",
+  "scale": 0.54,
+  "source": {
+    "provider": "Muse",
+    "model": "Muse video via Muse-Chat MCP",
+    "revision": null,
+    "original": "art/references/video/guan-yu-jump-muse-01.mp4",
+    "sha256": "338f9bf2c981cce25b47678611d83c4996de3e4a4a83f299f50cc22a1563d461",
+    "reference": "art/references/guan-yu-motion-wide-input.jpg",
+    "sampleFps": 24
+  },
+  "frames": [
+    {"sample": 79, "ground": [436, 761], "duration_ms": 33},
+    {"sample": 83, "ground": [436, 762], "duration_ms": 50},
+    {"sample": 129, "ground": [436, 762], "duration_ms": 42},
+    {"sample": 143, "ground": [432, 758], "duration_ms": 42}
+  ]
+}

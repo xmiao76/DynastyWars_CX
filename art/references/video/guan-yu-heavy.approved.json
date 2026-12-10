@@ -1,0 +1,28 @@
+{
+  "action": "heavy",
+  "video": "guan-yu-heavy-muse-01.mp4",
+  "scale": 0.47,
+  "contact_y": 838,
+  "source": {
+    "provider": "Muse",
+    "model": "Muse video via Muse-Chat MCP",
+    "revision": null,
+    "original": "art/references/video/guan-yu-heavy-muse-01.mp4",
+    "sha256": "2195a2aa4eb80d381ac3f416d1e83473138d2eda93006314b04465aa82ca1af5",
+    "reference": "art/references/guan-yu-motion-wide-input.jpg",
+    "sampleFps": 24
+  },
+  "frames": [
+    {"sample": 15, "ground": [400, 880], "phase": "startup", "tick": 0},
+    {"sample": 17, "ground": [400, 880], "phase": "startup", "tick": 2},
+    {"sample": 19, "ground": [400, 876], "phase": "startup", "tick": 4},
+    {"sample": 28, "ground": [400, 880], "phase": "startup", "tick": 7},
+    {"sample": 35, "ground": [400, 887], "phase": "startup", "tick": 10},
+    {"sample": 64, "ground": [400, 887], "phase": "startup", "tick": 12},
+    {"sample": 72, "ground": [400, 882], "phase": "active", "tick": 0},
+    {"sample": 76, "ground": [400, 882], "phase": "active", "tick": 4},
+    {"sample": 100, "ground": [400, 882], "phase": "recover", "tick": 0},
+    {"sample": 108, "ground": [400, 880], "phase": "recover", "tick": 6},
+    {"sample": 127, "ground": [400, 880], "phase": "recover", "tick": 16}
+  ]
+}

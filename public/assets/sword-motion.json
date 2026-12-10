@@ -1,0 +1,1000 @@
+{
+  "textures": [
+    {
+      "image": "sword-motion.webp",
+      "size": {
+        "w": 3024,
+        "h": 2300
+      },
+      "frames": [
+        {
+          "filename": "sword-swing-0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-swing-1",
+          "frame": {
+            "x": 504,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-swing-2",
+          "frame": {
+            "x": 1008,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-swing-3",
+          "frame": {
+            "x": 1512,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-swing-4",
+          "frame": {
+            "x": 2016,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-swing-5",
+          "frame": {
+            "x": 2520,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-swing-6",
+          "frame": {
+            "x": 0,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-swing-7",
+          "frame": {
+            "x": 504,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-swing-8",
+          "frame": {
+            "x": 1008,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-swing-9",
+          "frame": {
+            "x": 1512,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-swing-10",
+          "frame": {
+            "x": 2016,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-step-front",
+          "frame": {
+            "x": 2520,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-step-push",
+          "frame": {
+            "x": 0,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-step-pass",
+          "frame": {
+            "x": 504,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-step-rear",
+          "frame": {
+            "x": 1008,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-step-lift",
+          "frame": {
+            "x": 1512,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-step-plant",
+          "frame": {
+            "x": 2016,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-recoil",
+          "frame": {
+            "x": 2520,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-brace",
+          "frame": {
+            "x": 0,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-seized",
+          "frame": {
+            "x": 504,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-pummelled",
+          "frame": {
+            "x": 1008,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-released",
+          "frame": {
+            "x": 1512,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-tumble",
+          "frame": {
+            "x": 2016,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-tuck",
+          "frame": {
+            "x": 2520,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-descent",
+          "frame": {
+            "x": 0,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-impact",
+          "frame": {
+            "x": 504,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-down",
+          "frame": {
+            "x": 1008,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-kneel",
+          "frame": {
+            "x": 1512,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-rise",
+          "frame": {
+            "x": 2016,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "sword-defeated",
+          "frame": {
+            "x": 2520,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        }
+      ]
+    }
+  ],
+  "frames": {
+    "sword-swing-0": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-swing-1": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-swing-2": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-swing-3": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-swing-4": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-swing-5": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-swing-6": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-swing-7": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-swing-8": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-swing-9": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-swing-10": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-step-front": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-step-push": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-step-pass": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-step-rear": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-step-lift": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-step-plant": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-recoil": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-brace": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-seized": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-pummelled": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-released": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-tumble": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-tuck": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-descent": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-impact": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-down": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-kneel": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-rise": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "sword-defeated": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    }
+  },
+  "meta": {
+    "referenceHeight": 297,
+    "markers": {
+      "sword": 28
+    },
+    "attackClips": {
+      "sword": {
+        "startup": [
+          {
+            "tick": 0,
+            "frame": "sword-swing-0"
+          },
+          {
+            "tick": 5,
+            "frame": "sword-swing-1"
+          },
+          {
+            "tick": 11,
+            "frame": "sword-swing-2"
+          },
+          {
+            "tick": 17,
+            "frame": "sword-swing-3"
+          },
+          {
+            "tick": 21,
+            "frame": "sword-swing-4"
+          }
+        ],
+        "active": [
+          {
+            "tick": 0,
+            "frame": "sword-swing-5"
+          },
+          {
+            "tick": 3,
+            "frame": "sword-swing-6"
+          }
+        ],
+        "recover": [
+          {
+            "tick": 0,
+            "frame": "sword-swing-7"
+          },
+          {
+            "tick": 5,
+            "frame": "sword-swing-8"
+          },
+          {
+            "tick": 11,
+            "frame": "sword-swing-9"
+          },
+          {
+            "tick": 18,
+            "frame": "sword-swing-10"
+          }
+        ],
+        "contactHeight": 135
+      }
+    },
+    "source": {
+      "sword": {
+        "provider": "Local textured rig",
+        "model": "Articulated Sword Soldier roster cutout",
+        "original": "art/references/wei-roster.png",
+        "sha256": "33f962838dd49f09f29147dd372849f9dc13147e53ede59ac63cd4eabfa916b5",
+        "reference": "art/references/sword-soldier-motion-input.jpg"
+      }
+    },
+    "readyFrame": "sword-swing-0",
+    "walkLoopTicks": 18,
+    "reactionClips": {
+      "walk": [
+        {
+          "tick": 0,
+          "frame": "sword-step-front"
+        },
+        {
+          "tick": 3,
+          "frame": "sword-step-push"
+        },
+        {
+          "tick": 6,
+          "frame": "sword-step-pass"
+        },
+        {
+          "tick": 9,
+          "frame": "sword-step-rear"
+        },
+        {
+          "tick": 12,
+          "frame": "sword-step-lift"
+        },
+        {
+          "tick": 15,
+          "frame": "sword-step-plant"
+        }
+      ],
+      "hit": [
+        {
+          "tick": 0,
+          "frame": "sword-recoil"
+        },
+        {
+          "tick": 5,
+          "frame": "sword-brace"
+        },
+        {
+          "tick": 12,
+          "frame": "sword-swing-0"
+        }
+      ],
+      "grabbed": [
+        {
+          "tick": 0,
+          "frame": "sword-seized"
+        }
+      ],
+      "pummel": [
+        {
+          "tick": 0,
+          "frame": "sword-pummelled"
+        }
+      ],
+      "thrown": [
+        {
+          "tick": 0,
+          "frame": "sword-released"
+        },
+        {
+          "tick": 4,
+          "frame": "sword-tumble"
+        },
+        {
+          "tick": 9,
+          "frame": "sword-tuck"
+        },
+        {
+          "tick": 17,
+          "frame": "sword-descent"
+        }
+      ],
+      "down": [
+        {
+          "tick": 0,
+          "frame": "sword-impact"
+        },
+        {
+          "tick": 6,
+          "frame": "sword-down"
+        }
+      ],
+      "wake": [
+        {
+          "tick": 0,
+          "frame": "sword-down"
+        },
+        {
+          "tick": 3,
+          "frame": "sword-kneel"
+        },
+        {
+          "tick": 9,
+          "frame": "sword-rise"
+        },
+        {
+          "tick": 13,
+          "frame": "sword-swing-0"
+        }
+      ],
+      "dead": [
+        {
+          "tick": 0,
+          "frame": "sword-impact"
+        },
+        {
+          "tick": 5,
+          "frame": "sword-defeated"
+        }
+      ]
+    },
+    "collars": {
+      "sword-seized": {
+        "x": 0.36444372653141766,
+        "y": 0.41199335266539333
+      },
+      "sword-pummelled": {
+        "x": 0.34816186545318756,
+        "y": 0.45983414379991244
+      },
+      "sword-released": {
+        "x": 0.4165847648129747,
+        "y": 0.38920246705923833
+      },
+      "sword-tumble": {
+        "x": 0.49480818466068255,
+        "y": 0.4453731172393677
+      }
+    },
+    "reactionSource": {
+      "rig": "Jointed lower legs and ground-aligned reactions on the approved ready frames",
+      "readyFrame": "sword-swing-0",
+      "manifest": "art/references/regular-enemy-reactions.json"
+    }
+  }
+}

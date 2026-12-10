@@ -1,0 +1,26 @@
+{
+  "action": "dashStrike",
+  "video": "guan-yu-dash-muse-01.mp4",
+  "scale": 0.54,
+  "contact_y": 642,
+  "source": {
+    "provider": "Muse",
+    "model": "Muse video via Muse-Chat MCP",
+    "revision": null,
+    "original": "art/references/video/guan-yu-dash-muse-01.mp4",
+    "sha256": "bc44aa43887d7ee97b75b27ab222cf0f88e18274f858e2bcf1d258a7b745624d",
+    "reference": "art/references/guan-yu-motion-wide-input.jpg",
+    "sampleFps": 24
+  },
+  "frames": [
+    {"sample": 10, "ground": [488, 741], "phase": "startup", "tick": 0},
+    {"sample": 11, "ground": [500, 788], "phase": "startup", "tick": 3},
+    {"sample": 13, "ground": [500, 802], "phase": "startup", "tick": 6},
+    {"sample": 68, "ground": [431, 768], "phase": "active", "tick": 0},
+    {"sample": 76, "ground": [431, 768], "phase": "active", "tick": 5},
+    {"sample": 80, "ground": [431, 770], "phase": "recover", "tick": 0},
+    {"sample": 84, "ground": [432, 770], "phase": "recover", "tick": 5},
+    {"sample": 124, "ground": [425, 762], "phase": "recover", "tick": 12},
+    {"sample": 127, "ground": [418, 762], "phase": "recover", "tick": 18}
+  ]
+}

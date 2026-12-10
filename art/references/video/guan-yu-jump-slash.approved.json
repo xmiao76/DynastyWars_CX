@@ -1,0 +1,27 @@
+{
+  "action": "jumpSlash",
+  "video": "guan-yu-jump-slash-muse-02.mp4",
+  "scale": 0.54,
+  "contact_y": 187,
+  "source": {
+    "provider": "Muse",
+    "model": "Muse video via Muse-Chat MCP",
+    "revision": null,
+    "original": "art/references/video/guan-yu-jump-slash-muse-02.mp4",
+    "sha256": "cb653285beccb69fc6507c73466403749a990262488840e859832893b513e1eb",
+    "reference": "art/references/guan-yu-motion-wide-input.jpg",
+    "sampleFps": 24
+  },
+  "frames": [
+    {"sample": 53, "ground": [430, 750], "phase": "startup", "tick": 0},
+    {"sample": 55, "ground": [431, 674], "phase": "startup", "tick": 3},
+    {"sample": 57, "ground": [436, 606], "phase": "startup", "tick": 5},
+    {"sample": 60, "ground": [451, 516], "phase": "active", "tick": 0},
+    {"sample": 64, "ground": [470, 504], "phase": "active", "tick": 6},
+    {"sample": 68, "ground": [482, 656], "phase": "recover", "tick": 0},
+    {"sample": 69, "ground": [490, 748], "phase": "recover", "tick": 3},
+    {"sample": 105, "ground": [430, 768], "phase": "recover", "tick": 7},
+    {"sample": 110, "ground": [410, 768], "phase": "recover", "tick": 12},
+    {"sample": 15, "ground": [388, 758], "phase": "recover", "tick": 15}
+  ]
+}

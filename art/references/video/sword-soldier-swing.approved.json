@@ -1,0 +1,165 @@
+{
+  "action": "sword",
+  "rig": "painted two-joint cutout",
+  "scale": 0.54,
+  "reference_height": 297,
+  "contact_y": 515,
+  "shoulder": [
+    426,
+    413
+  ],
+  "elbow": [
+    374,
+    469
+  ],
+  "arm_outline": [
+    [408, 393],
+    [428, 391],
+    [443, 413],
+    [438, 435],
+    [425, 461],
+    [413, 473],
+    [400, 490],
+    [372, 551],
+    [315, 664],
+    [265, 669],
+    [261, 485],
+    [355, 409]
+  ],
+  "source": {
+    "provider": "Local textured rig",
+    "model": "Articulated Sword Soldier roster cutout",
+    "original": "art/references/wei-roster.png",
+    "sha256": "33f962838dd49f09f29147dd372849f9dc13147e53ede59ac63cd4eabfa916b5",
+    "reference": "art/references/sword-soldier-motion-input.jpg"
+  },
+  "frames": [
+    {
+      "phase": "startup",
+      "tick": 0,
+      "ground": [
+        497,
+        765
+      ],
+      "shoulder_angle": 0,
+      "elbow_angle": 0,
+      "lean": 0
+    },
+    {
+      "phase": "startup",
+      "tick": 5,
+      "ground": [
+        497,
+        765
+      ],
+      "shoulder_angle": -6,
+      "elbow_angle": -18,
+      "lean": 2
+    },
+    {
+      "phase": "startup",
+      "tick": 11,
+      "ground": [
+        497,
+        765
+      ],
+      "shoulder_angle": -8,
+      "elbow_angle": -88,
+      "lean": 5
+    },
+    {
+      "phase": "startup",
+      "tick": 17,
+      "ground": [
+        497,
+        765
+      ],
+      "shoulder_angle": -20,
+      "elbow_angle": -135,
+      "lean": 8,
+      "projection": 0.91
+    },
+    {
+      "phase": "startup",
+      "tick": 21,
+      "ground": [
+        497,
+        765
+      ],
+      "shoulder_angle": -21,
+      "elbow_angle": -158,
+      "lean": 10,
+      "projection": 0.91
+    },
+    {
+      "phase": "active",
+      "tick": 0,
+      "ground": [
+        497,
+        765
+      ],
+      "shoulder_angle": 5,
+      "elbow_angle": -55,
+      "lean": -16,
+      "projection": 0.83
+    },
+    {
+      "phase": "active",
+      "tick": 3,
+      "ground": [
+        497,
+        765
+      ],
+      "shoulder_angle": -2,
+      "elbow_angle": -35,
+      "lean": -18,
+      "projection": 0.87
+    },
+    {
+      "phase": "recover",
+      "tick": 0,
+      "ground": [
+        497,
+        765
+      ],
+      "shoulder_angle": -6,
+      "elbow_angle": -9,
+      "lean": -17,
+      "projection": 0.93
+    },
+    {
+      "phase": "recover",
+      "tick": 5,
+      "ground": [
+        497,
+        765
+      ],
+      "shoulder_angle": -2,
+      "elbow_angle": 9,
+      "lean": -12,
+      "projection": 0.97
+    },
+    {
+      "phase": "recover",
+      "tick": 11,
+      "ground": [
+        497,
+        765
+      ],
+      "shoulder_angle": 3,
+      "elbow_angle": 3,
+      "lean": -5
+    },
+    {
+      "phase": "recover",
+      "tick": 18,
+      "ground": [
+        497,
+        765
+      ],
+      "shoulder_angle": 0,
+      "elbow_angle": 0,
+      "lean": 0
+    }
+  ]
+}

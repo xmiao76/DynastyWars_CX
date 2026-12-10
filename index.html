@@ -3,11 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <title>Dynasty Wars - Battle of Red Cliffs</title>
+    <meta name="theme-color" content="#151619" />
+    <link rel="icon" href="./assets/guan-yu.webp" type="image/webp" />
+    <title>Red Cliffs Ablaze · 赤壁烽火</title>
   </head>
   <body>
-    <div id="game"></div>
-    <script type="module" src="/src/game/main.ts"></script>
+    <main id="game" aria-label="Red Cliffs Ablaze">
+      <div id="battlefield"></div>
+      <div id="interface" aria-live="polite"><p class="loading">Loading the fleet…</p></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

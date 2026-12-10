@@ -1,0 +1,3219 @@
+{
+  "textures": [
+    {
+      "image": "boss-motion.webp",
+      "size": {
+        "w": 3528,
+        "h": 3220
+      },
+      "frames": [
+        {
+          "filename": "yu-jin-sabre-0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-1",
+          "frame": {
+            "x": 504,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-2",
+          "frame": {
+            "x": 1008,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-3",
+          "frame": {
+            "x": 1512,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-4",
+          "frame": {
+            "x": 2016,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-5",
+          "frame": {
+            "x": 2520,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-6",
+          "frame": {
+            "x": 3024,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-7",
+          "frame": {
+            "x": 0,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-8",
+          "frame": {
+            "x": 504,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-9",
+          "frame": {
+            "x": 1008,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-10",
+          "frame": {
+            "x": 1512,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-11",
+          "frame": {
+            "x": 2016,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-12",
+          "frame": {
+            "x": 2520,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-13",
+          "frame": {
+            "x": 3024,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-14",
+          "frame": {
+            "x": 0,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-sabre-15",
+          "frame": {
+            "x": 504,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-0",
+          "frame": {
+            "x": 1008,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-1",
+          "frame": {
+            "x": 1512,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-2",
+          "frame": {
+            "x": 2016,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-3",
+          "frame": {
+            "x": 2520,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-4",
+          "frame": {
+            "x": 3024,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-5",
+          "frame": {
+            "x": 0,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-6",
+          "frame": {
+            "x": 504,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-7",
+          "frame": {
+            "x": 1008,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-8",
+          "frame": {
+            "x": 1512,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-9",
+          "frame": {
+            "x": 2016,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-10",
+          "frame": {
+            "x": 2520,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-11",
+          "frame": {
+            "x": 3024,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-12",
+          "frame": {
+            "x": 0,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-13",
+          "frame": {
+            "x": 504,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-14",
+          "frame": {
+            "x": 1008,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-charge-15",
+          "frame": {
+            "x": 1512,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-signal-0",
+          "frame": {
+            "x": 2016,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-signal-1",
+          "frame": {
+            "x": 2520,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-signal-2",
+          "frame": {
+            "x": 3024,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-signal-3",
+          "frame": {
+            "x": 0,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-signal-4",
+          "frame": {
+            "x": 504,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-signal-5",
+          "frame": {
+            "x": 1008,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-signal-6",
+          "frame": {
+            "x": 1512,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-signal-7",
+          "frame": {
+            "x": 2016,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-signal-8",
+          "frame": {
+            "x": 2520,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-signal-9",
+          "frame": {
+            "x": 3024,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-signal-10",
+          "frame": {
+            "x": 0,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-signal-11",
+          "frame": {
+            "x": 504,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-volley-0",
+          "frame": {
+            "x": 1008,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-volley-1",
+          "frame": {
+            "x": 1512,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-volley-2",
+          "frame": {
+            "x": 2016,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-volley-3",
+          "frame": {
+            "x": 2520,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-volley-4",
+          "frame": {
+            "x": 3024,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        }
+      ]
+    },
+    {
+      "image": "boss-motion-2.webp",
+      "size": {
+        "w": 3528,
+        "h": 3220
+      },
+      "frames": [
+        {
+          "filename": "yu-jin-volley-5",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-volley-6",
+          "frame": {
+            "x": 504,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-volley-7",
+          "frame": {
+            "x": 1008,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-volley-8",
+          "frame": {
+            "x": 1512,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-volley-9",
+          "frame": {
+            "x": 2016,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-volley-10",
+          "frame": {
+            "x": 2520,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-volley-11",
+          "frame": {
+            "x": 3024,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-volley-12",
+          "frame": {
+            "x": 0,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-0",
+          "frame": {
+            "x": 504,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-1",
+          "frame": {
+            "x": 1008,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-2",
+          "frame": {
+            "x": 1512,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-3",
+          "frame": {
+            "x": 2016,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-4",
+          "frame": {
+            "x": 2520,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-5",
+          "frame": {
+            "x": 3024,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-6",
+          "frame": {
+            "x": 0,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-7",
+          "frame": {
+            "x": 504,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-8",
+          "frame": {
+            "x": 1008,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-9",
+          "frame": {
+            "x": 1512,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-10",
+          "frame": {
+            "x": 2016,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-11",
+          "frame": {
+            "x": 2520,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-12",
+          "frame": {
+            "x": 3024,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-13",
+          "frame": {
+            "x": 0,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-14",
+          "frame": {
+            "x": 504,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-leap-15",
+          "frame": {
+            "x": 1008,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-guard-0",
+          "frame": {
+            "x": 1512,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-guard-1",
+          "frame": {
+            "x": 2016,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-guard-2",
+          "frame": {
+            "x": 2520,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-guard-3",
+          "frame": {
+            "x": 3024,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-guard-4",
+          "frame": {
+            "x": 0,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-guard-5",
+          "frame": {
+            "x": 504,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-guard-6",
+          "frame": {
+            "x": 1008,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-guard-7",
+          "frame": {
+            "x": 1512,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-guard-8",
+          "frame": {
+            "x": 2016,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-guard-9",
+          "frame": {
+            "x": 2520,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-guard-10",
+          "frame": {
+            "x": 3024,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-guard-11",
+          "frame": {
+            "x": 0,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-turn",
+          "frame": {
+            "x": 504,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-recoil",
+          "frame": {
+            "x": 1008,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-brace",
+          "frame": {
+            "x": 1512,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-recover",
+          "frame": {
+            "x": 2016,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-buckle",
+          "frame": {
+            "x": 2520,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-fall-back",
+          "frame": {
+            "x": 3024,
+            "y": 2300,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-grounded",
+          "frame": {
+            "x": 0,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-kneel",
+          "frame": {
+            "x": 504,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-reel",
+          "frame": {
+            "x": 1008,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-stagger",
+          "frame": {
+            "x": 1512,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-collapse",
+          "frame": {
+            "x": 2016,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-fallen",
+          "frame": {
+            "x": 2520,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "yu-jin-settled",
+          "frame": {
+            "x": 3024,
+            "y": 2760,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4444444444444444,
+            "y": 0.8586956521739131
+          }
+        }
+      ]
+    }
+  ],
+  "frames": {
+    "yu-jin-sabre-0": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-1": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-2": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-3": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-4": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-5": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-6": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-7": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-8": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-9": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-10": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-11": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-12": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-13": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-14": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-sabre-15": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-0": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-1": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-2": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-3": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-4": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-5": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-6": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-7": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-8": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-9": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-10": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-11": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-12": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-13": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-14": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-charge-15": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-signal-0": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-signal-1": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-signal-2": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-signal-3": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-signal-4": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-signal-5": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-signal-6": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-signal-7": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-signal-8": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-signal-9": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-signal-10": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-signal-11": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-volley-0": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-volley-1": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-volley-2": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-volley-3": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-volley-4": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-volley-5": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-volley-6": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-volley-7": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-volley-8": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-volley-9": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-volley-10": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-volley-11": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-volley-12": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-0": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-1": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-2": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-3": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-4": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-5": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-6": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-7": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-8": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-9": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-10": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-11": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-12": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-13": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-14": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-leap-15": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-guard-0": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-guard-1": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-guard-2": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-guard-3": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-guard-4": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-guard-5": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-guard-6": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-guard-7": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-guard-8": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-guard-9": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-guard-10": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-guard-11": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-turn": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-recoil": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-brace": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-recover": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-buckle": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-fall-back": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-grounded": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-kneel": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-reel": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-stagger": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-collapse": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-fallen": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "yu-jin-settled": {
+      "pivot": {
+        "x": 0.4444444444444444,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    }
+  },
+  "meta": {
+    "referenceHeight": 299,
+    "markers": {
+      "sabre": 29,
+      "charge": 40,
+      "turn-charge": 30,
+      "signal": 35,
+      "volley": 55,
+      "leap": 47,
+      "guard": 24
+    },
+    "attackClips": {
+      "sabre": {
+        "startup": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-sabre-0"
+          },
+          {
+            "tick": 6,
+            "frame": "yu-jin-sabre-1"
+          },
+          {
+            "tick": 13,
+            "frame": "yu-jin-sabre-2"
+          },
+          {
+            "tick": 20,
+            "frame": "yu-jin-sabre-3"
+          },
+          {
+            "tick": 25,
+            "frame": "yu-jin-sabre-4"
+          }
+        ],
+        "active": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-sabre-5"
+          },
+          {
+            "tick": 3,
+            "frame": "yu-jin-sabre-6"
+          },
+          {
+            "tick": 6,
+            "frame": "yu-jin-sabre-7"
+          },
+          {
+            "tick": 10,
+            "frame": "yu-jin-sabre-8"
+          },
+          {
+            "tick": 14,
+            "frame": "yu-jin-sabre-9"
+          },
+          {
+            "tick": 15,
+            "frame": "yu-jin-sabre-10"
+          },
+          {
+            "tick": 19,
+            "frame": "yu-jin-sabre-11"
+          }
+        ],
+        "recover": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-sabre-12"
+          },
+          {
+            "tick": 9,
+            "frame": "yu-jin-sabre-13"
+          },
+          {
+            "tick": 17,
+            "frame": "yu-jin-sabre-14"
+          },
+          {
+            "tick": 26,
+            "frame": "yu-jin-sabre-15"
+          }
+        ],
+        "contacts": [
+          {
+            "tick": 0,
+            "height": 98
+          },
+          {
+            "tick": 15,
+            "height": 228
+          }
+        ]
+      },
+      "charge": {
+        "startup": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-charge-0"
+          },
+          {
+            "tick": 7,
+            "frame": "yu-jin-charge-1"
+          },
+          {
+            "tick": 15,
+            "frame": "yu-jin-charge-2"
+          },
+          {
+            "tick": 22,
+            "frame": "yu-jin-charge-3"
+          },
+          {
+            "tick": 29,
+            "frame": "yu-jin-charge-4"
+          }
+        ],
+        "active": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-charge-5"
+          },
+          {
+            "tick": 2,
+            "frame": "yu-jin-charge-6"
+          },
+          {
+            "tick": 4,
+            "frame": "yu-jin-charge-7"
+          },
+          {
+            "tick": 6,
+            "frame": "yu-jin-charge-8"
+          },
+          {
+            "tick": 8,
+            "frame": "yu-jin-charge-9"
+          },
+          {
+            "tick": 10,
+            "frame": "yu-jin-charge-10"
+          }
+        ],
+        "recover": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-charge-11"
+          },
+          {
+            "tick": 9,
+            "frame": "yu-jin-charge-12"
+          },
+          {
+            "tick": 19,
+            "frame": "yu-jin-charge-13"
+          },
+          {
+            "tick": 31,
+            "frame": "yu-jin-charge-14"
+          },
+          {
+            "tick": 38,
+            "frame": "yu-jin-charge-15"
+          }
+        ],
+        "contactHeight": 117,
+        "activeLoopTicks": 12
+      },
+      "signal": {
+        "startup": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-signal-0"
+          },
+          {
+            "tick": 4,
+            "frame": "yu-jin-signal-1"
+          },
+          {
+            "tick": 10,
+            "frame": "yu-jin-signal-2"
+          },
+          {
+            "tick": 17,
+            "frame": "yu-jin-signal-3"
+          },
+          {
+            "tick": 26,
+            "frame": "yu-jin-signal-4"
+          },
+          {
+            "tick": 31,
+            "frame": "yu-jin-signal-5"
+          }
+        ],
+        "active": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-signal-6"
+          }
+        ],
+        "recover": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-signal-7"
+          },
+          {
+            "tick": 6,
+            "frame": "yu-jin-signal-8"
+          },
+          {
+            "tick": 13,
+            "frame": "yu-jin-signal-9"
+          },
+          {
+            "tick": 21,
+            "frame": "yu-jin-signal-10"
+          },
+          {
+            "tick": 29,
+            "frame": "yu-jin-signal-11"
+          }
+        ]
+      },
+      "volley": {
+        "startup": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-volley-0"
+          },
+          {
+            "tick": 7,
+            "frame": "yu-jin-volley-1"
+          },
+          {
+            "tick": 15,
+            "frame": "yu-jin-volley-2"
+          },
+          {
+            "tick": 24,
+            "frame": "yu-jin-volley-3"
+          },
+          {
+            "tick": 36,
+            "frame": "yu-jin-volley-4"
+          },
+          {
+            "tick": 46,
+            "frame": "yu-jin-volley-5"
+          },
+          {
+            "tick": 52,
+            "frame": "yu-jin-volley-6"
+          }
+        ],
+        "active": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-volley-7"
+          }
+        ],
+        "recover": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-volley-8"
+          },
+          {
+            "tick": 7,
+            "frame": "yu-jin-volley-9"
+          },
+          {
+            "tick": 16,
+            "frame": "yu-jin-volley-10"
+          },
+          {
+            "tick": 28,
+            "frame": "yu-jin-volley-11"
+          },
+          {
+            "tick": 37,
+            "frame": "yu-jin-volley-12"
+          }
+        ]
+      },
+      "leap": {
+        "startup": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-leap-0"
+          },
+          {
+            "tick": 6,
+            "frame": "yu-jin-leap-1"
+          },
+          {
+            "tick": 13,
+            "frame": "yu-jin-leap-2"
+          },
+          {
+            "tick": 19,
+            "frame": "yu-jin-leap-3"
+          },
+          {
+            "tick": 22,
+            "frame": "yu-jin-leap-4"
+          },
+          {
+            "tick": 27,
+            "frame": "yu-jin-leap-5"
+          },
+          {
+            "tick": 34,
+            "frame": "yu-jin-leap-6"
+          },
+          {
+            "tick": 40,
+            "frame": "yu-jin-leap-7"
+          },
+          {
+            "tick": 44,
+            "frame": "yu-jin-leap-8"
+          }
+        ],
+        "active": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-leap-9"
+          },
+          {
+            "tick": 4,
+            "frame": "yu-jin-leap-10"
+          }
+        ],
+        "recover": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-leap-11"
+          },
+          {
+            "tick": 9,
+            "frame": "yu-jin-leap-12"
+          },
+          {
+            "tick": 19,
+            "frame": "yu-jin-leap-13"
+          },
+          {
+            "tick": 31,
+            "frame": "yu-jin-leap-14"
+          },
+          {
+            "tick": 41,
+            "frame": "yu-jin-leap-15"
+          }
+        ],
+        "contactHeight": 112
+      },
+      "guard": {
+        "startup": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-guard-0"
+          },
+          {
+            "tick": 4,
+            "frame": "yu-jin-guard-1"
+          },
+          {
+            "tick": 9,
+            "frame": "yu-jin-guard-2"
+          },
+          {
+            "tick": 16,
+            "frame": "yu-jin-guard-3"
+          },
+          {
+            "tick": 21,
+            "frame": "yu-jin-guard-4"
+          }
+        ],
+        "active": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-guard-5"
+          },
+          {
+            "tick": 4,
+            "frame": "yu-jin-guard-6"
+          }
+        ],
+        "recover": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-guard-7"
+          },
+          {
+            "tick": 9,
+            "frame": "yu-jin-guard-8"
+          },
+          {
+            "tick": 18,
+            "frame": "yu-jin-guard-9"
+          },
+          {
+            "tick": 27,
+            "frame": "yu-jin-guard-10"
+          },
+          {
+            "tick": 35,
+            "frame": "yu-jin-guard-11"
+          }
+        ],
+        "contactHeight": 126
+      },
+      "turn-charge": {
+        "startup": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-turn"
+          },
+          {
+            "tick": 7,
+            "frame": "yu-jin-charge-1"
+          },
+          {
+            "tick": 15,
+            "frame": "yu-jin-charge-2"
+          },
+          {
+            "tick": 22,
+            "frame": "yu-jin-charge-3"
+          },
+          {
+            "tick": 29,
+            "frame": "yu-jin-charge-4"
+          }
+        ],
+        "active": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-charge-5"
+          },
+          {
+            "tick": 2,
+            "frame": "yu-jin-charge-6"
+          },
+          {
+            "tick": 4,
+            "frame": "yu-jin-charge-7"
+          },
+          {
+            "tick": 6,
+            "frame": "yu-jin-charge-8"
+          },
+          {
+            "tick": 8,
+            "frame": "yu-jin-charge-9"
+          },
+          {
+            "tick": 10,
+            "frame": "yu-jin-charge-10"
+          }
+        ],
+        "recover": [
+          {
+            "tick": 0,
+            "frame": "yu-jin-charge-11"
+          },
+          {
+            "tick": 9,
+            "frame": "yu-jin-charge-12"
+          },
+          {
+            "tick": 19,
+            "frame": "yu-jin-charge-13"
+          },
+          {
+            "tick": 31,
+            "frame": "yu-jin-charge-14"
+          },
+          {
+            "tick": 38,
+            "frame": "yu-jin-charge-15"
+          }
+        ],
+        "contactHeight": 117,
+        "activeLoopTicks": 12
+      }
+    },
+    "reactionClips": {
+      "hit": [
+        {
+          "tick": 0,
+          "frame": "yu-jin-recoil"
+        },
+        {
+          "tick": 3,
+          "frame": "yu-jin-brace"
+        },
+        {
+          "tick": 6,
+          "frame": "yu-jin-recover"
+        }
+      ],
+      "down": [
+        {
+          "tick": 0,
+          "frame": "yu-jin-buckle"
+        },
+        {
+          "tick": 5,
+          "frame": "yu-jin-fall-back"
+        },
+        {
+          "tick": 12,
+          "frame": "yu-jin-grounded"
+        }
+      ],
+      "wake": [
+        {
+          "tick": 0,
+          "frame": "yu-jin-grounded"
+        },
+        {
+          "tick": 3,
+          "frame": "yu-jin-fall-back"
+        },
+        {
+          "tick": 6,
+          "frame": "yu-jin-kneel"
+        },
+        {
+          "tick": 10,
+          "frame": "yu-jin-buckle"
+        },
+        {
+          "tick": 13,
+          "frame": "yu-jin-recover"
+        }
+      ],
+      "dead": [
+        {
+          "tick": 0,
+          "frame": "yu-jin-reel"
+        },
+        {
+          "tick": 6,
+          "frame": "yu-jin-stagger"
+        },
+        {
+          "tick": 14,
+          "frame": "yu-jin-kneel"
+        },
+        {
+          "tick": 24,
+          "frame": "yu-jin-collapse"
+        },
+        {
+          "tick": 32,
+          "frame": "yu-jin-fallen"
+        },
+        {
+          "tick": 40,
+          "frame": "yu-jin-settled"
+        }
+      ]
+    },
+    "source": {
+      "sabre": {
+        "provider": "Local textured rig",
+        "model": "Articulated Yu Jin reference",
+        "original": "art/references/yu-jin-master.png",
+        "sha256": "9189493b10533d2a0b46a7482a008e9ca3db2c4f4875f6a9837586c0cea3f877",
+        "reference": "art/references/yu-jin-motion-input.jpg"
+      },
+      "charge": {
+        "provider": "Local textured rig",
+        "model": "Articulated Yu Jin reference",
+        "original": "art/references/yu-jin-master.png",
+        "sha256": "9189493b10533d2a0b46a7482a008e9ca3db2c4f4875f6a9837586c0cea3f877",
+        "reference": "art/references/yu-jin-motion-input.jpg"
+      },
+      "signal": {
+        "provider": "Local textured rig",
+        "model": "Articulated Yu Jin reference",
+        "original": "art/references/yu-jin-master.png",
+        "sha256": "9189493b10533d2a0b46a7482a008e9ca3db2c4f4875f6a9837586c0cea3f877",
+        "reference": "art/references/yu-jin-motion-input.jpg"
+      },
+      "volley": {
+        "provider": "Local textured rig",
+        "model": "Articulated Yu Jin reference",
+        "original": "art/references/yu-jin-master.png",
+        "sha256": "9189493b10533d2a0b46a7482a008e9ca3db2c4f4875f6a9837586c0cea3f877",
+        "reference": "art/references/yu-jin-motion-input.jpg"
+      },
+      "leap": {
+        "provider": "Local textured rig",
+        "model": "Articulated Yu Jin reference",
+        "original": "art/references/yu-jin-master.png",
+        "sha256": "9189493b10533d2a0b46a7482a008e9ca3db2c4f4875f6a9837586c0cea3f877",
+        "reference": "art/references/yu-jin-motion-input.jpg"
+      },
+      "guard": {
+        "provider": "Local textured rig",
+        "model": "Articulated Yu Jin reference",
+        "original": "art/references/yu-jin-master.png",
+        "sha256": "9189493b10533d2a0b46a7482a008e9ca3db2c4f4875f6a9837586c0cea3f877",
+        "reference": "art/references/yu-jin-motion-input.jpg"
+      },
+      "turn-charge": {
+        "provider": "Local textured rig",
+        "model": "Articulated Yu Jin reference",
+        "original": "art/references/yu-jin-master.png",
+        "sha256": "9189493b10533d2a0b46a7482a008e9ca3db2c4f4875f6a9837586c0cea3f877",
+        "reference": "art/references/yu-jin-motion-input.jpg"
+      },
+      "hit": {
+        "provider": "Local textured rig",
+        "model": "Articulated Yu Jin reference",
+        "original": "art/references/yu-jin-master.png",
+        "sha256": "9189493b10533d2a0b46a7482a008e9ca3db2c4f4875f6a9837586c0cea3f877",
+        "reference": "art/references/yu-jin-motion-input.jpg"
+      },
+      "down": {
+        "provider": "Local textured rig",
+        "model": "Articulated Yu Jin reference",
+        "original": "art/references/yu-jin-master.png",
+        "sha256": "9189493b10533d2a0b46a7482a008e9ca3db2c4f4875f6a9837586c0cea3f877",
+        "reference": "art/references/yu-jin-motion-input.jpg"
+      },
+      "wake": {
+        "provider": "Local textured rig",
+        "model": "Articulated Yu Jin reference",
+        "original": "art/references/yu-jin-master.png",
+        "sha256": "9189493b10533d2a0b46a7482a008e9ca3db2c4f4875f6a9837586c0cea3f877",
+        "reference": "art/references/yu-jin-motion-input.jpg"
+      },
+      "dead": {
+        "provider": "Local textured rig",
+        "model": "Articulated Yu Jin reference",
+        "original": "art/references/yu-jin-master.png",
+        "sha256": "9189493b10533d2a0b46a7482a008e9ca3db2c4f4875f6a9837586c0cea3f877",
+        "reference": "art/references/yu-jin-motion-input.jpg"
+      }
+    }
+  }
+}

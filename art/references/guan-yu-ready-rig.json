@@ -1,0 +1,90 @@
+{
+  "source": {
+    "guan-yu-master.png": "0b7f2089e1cec24fd22bceb4bd41e004dbca310a074d348f4c51fd315bc198ba",
+    "guan-yu-grapples.png": "fd5f2c513071cb65fe28078552139774013ce65b918e23d8a9ea3ba7217b8f1f"
+  },
+  "idle": {
+    "pivot": [229, 222],
+    "shaft": [[94, 274], [337, 187]],
+    "grip": [[153, 251], [301, 198]],
+    "neck": [202, 151],
+    "duration_ms": 125,
+    "count": 8
+  },
+  "arm": {
+    "hold": {
+      "shoulder": 246,
+      "hand": [345, 178]
+    },
+    "release": {
+      "shoulder": 249,
+      "hand": [367, 168]
+    }
+  },
+  "weapon": {
+    "pivot": [150, 212],
+    "outline": [[111, 16], [157, 17], [173, 38], [175, 86], [170, 124], [172, 155], [168, 176], [158, 196], [156, 222], [154, 395], [138, 397], [137, 379], [138, 226], [138, 200], [139, 178], [133, 141], [129, 110], [135, 77], [129, 51]],
+    "blade_bottom": 173,
+    "shaft_sample": [146, 148, 156, 164],
+    "butt_cap": [145, 360, 159, 393],
+    "preserve_hand": [[139, 203], [154, 199], [162, 204], [161, 217], [153, 225], [140, 223], [134, 213]],
+    "repair_band": [177, 393, 13]
+  },
+  "poses": {
+    "grapple-catch": {
+      "from": "hold",
+      "hand": [4, 13]
+    },
+    "grapple-brace": {
+      "from": "hold",
+      "hand": [-8, 3]
+    },
+    "grapple-pummel": {
+      "from": "hold",
+      "hand": [-23, 12]
+    },
+    "grapple-pummel-retract": {
+      "from": "hold",
+      "hand": [-13, 5]
+    },
+    "throw-follow": {
+      "from": "release",
+      "hand": [7, 1]
+    },
+    "throw-retract": {
+      "from": "release",
+      "hand": [-32, 19],
+      "weapon_turn": -25
+    },
+    "throw-gather": {
+      "from": "release",
+      "hand": [-66, 34],
+      "weapon_turn": -51,
+      "weapon_drop": 24
+    },
+    "grapple-ready": {
+      "from": "ready",
+      "breath": [5, 8]
+    }
+  },
+  "clips": {
+    "hold": {
+      "frames": [[0, "grapple-catch"], [3, "grapple-brace"], [7, "grapple-hold"]]
+    },
+    "pummel": {
+      "frames": [[0, "grapple-pummel"], [4, "grapple-pummel-retract"], [8, "grapple-hold"]]
+    },
+    "throw": {
+      "frames": [[0, "throw-release"], [2, "throw-follow"], [5, "throw-retract"], [9, "throw-gather"], [13, "grapple-ready"]],
+      "duration": 17
+    },
+    "release": {
+      "frames": [[0, "throw-retract"], [4, "throw-gather"], [8, "grapple-ready"]],
+      "duration": 12
+    },
+    "finishPummel": {
+      "frames": [[0, "grapple-pummel"], [4, "grapple-pummel-retract"], [7, "throw-retract"], [11, "throw-gather"], [15, "grapple-ready"]],
+      "duration": 19
+    }
+  }
+}

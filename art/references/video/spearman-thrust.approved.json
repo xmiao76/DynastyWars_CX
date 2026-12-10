@@ -1,0 +1,33 @@
+{
+  "action": "thrust",
+  "video": "spearman-thrust-muse-01.mp4",
+  "scale": 0.46,
+  "reference_height": 253,
+  "contact_y": 474,
+  "source": {
+    "provider": "Muse",
+    "model": "Muse video via Muse-Chat MCP",
+    "revision": null,
+    "original": "art/references/video/spearman-thrust-muse-01.mp4",
+    "sha256": "ce59332c0dd2facd26bc5f5ccaff0d3247fea6bcb4e34a45f4a5d8ad25eb7f2a",
+    "reference": "art/references/spearman-motion-input.jpg",
+    "sampleFps": 24
+  },
+  "frames": [
+    {"sample": 0, "ground": [488, 765], "phase": "startup", "tick": 0},
+    {"sample": 179, "ground": [478, 765], "phase": "startup", "tick": 6},
+    {"sample": 175, "ground": [466, 766], "phase": "startup", "tick": 12},
+    {"sample": 172, "ground": [459, 766], "phase": "startup", "tick": 18},
+    {"sample": 168, "ground": [455, 766], "phase": "startup", "tick": 23},
+    {"sample": 160, "ground": [451, 766], "phase": "startup", "tick": 27},
+    {"sample": 82, "ground": [447, 766], "phase": "startup", "tick": 30},
+    {"sample": 121, "ground": [436, 766], "phase": "active", "tick": 0},
+    {"sample": 122, "ground": [438, 766], "phase": "active", "tick": 4},
+    {"sample": 153, "ground": [433, 766], "phase": "recover", "tick": 0},
+    {"sample": 157, "ground": [438, 766], "phase": "recover", "tick": 5},
+    {"sample": 168, "ground": [451, 766], "phase": "recover", "tick": 10},
+    {"sample": 173, "ground": [462, 766], "phase": "recover", "tick": 16},
+    {"sample": 179, "ground": [479, 765], "phase": "recover", "tick": 22},
+    {"sample": 189, "ground": [488, 765], "phase": "recover", "tick": 28}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "action": "jump",
+  "video": "guan-yu-jump-muse-01.mp4",
+  "scale": 0.54,
+  "source": {
+    "provider": "Muse",
+    "model": "Muse video via Muse-Chat MCP",
+    "revision": null,
+    "original": "art/references/video/guan-yu-jump-muse-01.mp4",
+    "sha256": "338f9bf2c981cce25b47678611d83c4996de3e4a4a83f299f50cc22a1563d461",
+    "reference": "art/references/guan-yu-motion-wide-input.jpg",
+    "sampleFps": 24
+  },
+  "frames": [
+    {"sample": 34, "ground": [415, 766], "duration_ms": 50},
+    {"sample": 36, "ground": [424, 736], "duration_ms": 50},
+    {"sample": 38, "ground": [423, 700], "duration_ms": 50},
+    {"sample": 43, "ground": [438, 622], "duration_ms": 67},
+    {"sample": 47, "ground": [435, 578], "duration_ms": 83},
+    {"sample": 70, "ground": [425, 564], "duration_ms": 83},
+    {"sample": 73, "ground": [419, 580], "duration_ms": 67},
+    {"sample": 75, "ground": [410, 598], "duration_ms": 67},
+    {"sample": 78, "ground": [437, 732], "duration_ms": 66}
+  ]
+}

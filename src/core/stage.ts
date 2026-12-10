@@ -1,650 +1,116 @@
-/**
- * Stage definitions: geometry, walkable band, wave spawn tables, props, and
- * the arena boss. Stage names are bilingual; the bosses are the historical
- * Wei generals in arcade order.
- */
-export interface SpawnDef {
-  kind: string
-  /** Base along-stage position; a small seeded jitter is applied at spawn. */
-  x: number
+import type { Role } from './combat';
+
+type Regular = Exclude<Role, 'hero' | 'boss'>;
+type Entry = readonly [role: Regular, x: number, y: number, delay?: number];
+
+export type PropKind = 'crate' | 'barrel' | 'bun' | 'chicken';
+type Placement = readonly [kind: PropKind, x: number, y: number];
+
+export interface Deck {
+  name: string;
+  chinese: string;
+  tip: string;
+  back: number;
+  front: number;
+  waves: Entry[][];
+  props: Placement[];
+  fire?: readonly (readonly [x: number, y: number])[];
+  mast?: readonly [x: number, y: number];
 }
 
-export interface WaveDef {
-  spawns: SpawnDef[]
+export const DECKS: Deck[] = [
+  {
+    name: 'Prow', chinese: '船首', tip: 'Close the distance. Press J to strike.',
+    back: 421, front: 643,
+    waves: [
+      [['sword', 720, 543]],
+      [['sword', 1030, 506], ['sword', 1090, 520, 36]],
+      [['sword', 991, 540], ['sword', 1090, 548, 14], ['sword', 1112, 575, 37]],
+    ],
+    props: [['crate', 512, 601], ['bun', 680, 604]],
+  },
+  {
+    name: 'Gangplank', chinese: '连舟桥', tip: 'Step out of a spearman’s lane before the thrust.',
+    back: 452, front: 611,
+    waves: [
+      [['spear', 1030, 534], ['sword', 1123, 498, 82]],
+      [['sword', 410, 544], ['spear', 293, 539, 14], ['spear', 202, 550, 31]],
+      [['sword', 1100, 607], ['spear', 1080, 536, 45]],
+    ],
+    props: [],
+  },
+  {
+    name: 'Archer Deck', chinese: '弓阵甲板', tip: 'Break the oil barrel when enemies gather around it.',
+    back: 419, front: 644,
+    waves: [
+      [['archer', 1156, 490], ['sword', 1030, 530, 42], ['sword', 1090, 554, 56]],
+      [['spear', 1027, 574], ['sword', 990, 556, 14], ['sword', 1086, 557, 24]],
+      [['archer', 180, 477], ['spear', 251, 512, 40]],
+    ],
+    props: [['barrel', 805, 545], ['crate', 785, 620]],
+  },
+  {
+    name: 'Burning Deck', chinese: '火船', tip: 'Watch the spreading shadow. Keep clear of the falling mast.',
+    back: 418, front: 646,
+    waves: [
+      [['sword', 1040, 555], ['spear', 1126, 558, 56]],
+      [['brute', 1125, 584], ['sword', 988, 475, 51], ['archer', 1180, 485, 89]],
+      [['sword', 196, 472], ['spear', 1030, 572, 35], ['archer', 1150, 569, 76]],
+    ],
+    props: [['chicken', 778, 619]],
+    fire: [[364, 443], [935, 626]],
+    mast: [727, 535],
+  },
+  {
+    name: 'Flagship Foredeck', chinese: '旗舰前甲板', tip: 'Punish the brute after its swing. A large heal lies ahead.',
+    back: 408, front: 647,
+    waves: [
+      [['sword', 864, 565], ['brute', 1043, 569, 70], ['archer', 1157, 470, 91]],
+      [['spear', 165, 499], ['sword', 1081, 571, 40], ['archer', 1191, 602, 71]],
+      [['brute', 1071, 543], ['spear', 199, 480, 52]],
+    ],
+    props: [['chicken', 1142, 553]],
+  },
+  {
+    name: 'Command Deck', chinese: '指挥甲板', tip: 'Yu Jin commits to a lane. Sidestep and punish the recovery.',
+    back: 410, front: 648,
+    waves: [],
+    props: [],
+  },
+];
+
+export function seeded(seed: number) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let mixed = Math.imul(state ^ state >>> 15, state | 1);
+    mixed ^= mixed + Math.imul(mixed ^ mixed >>> 7, mixed | 61);
+    return ((mixed ^ mixed >>> 14) >>> 0) / 0x100000000;
+  };
 }
 
-export interface StageDef {
-  id: string
-  nameEn: string
-  nameZh: string
-  /** Total along-stage extent in px. */
-  length: number
-  /** Walkable depth band (screen-y range entities' feet stay within). */
-  walkBandTop: number
-  walkBandBottom: number
-  waves: WaveDef[]
-  /** Breakable props (crates/barrels) placed along the stage. */
-  props: SpawnDef[]
-  /** Boss spawned at the arena trigger past the final wave. */
-  bossKind: string
-  /** Ground palette: backdrop wall and floor colors. */
-  wallColor: number
-  floorColor: number
-  /** Painted-background palette (bright, readable): sky top, sky bottom,
-   * hill, ground. */
-  bgSkyTop: number
-  bgSkyBottom: number
-  bgHill: number
-  bgGround: number
-}
+const VARIANTS = [
+  [{ flipFrom: 1, lanes: [24, -33, 21], propShift: -20 }, { flipFrom: 2, lanes: [-22, 35, -41], propShift: 28 }],
+  [{ flipFrom: 1, lanes: [-39, 20, 43], propShift: -121 }, { flipFrom: 2, lanes: [41, -32, 16], propShift: 116 }],
+  [{ flipFrom: 2, lanes: [27, -29, 28], propShift: -102 }, { flipFrom: 1, lanes: [-24, 26, -29], propShift: 26 }],
+  [{ flipFrom: 1, lanes: [50, -40, 40], propShift: -126 }, { flipFrom: 2, lanes: [-49, 53, -41], propShift: -52 }],
+];
 
-export const STAGE_1: StageDef = {
-  id: 'stage1',
-  nameEn: 'Bowang Slope',
-  nameZh: '博望坡',
-  length: 768,
-  walkBandTop: 181,
-  walkBandBottom: 236,
-  waves: [
-    {
-      spawns: [
-        { kind: 'soldier', x: 440 },
-        { kind: 'soldier', x: 490 },
-        { kind: 'soldier', x: 540 },
-        { kind: 'soldier', x: 590 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 430 },
-        { kind: 'soldier', x: 480 },
-        { kind: 'soldier', x: 530 },
-        { kind: 'spearman', x: 560 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 440 },
-        { kind: 'soldier', x: 490 },
-        { kind: 'spearman', x: 540 },
-        { kind: 'archer', x: 590 },
-      ],
-    },
-  ],
-  props: [
-    { kind: 'crate', x: 300 },
-    { kind: 'crate', x: 620 },
-  ],
-  bossKind: 'lidian',
-  wallColor: 0x241612,
-  bgSkyTop: 0x3a6fd8,
-  bgSkyBottom: 0x8a9ab0,
-  bgHill: 0x5a7a4a,
-  bgGround: 0x7a9a5a,
-  floorColor: 0x4a3520,
-}
-
-export const STAGE_2: StageDef = {
-  id: 'stage2',
-  nameEn: 'Xinye Fields',
-  nameZh: '新野',
-  length: 900,
-  walkBandTop: 181,
-  walkBandBottom: 236,
-  waves: [
-    {
-      spawns: [
-        { kind: 'soldier', x: 460 },
-        { kind: 'soldier', x: 510 },
-        { kind: 'soldier', x: 560 },
-        { kind: 'soldier', x: 610 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'soldier', x: 550 },
-        { kind: 'spearman', x: 590 },
-        { kind: 'archer', x: 620 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 440 },
-        { kind: 'soldier', x: 490 },
-        { kind: 'spearman', x: 530 },
-        { kind: 'spearman', x: 570 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'spearman', x: 550 },
-        { kind: 'soldier', x: 590 },
-        { kind: 'archer', x: 620 },
-      ],
-    },
-  ],
-  props: [
-    { kind: 'crate', x: 350 },
-    { kind: 'crate', x: 700 },
-    { kind: 'horse', x: 200 },
-  ],
-  bossKind: 'xiahoudun',
-  wallColor: 0x12241a,
-  bgSkyTop: 0x3a7a4a,
-  bgSkyBottom: 0x1d4a2a,
-  bgHill: 0x2f5b39,
-  bgGround: 0x4a7a3a,
-  floorColor: 0x2f4a2a,
-}
-
-export const STAGE_3: StageDef = {
-  id: 'stage3',
-  nameEn: 'White River Bank',
-  nameZh: '白河',
-  length: 900,
-  walkBandTop: 181,
-  walkBandBottom: 236,
-  waves: [
-    {
-      spawns: [
-        { kind: 'soldier', x: 460 },
-        { kind: 'soldier', x: 510 },
-        { kind: 'soldier', x: 560 },
-        { kind: 'soldier', x: 610 },
-        { kind: 'archer', x: 640 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'spearman', x: 550 },
-        { kind: 'spearman', x: 600 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 440 },
-        { kind: 'soldier', x: 490 },
-        { kind: 'soldier', x: 540 },
-        { kind: 'spearman', x: 580 },
-        { kind: 'archer', x: 620 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'spearman', x: 550 },
-        { kind: 'spearman', x: 600 },
-        { kind: 'archer', x: 640 },
-      ],
-    },
-  ],
-  props: [
-    { kind: 'crate', x: 320 },
-    { kind: 'crate', x: 640 },
-    { kind: 'crate', x: 800 },
-  ],
-  bossKind: 'xuchu',
-  wallColor: 0x12202a,
-  bgSkyTop: 0x3a5a7a,
-  bgSkyBottom: 0x1d2f4a,
-  bgHill: 0x2f4560,
-  bgGround: 0x4a6a7a,
-  floorColor: 0x2a4a5a,
-}
-
-export const STAGE_4: StageDef = {
-  id: 'stage4',
-  nameEn: 'Changban Bridge',
-  nameZh: '長坂橋',
-  length: 950,
-  walkBandTop: 181,
-  walkBandBottom: 236,
-  waves: [
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'soldier', x: 550 },
-        { kind: 'soldier', x: 600 },
-        { kind: 'spearman', x: 640 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'archer', x: 580 },
-        { kind: 'archer', x: 630 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'spearman', x: 460 },
-        { kind: 'spearman', x: 520 },
-        { kind: 'spearman', x: 580 },
-        { kind: 'soldier', x: 620 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'spearman', x: 550 },
-        { kind: 'spearman', x: 600 },
-        { kind: 'archer', x: 640 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 460 },
-        { kind: 'soldier', x: 510 },
-        { kind: 'soldier', x: 560 },
-        { kind: 'spearman', x: 610 },
-        { kind: 'archer', x: 650 },
-      ],
-    },
-  ],
-  props: [
-    { kind: 'crate', x: 330 },
-    { kind: 'crate', x: 700 },
-  ],
-  bossKind: 'caoren',
-  wallColor: 0x241a12,
-  bgSkyTop: 0x8a6030,
-  bgSkyBottom: 0x4a3318,
-  bgHill: 0x6b451f,
-  bgGround: 0x6b5a2e,
-  floorColor: 0x5a4a2a,
-}
-
-export const STAGE_5: StageDef = {
-  id: 'stage5',
-  nameEn: 'Red Cliff Outskirts',
-  nameZh: '赤壁·前哨',
-  length: 1000,
-  walkBandTop: 181,
-  walkBandBottom: 236,
-  waves: [
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'soldier', x: 550 },
-        { kind: 'soldier', x: 600 },
-        { kind: 'spearman', x: 630 },
-        { kind: 'archer', x: 660 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'soldier', x: 550 },
-        { kind: 'spearman', x: 590 },
-        { kind: 'spearman', x: 630 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'spearman', x: 560 },
-        { kind: 'archer', x: 610 },
-        { kind: 'archer', x: 650 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'spearman', x: 460 },
-        { kind: 'spearman', x: 520 },
-        { kind: 'spearman', x: 580 },
-        { kind: 'soldier', x: 620 },
-        { kind: 'soldier', x: 660 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'spearman', x: 550 },
-        { kind: 'spearman', x: 600 },
-        { kind: 'archer', x: 630 },
-        { kind: 'archer', x: 670 },
-      ],
-    },
-  ],
-  props: [
-    { kind: 'crate', x: 340 },
-    { kind: 'crate', x: 680 },
-    { kind: 'crate', x: 900 },
-  ],
-  bossKind: 'zhangliao',
-  wallColor: 0x2a1212,
-  bgSkyTop: 0x9a3a2a,
-  bgSkyBottom: 0x5a1a18,
-  bgHill: 0x7a2a1a,
-  bgGround: 0x8a4a2a,
-  floorColor: 0x4a2a2a,
-}
-
-export const STAGE_6: StageDef = {
-  id: 'stage6',
-  nameEn: 'River Ambush',
-  nameZh: '江上急襲',
-  length: 1000,
-  walkBandTop: 181,
-  walkBandBottom: 236,
-  waves: [
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'soldier', x: 550 },
-        { kind: 'soldier', x: 600 },
-        { kind: 'archer', x: 640 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'spearman', x: 450 },
-        { kind: 'spearman', x: 510 },
-        { kind: 'soldier', x: 570 },
-        { kind: 'soldier', x: 620 },
-        { kind: 'archer', x: 660 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 440 },
-        { kind: 'soldier', x: 490 },
-        { kind: 'soldier', x: 540 },
-        { kind: 'spearman', x: 580 },
-        { kind: 'archer', x: 620 },
-        { kind: 'archer', x: 660 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'spearman', x: 450 },
-        { kind: 'spearman', x: 500 },
-        { kind: 'spearman', x: 550 },
-        { kind: 'soldier', x: 600 },
-        { kind: 'soldier', x: 650 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'soldier', x: 550 },
-        { kind: 'spearman', x: 590 },
-        { kind: 'spearman', x: 630 },
-        { kind: 'archer', x: 670 },
-      ],
-    },
-  ],
-  props: [
-    { kind: 'crate', x: 320 },
-    { kind: 'crate', x: 660 },
-    { kind: 'crate', x: 880 },
-    { kind: 'horse', x: 220 },
-  ],
-  bossKind: 'xuhuang',
-  wallColor: 0x0a1a2a,
-  bgSkyTop: 0x2a4a7a,
-  bgSkyBottom: 0x142a4a,
-  bgHill: 0x203a5a,
-  bgGround: 0x3a5a6a,
-  floorColor: 0x1a3a5a,
-}
-
-export const STAGE_7: StageDef = {
-  id: 'stage7',
-  nameEn: 'Red Cliff Inferno',
-  nameZh: '赤壁大火',
-  length: 1050,
-  walkBandTop: 181,
-  walkBandBottom: 236,
-  waves: [
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'soldier', x: 550 },
-        { kind: 'soldier', x: 600 },
-        { kind: 'spearman', x: 640 },
-        { kind: 'archer', x: 670 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'archer', x: 480 },
-        { kind: 'archer', x: 560 },
-        { kind: 'soldier', x: 520 },
-        { kind: 'soldier', x: 620 },
-        { kind: 'spearman', x: 660 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'spearman', x: 450 },
-        { kind: 'spearman', x: 500 },
-        { kind: 'spearman', x: 550 },
-        { kind: 'spearman', x: 600 },
-        { kind: 'soldier', x: 650 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 440 },
-        { kind: 'soldier', x: 490 },
-        { kind: 'soldier', x: 540 },
-        { kind: 'soldier', x: 590 },
-        { kind: 'spearman', x: 630 },
-        { kind: 'archer', x: 670 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'spearman', x: 460 },
-        { kind: 'spearman', x: 520 },
-        { kind: 'soldier', x: 580 },
-        { kind: 'soldier', x: 620 },
-        { kind: 'archer', x: 650 },
-        { kind: 'archer', x: 690 },
-      ],
-    },
-  ],
-  props: [
-    { kind: 'crate', x: 350 },
-    { kind: 'crate', x: 720 },
-  ],
-  bossKind: 'zhanghe',
-  wallColor: 0x2a1a0a,
-  bgSkyTop: 0xa06430,
-  bgSkyBottom: 0x5a3318,
-  bgHill: 0x7a4a1e,
-  bgGround: 0x8a5a2e,
-  floorColor: 0x5a2a1a,
-}
-
-export const STAGE_8: StageDef = {
-  id: 'stage8',
-  nameEn: "Cao Cao's Flagship",
-  nameZh: '曹操旗艦',
-  length: 1050,
-  walkBandTop: 181,
-  walkBandBottom: 236,
-  waves: [
-    {
-      spawns: [
-        { kind: 'spearman', x: 450 },
-        { kind: 'spearman', x: 500 },
-        { kind: 'soldier', x: 550 },
-        { kind: 'soldier', x: 600 },
-        { kind: 'archer', x: 650 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 440 },
-        { kind: 'soldier', x: 490 },
-        { kind: 'soldier', x: 540 },
-        { kind: 'spearman', x: 580 },
-        { kind: 'spearman', x: 620 },
-        { kind: 'archer', x: 660 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'archer', x: 500 },
-        { kind: 'archer', x: 560 },
-        { kind: 'archer', x: 620 },
-        { kind: 'spearman', x: 500 },
-        { kind: 'soldier', x: 660 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'soldier', x: 550 },
-        { kind: 'soldier', x: 600 },
-        { kind: 'spearman', x: 640 },
-        { kind: 'spearman', x: 680 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'spearman', x: 460 },
-        { kind: 'spearman', x: 510 },
-        { kind: 'spearman', x: 560 },
-        { kind: 'soldier', x: 610 },
-        { kind: 'soldier', x: 650 },
-        { kind: 'archer', x: 690 },
-      ],
-    },
-  ],
-  props: [
-    { kind: 'crate', x: 330 },
-    { kind: 'crate', x: 690 },
-    { kind: 'crate', x: 920 },
-  ],
-  bossKind: 'caocao',
-  wallColor: 0x1a1a2a,
-  bgSkyTop: 0x4a3a6a,
-  bgSkyBottom: 0x221f3a,
-  bgHill: 0x332a4a,
-  bgGround: 0x5a4a6a,
-  floorColor: 0x3a3a5a,
-}
-
-export const STAGE_9: StageDef = {
-  id: 'stage9',
-  nameEn: 'The Fallen God',
-  nameZh: '呂布降臨',
-  length: 1100,
-  walkBandTop: 181,
-  walkBandBottom: 236,
-  waves: [
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'soldier', x: 550 },
-        { kind: 'soldier', x: 600 },
-        { kind: 'spearman', x: 640 },
-        { kind: 'archer', x: 680 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'spearman', x: 450 },
-        { kind: 'spearman', x: 510 },
-        { kind: 'spearman', x: 570 },
-        { kind: 'soldier', x: 620 },
-        { kind: 'soldier', x: 660 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 440 },
-        { kind: 'soldier', x: 490 },
-        { kind: 'archer', x: 540 },
-        { kind: 'archer', x: 590 },
-        { kind: 'spearman', x: 630 },
-        { kind: 'spearman', x: 670 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'soldier', x: 450 },
-        { kind: 'soldier', x: 500 },
-        { kind: 'soldier', x: 550 },
-        { kind: 'spearman', x: 590 },
-        { kind: 'spearman', x: 630 },
-        { kind: 'archer', x: 670 },
-      ],
-    },
-    {
-      spawns: [
-        { kind: 'spearman', x: 450 },
-        { kind: 'spearman', x: 500 },
-        { kind: 'spearman', x: 550 },
-        { kind: 'soldier', x: 600 },
-        { kind: 'archer', x: 640 },
-        { kind: 'archer', x: 680 },
-      ],
-    },
-  ],
-  props: [
-    { kind: 'crate', x: 340 },
-    { kind: 'crate', x: 700 },
-    { kind: 'crate', x: 980 },
-  ],
-  bossKind: 'lubu',
-  wallColor: 0x0f0a1a,
-  bgSkyTop: 0x3a203a,
-  bgSkyBottom: 0x1a0f1a,
-  bgHill: 0x2b1c2b,
-  bgGround: 0x4a2a3a,
-  floorColor: 0x2a1a3a,
-}
-
-export const STAGES: Record<string, StageDef> = {
-  stage1: STAGE_1,
-  stage2: STAGE_2,
-  stage3: STAGE_3,
-  stage4: STAGE_4,
-  stage5: STAGE_5,
-  stage6: STAGE_6,
-  stage7: STAGE_7,
-  stage8: STAGE_8,
-  stage9: STAGE_9,
-}
-
-/** Stage progression order. */
-export const STAGE_ORDER = [
-  'stage1',
-  'stage2',
-  'stage3',
-  'stage4',
-  'stage5',
-  'stage6',
-  'stage7',
-  'stage8',
-  'stage9',
-] as const
-
-export function nextStageId(stageId: string): string | undefined {
-  const index = STAGE_ORDER.indexOf(stageId as (typeof STAGE_ORDER)[number])
-  if (index < 0) return undefined
-  return STAGE_ORDER[index + 1]
+export function route(seed?: number): Deck[] {
+  if (seed === undefined) return structuredClone(DECKS);
+  const roll = seeded(seed);
+  return DECKS.map((deck, index) => {
+    if (index === 0 || index === 5) return structuredClone(deck);
+    const variant = VARIANTS[index - 1][Math.floor(roll() * 2)];
+    return {
+      ...structuredClone(deck),
+      waves: deck.waves.map((wave, waveIndex) => wave.map(([role, x, y, delay]) => [
+        role,
+        waveIndex === variant.flipFrom ? 1280 - x : x,
+        Math.max(deck.back + 12, Math.min(deck.front - 12, y + variant.lanes[waveIndex])),
+        delay,
+      ])),
+      props: deck.props.map(([kind, x, y]) => [kind, x + variant.propShift, y]),
+    };
+  });
 }

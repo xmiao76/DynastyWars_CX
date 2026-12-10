@@ -1,0 +1,28 @@
+{
+  "action": "cleave",
+  "video": "guan-yu-cleave-muse-01.mp4",
+  "scale": 0.52,
+  "contact_y": 616,
+  "source": {
+    "provider": "Muse",
+    "model": "Muse video via Muse-Chat MCP",
+    "revision": null,
+    "original": "art/references/video/guan-yu-cleave-muse-01.mp4",
+    "sha256": "a235b265bb9bd574454635b7b59cee2a4c6a80387544e1c0501bda230ac24da8",
+    "reference": "art/references/guan-yu-motion-wide-input.jpg",
+    "sampleFps": 24
+  },
+  "frames": [
+    {"sample": 39, "ground": [412, 764], "phase": "startup", "tick": 0},
+    {"sample": 41, "ground": [414, 764], "phase": "startup", "tick": 2},
+    {"sample": 43, "ground": [419, 764], "phase": "startup", "tick": 4},
+    {"sample": 53, "ground": [432, 760], "phase": "startup", "tick": 7},
+    {"sample": 57, "ground": [476, 790], "phase": "active", "tick": 0},
+    {"sample": 84, "ground": [475, 790], "phase": "active", "tick": 3},
+    {"sample": 88, "ground": [452, 792], "phase": "active", "tick": 7},
+    {"sample": 92, "ground": [467, 792], "phase": "recover", "tick": 0},
+    {"sample": 194, "ground": [455, 762], "phase": "recover", "tick": 8},
+    {"sample": 200, "ground": [451, 774], "phase": "recover", "tick": 14},
+    {"sample": 208, "ground": [452, 774], "phase": "recover", "tick": 20}
+  ]
+}

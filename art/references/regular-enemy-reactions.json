@@ -1,0 +1,75 @@
+{
+  "rig": "Jointed lower legs and ground-aligned reactions on the approved ready frames",
+  "poses": {
+    "step-front": {"front": [-19, 0], "rear": [15, 9], "turn": 2},
+    "step-push": {"front": [-8, 0], "rear": [6, 15], "turn": 3},
+    "step-pass": {"front": [8, 0], "rear": [-14, 10], "turn": 1},
+    "step-rear": {"front": [16, 8], "rear": [-17, 0], "turn": -2},
+    "step-lift": {"front": [5, 15], "rear": [-7, 0], "turn": -3},
+    "step-plant": {"front": [-13, 8], "rear": [9, 0], "turn": -1},
+    "recoil": {"front": [8, 13], "rear": [10, 0], "turn": -14, "x": 4},
+    "brace": {"front": [-5, 0], "rear": [7, 0], "turn": -6},
+    "seized": {"front": [-10, 0], "rear": [13, 9], "turn": 10, "projection": 0.96},
+    "pummelled": {"front": [1, 12], "rear": [16, 1], "turn": 17, "projection": 0.9},
+    "released": {"front": [6, 11], "rear": [20, 2], "turn": -11},
+    "tumble": {"front": [17, 27], "rear": [-8, 20], "turn": -44, "air": true},
+    "tuck": {"front": [24, 39], "rear": [-19, 30], "turn": -73, "air": true},
+    "descent": {"front": [19, 27], "rear": [-24, 38], "turn": -88, "air": true, "projection": 0.92},
+    "impact": {"front": [14, 16], "rear": [-19, 21], "turn": -76, "x": 7, "projection": 0.73},
+    "down": {"front": [24, 28], "rear": [-20, 23], "turn": -89, "x": 11, "projection": 0.61},
+    "kneel": {"front": [-9, 0], "rear": [-11, 26], "turn": -25, "projection": 0.83},
+    "rise": {"front": [-5, 0], "rear": [13, 4], "turn": -10, "projection": 0.93},
+    "defeated": {"front": [24, 31], "rear": [-17, 27], "turn": -96, "x": 13, "projection": 0.58}
+  },
+  "clips": {
+    "walk": [[0, "step-front"], [3, "step-push"], [6, "step-pass"], [9, "step-rear"], [12, "step-lift"], [15, "step-plant"]],
+    "hit": [[0, "recoil"], [5, "brace"], [12, "ready"]],
+    "grabbed": [[0, "seized"]],
+    "pummel": [[0, "pummelled"]],
+    "thrown": [[0, "released"], [4, "tumble"], [9, "tuck"], [17, "descent"]],
+    "down": [[0, "impact"], [6, "down"]],
+    "wake": [[0, "down"], [3, "kneel"], [9, "rise"], [13, "ready"]],
+    "dead": [[0, "impact"], [5, "defeated"]]
+  },
+  "roles": {
+    "sword": {
+      "ready": "sword-swing-0",
+      "sha256": "33f962838dd49f09f29147dd372849f9dc13147e53ede59ac63cd4eabfa916b5",
+      "hip": [208, 265],
+      "collar": [196, 193],
+      "stride": 1,
+      "walk_ticks": 18,
+      "front": {"knee": 319, "outline": [[120, 315], [178, 315], [172, 346], [152, 371], [149, 405], [110, 405], [113, 354]]},
+      "rear": {"knee": 317, "outline": [[218, 312], [266, 312], [275, 359], [294, 378], [299, 406], [233, 406], [236, 367]]}
+    },
+    "spear": {
+      "ready": "spear-thrust-0",
+      "sha256": "ce59332c0dd2facd26bc5f5ccaff0d3247fea6bcb4e34a45f4a5d8ad25eb7f2a",
+      "hip": [208, 274],
+      "collar": [185, 218],
+      "stride": 0.79,
+      "walk_ticks": 18,
+      "front": {"knee": 336, "outline": [[141, 332], [177, 332], [170, 350], [155, 375], [155, 407], [124, 407], [128, 364]]},
+      "rear": {"knee": 333, "outline": [[213, 330], [260, 330], [264, 359], [280, 382], [282, 408], [239, 408], [236, 378], [226, 357]]}
+    },
+    "archer": {
+      "ready": "archer-ready",
+      "sha256": "33f962838dd49f09f29147dd372849f9dc13147e53ede59ac63cd4eabfa916b5",
+      "hip": [220, 263],
+      "collar": [229, 196],
+      "stride": 0.87,
+      "walk_ticks": 20,
+      "front": {"knee": 342, "outline": [[168, 335], [220, 335], [206, 354], [191, 383], [192, 407], [136, 407], [137, 378], [154, 362]]},
+      "rear": {"knee": 336, "outline": [[243, 331], [283, 331], [285, 362], [305, 382], [309, 408], [269, 408], [259, 373]]}
+    },
+    "brute": {
+      "ready": "brute-smash-0",
+      "sha256": "33f962838dd49f09f29147dd372849f9dc13147e53ede59ac63cd4eabfa916b5",
+      "hip": [208, 272],
+      "stride": 0.73,
+      "walk_ticks": 26,
+      "front": {"knee": 347, "outline": [[113, 337], [168, 337], [159, 357], [149, 373], [145, 407], [97, 407], [99, 380]]},
+      "rear": {"knee": 341, "outline": [[223, 334], [266, 334], [267, 373], [288, 382], [291, 408], [224, 408], [222, 369]]}
+    }
+  }
+}

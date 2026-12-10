@@ -1,0 +1,28 @@
+{
+  "action": "walk",
+  "video": "guan-yu-walk-grok-01.mp4",
+  "scale": 0.437,
+  "source": {
+    "provider": "xAI",
+    "model": "Grok Imagine Video (browser)",
+    "revision": null,
+    "original": "art/references/video/guan-yu-walk-grok-01.mp4",
+    "sha256": "63c1aeaefc275eba55d421dd517af61b1846de4a1654486d157e76bb976e9595",
+    "reference": "art/references/guan-yu-motion-input.jpg",
+    "sampleFps": 12
+  },
+  "frames": [
+    {"sample": 22, "ground": [378, 798], "duration_ms": 66},
+    {"sample": 23, "ground": [378, 798], "duration_ms": 66},
+    {"sample": 24, "ground": [378, 794], "duration_ms": 66},
+    {"sample": 25, "ground": [378, 788], "duration_ms": 66},
+    {"sample": 26, "ground": [378, 788], "duration_ms": 66},
+    {"sample": 27, "ground": [378, 788], "duration_ms": 67},
+    {"sample": 28, "ground": [378, 788], "duration_ms": 67},
+    {"sample": 29, "ground": [378, 786], "duration_ms": 67},
+    {"sample": 30, "ground": [378, 788], "duration_ms": 67},
+    {"sample": 31, "ground": [378, 788], "duration_ms": 67},
+    {"sample": 32, "ground": [378, 788], "duration_ms": 68},
+    {"sample": 33, "ground": [378, 794], "duration_ms": 67}
+  ]
+}

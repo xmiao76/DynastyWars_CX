@@ -1,51 +1,29 @@
 {
-  "name": "dynasty-wars-cx",
-  "private": true,
+  "name": "red-cliffs-ablaze",
   "version": "0.1.0",
-  "description": "Dynasty Wars - Battle of Red Cliffs: a browser beat'em up inspired by classic Three Kingdoms arcade games. All art and audio is original.",
+  "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20.19"
+    "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "lint": "eslint .",
+    "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "ui:contracts": "vitest run test/quality",
-    "ui:capture": "tsx quality/ui/capture/cli.ts capture",
-    "ui:check": "tsx quality/ui/capture/cli.ts check",
-    "ui:index": "tsx quality/ui/capture/cli.ts index",
-    "ui:route": "tsx quality/ui/routing/cli.ts decide",
-    "ui:submit": "tsx quality/ui/routing/cli.ts submit",
-    "ui:validate": "tsx quality/ui/routing/cli.ts check",
-    "e2e": "playwright test --project=chromium",
-    "signal": "playwright test --project=selfplay",
-    "vision": "playwright test --project=vision --workers=1",
-    "prodbuild": "playwright test --config=playwright.prodbuild.config.ts",
-    "loop": "pwsh -NoLogo -NoProfile -File scripts/run-loop.ps1",
-    "loop:check": "pwsh -NoLogo -NoProfile -File scripts/run-loop.ps1 -DryRun",
-    "loop:test": "pwsh -NoLogo -NoProfile -File scripts/test-loop.ps1",
-    "deploy:test": "pwsh -NoLogo -NoProfile -File scripts/test-deploy.ps1"
+    "test:browser": "playwright test",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
     "phaser": "3.90.0"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
-    "@napi-rs/canvas": "1.0.9",
-    "@playwright/test": "1.63.0",
-    "@types/node": "24.10.1",
-    "@types/pngjs": "6.0.5",
-    "ajv": "8.20.0",
-    "eslint": "10.10.0",
-    "pngjs": "7.0.0",
-    "tsx": "4.23.15",
-    "typescript": "5.9.3",
-    "typescript-eslint": "8.70.0",
-    "vite": "8.3.0",
-    "vitest": "5.0.0"
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^22.19.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0"
   }
 }

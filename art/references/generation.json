@@ -1,0 +1,658 @@
+[
+  {
+    "file": "guan-yu-master.png",
+    "use": "immutable character reference and provisional movement atlas",
+    "provider": "OpenAI built-in image generation",
+    "actual_model_id": null,
+    "settings": {
+      "transparent_background": true
+    },
+    "prompt": "Use case: historical-scene. Asset type: immutable character master for the original, realistic illustrated side-view browser beat 'em up Red Cliffs Ablaze. On a genuinely TRANSPARENT background, depict just one full-body loose-kneed ready pose of the Three Kingdoms general Guan Yu in a right-facing side / slight three-quarter profile, eyes looking right; an experienced and imposing Chinese man with strong brow, dark eyes, straight long black beard reaching to lower chest, historically inspired deep jade layered robe and tasselled cloth, smoked bronze and leather shoulder and forearm armor, dark boots and wrapped dark green cap. Authentic human proportions, original detailed hand-painted oil concept illustration, visible natural textile/leather grain and bronze wear, controlled desaturated colors, subtle warm light from upper left and cool secondary dusk light. Both hands firmly hold the same solid straight dark wooden two-handed guandao shaft crossing toward the right, its long, broad slightly curved shining steel blade rising right in easy-to-read silhouette. Leave broad transparent margin and show every extremity including both boot soles, entire blade point, and butt of shaft. The legs should read as separate forms and preserve ground contact for sprite animation. Canvas roughly square so the whole weapon and figure fit without cramping. Single character only. No scenery, text, labels, guides, floor, drop shadow, effects, background haze, panel or border."
+  },
+  {
+    "file": "fleet-master.png",
+    "use": "opening deck environment plate",
+    "provider": "OpenAI built-in image generation",
+    "actual_model_id": null,
+    "settings": {
+      "transparent_background": false
+    },
+    "prompt": "Use case: historical-scene. Asset type: gameplay environment plate for a realistic side-view fighting game set at the Battle of Red Cliffs, late Han Dynasty. A widescreen original hand-painted environment in detailed, gritty, naturalistic oil-and-gouache concept art. Level camera, side-on parallel to a very broad flat Chinese war-junk wooden deck. The bottom 44% of the image is the clear continuous richly textured wooden fighting floor, lightly foreshortened with irregular horizontal weathered planks, subtle amber rim reflections and enough contrast to show actors. Along the back edge at 56% vertical height, a low clear railing runs horizontally. Beyond it an immense dusk river, distant misted black cliffs, two ancient Chinese war junks burning at different distances, their battened russet sails and ropes recognizable in silhouette, smoke and isolated sparks, moody overcast blue-black sky and a pale moon on the left; controlled muted slate/teal contrasted with orange ember light. On the far right and far left partial ropes and posts frame the image. No people, no figures, no weapons, no typography, no graphics, no interface, no large foreground objects, no perspective convergence in the playable foreground. Cinematic panoramic 16:9, highly legible, extraordinary environmental detail concentrated above the deck."
+  },
+  {
+    "file": "wei-roster.png",
+    "use": "regular enemy scale chart and sprite cutouts",
+    "provider": "OpenAI built-in image generation",
+    "actual_model_id": null,
+    "settings": {
+      "transparent_background": true
+    },
+    "prompt": "Use case: historical-scene. Asset type: a single original visual roster and scale sheet of four regular enemy classes for the Three Kingdoms game Red Cliffs Ablaze. Wide panoramic transparent PNG, four fully separated, full-body figures in exactly this left-to-right order: 1 a swift infantryman in russet tunic and dark worn lamellar vest with a short curved sabre; 2 a lean spearman in ochre cloth with cloth cap and a long tilted upright spear; 3 a slim archer in slate-blue clothes with narrow curved bow and quiver; 4 a broad hulking brute in charcoal lamellar and fur-lined shoulder armor, holding a stout iron mace upright. All four are Chinese Late Han soldiers, facing slightly left in profile ready battle poses. Realistic human proportion, excellent original hand-painted naturalistic oil concept art, matching warm fire rim light at upper left and muted blue dusk fill. Each character fits ENTIRELY in its own quarter of the image; shaft tips and boots visible. Strong spaces of real transparency between characters; no overlaps; no separate weapons. Keep all soles along the same ground line. Brute is noticeably bulkier. No shadows, floor, labels, borders, symbols, haze, effects, blood, logos, or scene."
+  },
+  {
+    "file": "yu-jin-master.png",
+    "use": "command deck boss reference",
+    "provider": "OpenAI built-in image generation",
+    "actual_model_id": null,
+    "settings": {
+      "transparent_background": true
+    },
+    "prompt": "Use case: historical-scene. Asset type: distinctive original Yu Jin character master for a realistic side-view game about Red Cliffs, Three Kingdoms. Show a single complete full-body stern Han Chinese commander in a left-facing slight three-quarter combat ready stance. Middle-aged shrewd face, broad dark eyebrows, close trimmed dark moustache and short pointed beard, hair under a black iron Late Han officer helmet with a muted crimson fabric crest, elaborate dark lacquer and hammered bronze mountain-pattern lamellar, wine-red split cloak, indigo underlayers, strong silhouette and massive officer's single-edged ring-pommel sabre held in guard pointing leftward and slightly upward. Natural human proportions, soles on same level, broad transparent margin around cloak and full sword, tall square composition. Original detailed naturalistic oil concept illustration, believable material textures, warm focused rim light upper left and cool dusk fill, distinct from the green-robed Guan Yu. Genuinely transparent background. No lettering, shadows, terrain, backdrop, haze, blood, frames or effects."
+  },
+  {
+    "file": "deck-props.png",
+    "use": "crate, oil barrel and food sprites",
+    "provider": "OpenAI built-in image generation",
+    "actual_model_id": null,
+    "settings": {
+      "transparent_background": true
+    },
+    "prompt": "Use case: historical-scene. Asset type: one original transparent four-item prop atlas for a detailed, realistically illustrated browser beat 'em up on a Late Han warship. Panoramic horizontal strip, four equally spaced separated standalone items centered in their four quarters: first a sturdy dark wooden square shipping crate with real plank grain and a diagonal brace; second a dark iron-hooped squat wooden oil barrel with a warm red ochre daub; third a single ivory steamed pleated bun on a very small earthen dish; fourth a small golden-brown roast chicken with drumstick and muted green garnish on a shallow charcoal earthen dish. Keep the meal items as large in their cell as the crate so each is detailed, to be sized in-engine. Each entirely within its independent column, lots of transparent separation, gloss and realistic fine detail. Side-on slight three-quarter camera viewing a little of the tops. Upper left warm dusk firelight and subtle cool fill. Transparent background and four clean alpha cutouts, no floor, no drop shadows, no typography, no labels, no symbols, no extra items, no border."
+  },
+  {
+    "file": "command-deck-master.png",
+    "use": "flagship environment plate",
+    "provider": "OpenAI built-in image generation",
+    "actual_model_id": null,
+    "settings": {
+      "transparent_background": false
+    },
+    "prompt": "Use case: historical-scene. Asset type: panoramic 16:9 realistic 2.5D battle-stage plate for the command deck of a gigantic Late Han Chinese flagship at the battle of Red Cliffs at night. Original detailed oil-and-gouache historical environment painting from an exactly side-on game camera matching a broad open wooden deck. The entire bottom 45 percent is a continuous open, unoccupied, dark broad weathered wooden fighting floor. Scuffed longitudinal planks with subtle narrow red and pale torch reflections and enough tonal range to read fighter feet. The base of a low horizontal rear railing starts 56 percent down the frame. Above and behind it, a dark partially burning warship's raised rear command pavilion, layered curved eaves, timber ribs, huge deep red hanging canvas military standards with abstract antique stitching and no lettering, small iron braziers and distant dusk-blue river on both sides. Rich layered cinematic depth, siege smoke and background flame concentrated on the edges, while the clear flat foreground remains moderately dark. No characters, figures, lettering, numbers, border, interface, effects or props in the fighting area. Understated dramatic dusk lighting."
+  },
+  {
+    "file": "guan-yu-strikes.png",
+    "use": "reference-derived provisional contact poses for the four ground strikes",
+    "provider": "OpenAI built-in image generation",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-master.png",
+    "settings": {
+      "transparent_background": true
+    },
+    "prompt": "Edit the supplied original transparent Guan Yu game character master into one wide panoramic hand-painted sprite pose sheet. Use the master as the single identity source. Exactly four isolated cutouts of the same fictional adult Guan Yu, with generously separated quarters, no overlaps, transparent background. Each quarter has one complete body, standing on its own same-height local ground line and facing right. Match the existing body proportions, experienced Chinese face, beard length and colour, dark jade robe, smoked bronze shoulder armour, wraps, boots and two-handed wooden guandao with the same straight shaft and broad crescent steel blade. Keep the identical side/slight three-quarter view, uniform scale, upper-left warm key light and cool dusk fill. Paint crisp legible FINAL CONTACT poses in order from left to right: (1) shaft jab, front right hand reaching forward at waist height, guandao shaft approximately horizontal and extended right, forward foot grounded; (2) turning rightward slash across upper chest height, blade just above horizontal facing right, waist and shoulders rotate with feet planted; (3) rising slash, lift guandao diagonally toward upper right with both hands still attached to the same shaft; (4) heavy descending cut, guandao blade extended low to the right, blade above ground, hips low, lead knee bending with stable grounded boots. Fit the whole guandao, shaft butt, all fingers and boots in its own tile and keep body fully distinct against the alpha. Maintain a consistent face and beard in all poses. Preserve detailed oil-illustration textures, anatomy and robe layering. Avoid silhouette-changing silhouettes, motion blur, light streaks, sparks, scenery, props, typography, panel dividers, guides and shadows."
+  },
+  {
+    "file": "guan-yu-grapples.png",
+    "use": "reference-derived provisional grip and throw-release poses",
+    "provider": "OpenAI built-in image generation",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-master.png",
+    "settings": {
+      "transparent_background": true
+    },
+    "prompt": "Edit the supplied original transparent Guan Yu character master into one wide image with exactly two isolated full-body fighting-game poses of the same Guan Yu, both facing right in the same side/slight three-quarter view and at exactly the same body scale. Use the supplied artwork as the sole reference for face, long straight black beard, olive-jade robe, bronze pauldrons, boots, red tassel and authentic two-handed guandao with one perfectly straight shaft and one broad curved steel blade. Two artwork slots, with complete alpha separation and enough room for each weapon. SAME feet baseline in both. Left slot, GRAPPLE HOLD: he braces low with bent knees and locks the guandao upright against his left rear side in his left hand, whole shaft visible, blade stopping above his cap. His right arm reaches forward at chest/shoulder height with a clearly curled fist as if holding an unseen enemy's collar. Keep the front hand around one forearm's length forward of the torso. Right slot, THROW RELEASE: the left hand still holds that same upright guandao, whole weapon visible in the matching spot, legs braced, right shoulder follows through and the right hand opens at arm's length to release the unseen collar toward the right. Gesture moves slightly forward and slightly upward from the hold. Use coherent anatomy and finger positions, both hands and all boots fully visible, controlled historical realism, crisp textures and matching upper-left warm light. Show ONLY Guan Yu twice. No enemy, other figures, props, text, labeling, effects, light streaks, borders or floor. Return real transparent alpha with no white background or drop shadows."
+  },
+  {
+    "file": "video/guan-yu-walk-grok-01.mp4",
+    "use": "source for Guan Yu's in-game walk and dash locomotion",
+    "provider": "xAI",
+    "model_display": "Grok Imagine Video (browser)",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-input.jpg",
+    "input_reference_sha256": "fac49131e154e758ae613ee02bbf27cafdb5706ac60caeb070af6c628a5b9d81",
+    "original_filename": "zFPRP.mp4",
+    "sha256": "63c1aeaefc275eba55d421dd517af61b1846de4a1654486d157e76bb976e9595",
+    "settings": {
+      "mode": "image-to-video through the Grok Video chip",
+      "requested_aspect_ratio": "1:1",
+      "selected_resolution_preset": "720p",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 6.04,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 145,
+      "video_codec": "H.264",
+      "audio_stream": "AAC stereo"
+    },
+    "approved_manifest": "video/guan-yu-walk.approved.json",
+    "prompt": "Animate the attached image from its exact starting frame into a clean, repeatable walk cycle for a 2D side-view game sprite. Guan Yu faces screen right and walks in place as on a treadmill, alternating clear left and right foot plants at an even pace for several identical cycles. Keep his body centered and both boots and the full guandao continuously within the square frame. The camera, crop, scale, floor line, lighting, and flat solid cyan background are locked. Keep the same painted face, long black beard, jade robe, boots, armor, and weapon proportions. Both hands stay on the same rigid shaft, with only subtle natural motion from the shoulders. Crisp readable poses, no blur, effects, scenery, text, or audio. End close to the opening pose."
+  },
+  {
+    "file": "video/deck-fire-grok-mcp-01.mp4",
+    "use": "Grok Web MCP text-to-video capability test",
+    "provider": "xAI",
+    "model_display": "Grok Imagine Video via Grok Web MCP",
+    "actual_model_id": null,
+    "original_filename": "xYoXZ.mp4",
+    "sha256": "e698c63f11d9fadcb8add2cb5e92008090a9fa0c93cf17046f42820e4c0e06d3",
+    "settings": {
+      "mode": "text-to-video",
+      "requested_aspect_ratio": "1:1",
+      "reference_attachment": false
+    },
+    "observed": {
+      "duration_seconds": 6.04,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 145,
+      "video_codec": "H.264",
+      "audio_stream": "AAC stereo"
+    },
+    "prompt": "A six-second square VFX source for a realistic illustrated side-view Three Kingdoms video game. A single small patch of orange fire flickers in place, viewed straight from the side at deck height, about twice as wide as it is tall. The base stays completely still and all flame tongues stay centered and in view throughout. Use a perfectly uniform bright solid cyan background covering the entire frame for chroma key extraction, no ground or shadows. Short distinct orange and amber tongues with a subtle warm white core, crisp edges and steady overall brightness, restrained sparks near the fire only. Locked camera, no objects, no text, no movement across the frame, no sound."
+  },
+  {
+    "file": "video/guan-yu-rising-muse-01.mp4",
+    "use": "Muse-Chat MCP image-to-video capability test",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-input.jpg",
+    "input_reference_sha256": "fac49131e154e758ae613ee02bbf27cafdb5706ac60caeb070af6c628a5b9d81",
+    "sha256": "345046b27ec4e061bd96bcdcc0c9ef3065830df5d2cbfb51d0f3544aefd1514a",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true
+    },
+    "observed": {
+      "duration_seconds": 6,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 144,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "review": "Rejected for sprite extraction because the weapon passes outside the source frame and the final pose differs from ready.",
+    "prompt": "Generate one actual image-to-video clip with Muse using the attached original art as the first-frame reference, and return the generated video attachment or its media link. Prefer a six-second square clip. Guan Yu is a painted 2D game sprite facing screen right. Show one deliberate rising slash: settle into a compact low windup with two hands on the guandao, raise the blade in one clean diagonal arc toward the upper right, hold the full extension briefly, then recover to the supplied ready stance. Keep both boots on the same ground line and keep both ends of the complete guandao visible throughout. Preserve his face, beard, jade robe, armor, scale and lighting. Locked camera with a uniform solid cyan background, crisp painted frames with clear windup, contact, and recovery. No pan, zoom, travel, enemies, captions, effects, or soundtrack."
+  },
+  {
+    "file": "video/guan-yu-jab-muse-01.mp4",
+    "use": "Guan Yu shaft jab candidate",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-input.jpg",
+    "input_reference_sha256": "fac49131e154e758ae613ee02bbf27cafdb5706ac60caeb070af6c628a5b9d81",
+    "request_id": "dc8dfae0-edf3-4e9f-854b-baf5e5d06f90",
+    "sha256": "85a22c32cca09b5d9cad34c120dd03da21767f1eb84f913353c3a5688e65c898",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true
+    },
+    "observed": {
+      "duration_seconds": 6,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 144,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "review": "Rejected for sprite extraction because the weapon clips the source frame and the shot holds its extended pose through the end.",
+    "prompt": "Generate and attach one original six-second square image-to-video MP4 using the attached illustration as the opening frame. This is a side-view 2D sprite for Red Cliffs Ablaze. Keep the original right-facing Guan Yu, dark jade costume, face, beard and full silhouette. Animate a single compact fictional shaft-jab gesture near the middle: a brief anticipation silhouette, a clearly distinct forward-facing contact pose, and a smooth return to the original ready pose. Keep the entire figure and prop well within the image bounds throughout, especially the curved blade and both boots. Match the opening head size and boot baseline. Preserve the drawing and shape of the prop from frame to frame. Lock the camera. Keep the cyan backdrop flat and evenly colored. No other characters, trails, titles, or changes to the background. Return the MP4 itself for frame extraction."
+  },
+  {
+    "file": "video/guan-yu-jab-muse-02.mp4",
+    "use": "Source for Guan Yu's in-game shaft jab",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-wide-input.jpg",
+    "input_reference_sha256": "cb823910bda16cc67f36412dd534c742b3670c4de2ed45ad382ff45b34f18901",
+    "request_id": "56842e8a-2e7d-4e05-a905-658cafcc94d0",
+    "sha256": "88d837ac059b470e68d2ace3505d1917fa8bfed878e30bf9d3aa75cc330041b0",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 6,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 144,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "approved_manifest": "video/guan-yu-jab.approved.json",
+    "prompt": "Generate and attach one six-second square image-to-video MP4 from the attached cyan sprite plate. Make a subtle, single beat of animation for a fictional 2D game. Use the supplied composition with generous empty cyan space and keep the same painted side-facing Guan Yu, fixed camera, head size and boot positions. At 0–1 seconds hold the supplied ready silhouette. At 1–2 seconds show a small change in silhouette. At 2–3 seconds show one brief rightward jab pose with the prop in its original diagonal orientation and its complete outline visible. At 3–4 seconds return to the supplied ready silhouette. At 4–6 seconds hold the supplied ready silhouette. Keep the action small, the right-facing profile stable, and the upper body and waist quiet. The curved blade, shaft, cap and boots remain fully visible with generous margins at every instant. Keep the cyan background flat. No cuts, rotation, additional figures, visual effects, or added props. Attach the video itself."
+  },
+  {
+    "file": "video/guan-yu-slash-muse-01.mp4",
+    "use": "Source for Guan Yu's second ground strike",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-wide-input.jpg",
+    "input_reference_sha256": "cb823910bda16cc67f36412dd534c742b3670c4de2ed45ad382ff45b34f18901",
+    "request_id": "943e93a3-2d7f-4ae6-8116-99f512e84b6b",
+    "sha256": "d15626050ce3339cb16320cd356c61dc13fecf35200cd8e7c1dc3ff7631ba6a7",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 6,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 144,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "approved_manifest": "video/guan-yu-slash.approved.json",
+    "prompt": "Generate and attach one original six-second square image-to-video MP4 from the supplied character plate for the 2D game Red Cliffs Ablaze. The animated sprite faces right throughout. Begin in the supplied ready silhouette, show one compact sideways slash gesture with a distinct drawn arc to screen right, then settle back toward the supplied ready silhouette. Give a clear anticipation in the first third, a brief readable full silhouette at contact in the middle, and a distinct recovery during the last third. Preserve the painted character proportions, face, beard, jade fabric, bronze armor, and the same broad curved blade from the reference. Keep both boots and both ends of the prop fully in shot with generous clearance throughout, including near the top and right edges. The stage position, head size, level boot baseline, locked camera and flat cyan background stay constant. Use crisp drawn silhouettes without smear, effects, labels, camera motion, additional characters, or background changes. Return the actual downloadable MP4."
+  },
+  {
+    "file": "video/guan-yu-rising-muse-02.mp4",
+    "use": "Source for Guan Yu’s third ground strike",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-wide-input.jpg",
+    "input_reference_sha256": "cb823910bda16cc67f36412dd534c742b3670c4de2ed45ad382ff45b34f18901",
+    "request_id": "a452f494-907f-477c-a72f-2586fa703671",
+    "sha256": "6470566b4bad8879f0068763699cd70e9c63b64c774e21092d79b13c81a2253d",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 6,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 144,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "approved_manifest": "video/guan-yu-rising.approved.json",
+    "prompt": "Generate and attach one original six-second square image-to-video sprite clip for Red Cliffs Ablaze, using the supplied cyan character plate as the opening image. Show one rising-slash animation for this fictional adult Guan Yu sprite. The early silhouettes settle slightly low. The contact silhouette shows the full curved blade clearly to the upper right on a moderate diagonal, as if at the midpoint of a rising swipe. Then show a calm return toward the original silhouette. Keep him facing screen right, with fixed camera, fixed head size and a level boot baseline. Keep the body centered and the action compact within the empty space in the reference, leaving cyan above the cap and around the complete prop even at the end of the rise. Match the exact painted face, beard, jade sleeves, boot shapes, bronze armor, blade and pole. Crisp silhouettes without white trails or smears. Keep the flat cyan background and omit titles, actors, scenery and camera effects. Provide the downloadable MP4."
+  },
+  {
+    "file": "video/guan-yu-heavy-muse-01.mp4",
+    "use": "Source for Guan Yu’s fourth ground strike and knockdown",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-wide-input.jpg",
+    "input_reference_sha256": "cb823910bda16cc67f36412dd534c742b3670c4de2ed45ad382ff45b34f18901",
+    "request_id": "bd6ea17f-5756-4f2e-ad35-98112654df03",
+    "sha256": "2195a2aa4eb80d381ac3f416d1e83473138d2eda93006314b04465aa82ca1af5",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 6,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 144,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "approved_manifest": "video/guan-yu-heavy.approved.json",
+    "prompt": "Generate an original six-second square image-to-video sprite clip using the supplied Red Cliffs Ablaze character plate as the opening image. Show one heavy downward finishing cut as painted fictional 2D game animation. Begin in the supplied right-facing ready silhouette. Show a readable raised silhouette with the whole blade in cyan space, then one broad down-and-right silhouette with the curved blade clearly visible at the low point, and then settle toward the opening pose. Keep the motion centered, the camera locked and the body scale and boot baseline constant. The broad blade, shaft, hands, cap and both boots must remain fully visible with generous clearance from the top, right, and bottom edges. Preserve the original illustration's proportions, face, beard, dark jade clothing, bronze armor and prop shape. Use crisp outlines throughout and a perfectly flat cyan background. Omit camera motion, scenery, other figures, text, visual trails and motion smear. Attach the downloadable MP4 itself."
+  },
+  {
+    "file": "video/guan-yu-dash-muse-01.mp4",
+    "use": "Source for Guan Yu’s dash strike",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-wide-input.jpg",
+    "input_reference_sha256": "cb823910bda16cc67f36412dd534c742b3670c4de2ed45ad382ff45b34f18901",
+    "sha256": "bc44aa43887d7ee97b75b27ab222cf0f88e18274f858e2bcf1d258a7b745624d",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 6,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 144,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "approved_manifest": "video/guan-yu-dash-strike.approved.json",
+    "prompt": "Generate one original six-second square image-to-video clip for the fictional 2D game Red Cliffs Ablaze. Use the attached wide cyan character plate as the opening image. Animate one right-facing dashing cut in place, like a sprite moving on a treadmill. Show an unmistakable forward-running silhouette and a brief low diagonal follow-through with the full curved blade visible to screen right, then settle toward the opening stance. Keep his torso centered in the square throughout and leave a wide cyan margin around both boots and the entire prop, without sliding across the image. Preserve Guan Yu's painted face, black beard, jade robe, bronze armor, boots, body scale and the same curved blade. Keep the camera locked and the cyan backdrop uniform. Use crisp, readable silhouette changes and omit trails, blur, text, targets, and any other objects. Attach the downloadable MP4."
+  },
+  {
+    "file": "video/guan-yu-jump-chop-muse-01.mp4",
+    "use": "Source for Guan Yu’s neutral airborne chop",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-wide-input.jpg",
+    "input_reference_sha256": "cb823910bda16cc67f36412dd534c742b3670c4de2ed45ad382ff45b34f18901",
+    "request_id": "bc1f9a96-fadf-4861-b475-4b0c9b7b9157",
+    "sha256": "7efe214e0e5161f2bd329767c25815ab186b80d7724d7c75f5e341c8b29cf906",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 6,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 144,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "approved_manifest": "video/guan-yu-jump-chop.approved.json",
+    "prompt": "Generate one original six-second square image-to-video clip from the supplied wide cyan character plate for Red Cliffs Ablaze. This is a fictional painted 2D jump-chop sprite. Show a short takeoff, a clearly airborne silhouette with bent knees and both boots below the costume, a single downward diagonal cut toward screen right with the full curved blade visible, and a soft landing toward the opening silhouette. Keep the camera locked, keep the same painted face, scale, beard, jade robe, bronze armor and weapon, and use the cyan space to keep the complete silhouette in shot. Keep both boots and the whole blade away from all edges. A modest hop with a clean, low blade silhouette is enough. Keep the flat cyan background and omit motion trails, blur, targets, effects, scenery and text. Attach the downloadable MP4."
+  },
+  {
+    "file": "video/guan-yu-jump-slash-muse-01.mp4",
+    "use": "Rejected candidate for Guan Yu’s moving jump slash",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-wide-input.jpg",
+    "input_reference_sha256": "cb823910bda16cc67f36412dd534c742b3670c4de2ed45ad382ff45b34f18901",
+    "request_id": "e42535ee-63c7-47da-b785-114406b93939",
+    "sha256": "34269515cc30c38e881246a477b985d69146f964d7c8f4af2bf94f445f1981d7",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 6,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 144,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "review": "The clip added foliage-like ornament to the blade and obscured the curved steel face at contact.",
+    "prompt": "Generate and attach one original six-second square MP4 from the supplied wide cyan character plate. This is an image-to-video sprite for the fictional 2D game Red Cliffs Ablaze. Animate one right-facing moving jump slash. Show a short, low hop in place with a forward lean, clearly separated boots and one knee bent. At contact, show the entire curved blade pointing right at about chest level and show the torso turned slightly in the sweeping pose. This is a sideways arc with a short return toward ready. Keep the full body and prop well inside the frame throughout, with a fixed camera and stable center, especially above his head and to the right of the blade. Match the original painted face, dark beard, jade fabric, bronze battle armor, boots and prop shape. Use crisp silhouettes on a flat cyan backdrop, with no motion trails, motion smear, effects, scenery, other characters or text. Attach the actual downloadable MP4."
+  },
+  {
+    "file": "video/guan-yu-jump-slash-muse-02.mp4",
+    "use": "Source for Guan Yu’s moving jump slash",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-wide-input.jpg",
+    "input_reference_sha256": "cb823910bda16cc67f36412dd534c742b3670c4de2ed45ad382ff45b34f18901",
+    "request_id": "36cf7e58-0b38-4607-9537-254116ba2700",
+    "sha256": "cb653285beccb69fc6507c73466403749a990262488840e859832893b513e1eb",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 6,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 144,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "approved_manifest": "video/guan-yu-jump-slash.approved.json",
+    "prompt": "Generate an original six-second square sprite-animation MP4 from the attached wide real character plate for the fictional 2D game Red Cliffs Ablaze. Preserve the image's plain polished steel crescent blade on a straight wooden pole exactly, including its broad silver face. Add no ornament, spikes, foliage, teeth, curls or trim to the blade. Animate one small right-facing hop with the body leaning forward, one boot lifted higher than the other, and a clearly readable side-facing contact silhouette. At contact, keep the broad silver face of the curved blade visible to the camera, aimed diagonally right from the middle of the frame. Show a short settle afterward. Preserve his costume, head size, face, cap, black beard and boots. Keep the whole sprite and all of the prop far from every edge through the action, use the generous cyan border in the reference, and lock the camera. Crisp outlines on flat cyan. Omit trails, blur, effects, extra characters, text, and scenery. Attach the downloadable MP4."
+  },
+  {
+    "file": "video/guan-yu-cleave-muse-01.mp4",
+    "use": "Source for Guan Yu’s Dragon Cleave",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-wide-input.jpg",
+    "input_reference_sha256": "cb823910bda16cc67f36412dd534c742b3670c4de2ed45ad382ff45b34f18901",
+    "request_id": "d9d082bd-3ec5-46f8-b3ff-ab15b53f0056",
+    "sha256": "a235b265bb9bd574454635b7b59cee2a4c6a80387544e1c0501bda230ac24da8",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 10,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 240,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "approved_manifest": "video/guan-yu-cleave.approved.json",
+    "prompt": "Generate and attach one original six-second square image-to-video sprite MP4 for the fictional 2D game Red Cliffs Ablaze. Use the attached wide cyan Guan Yu character plate as the opening shot. Animate the special move Dragon Cleave as one broad, grounded, circular sweep of the painted silhouette. Start facing right in the supplied guard. Show a low, wide anticipation pose with the blade visible on one side, a centered turning pose, then a full sideways extension with the curved blade exposed across the other side. Finish in a clear recovery silhouette and settle toward guard. Make this one compact motion around a fixed center. Keep both boots, both hands and the complete silhouette of the curved blade and shaft inside the square at every stage, with wide cyan margins left and right. Preserve the original painted face, black beard, green robes, bronze armor and prop proportions. Keep the camera fixed and the cyan background plain. Use crisp silhouettes, with no generated trails, dragons, sparks, scenery, targets, text or blur. Attach the downloadable MP4."
+  },
+  {
+    "file": "video/guan-yu-sprint-muse-01.mp4",
+    "use": "Source for Guan Yu’s sprint-in-place cycle retimed to one dash",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-wide-input.jpg",
+    "input_reference_sha256": "cb823910bda16cc67f36412dd534c742b3670c4de2ed45ad382ff45b34f18901",
+    "request_id": "59f91f6d-4767-4fb3-abcd-c1029ba80b3b",
+    "sha256": "2a7d84dfe13499337a0774e138d2b769fe48d85b0e26b6e9033fae86fbae3759",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 6,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 144,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "approved_manifest": "video/guan-yu-dash.approved.json",
+    "prompt": "Generate an original six-second square sprite-animation MP4 from the attached wide cyan reference plate for Red Cliffs Ablaze, a fictional 2D game. Animate Guan Yu facing right in a short sprint in place. Show a forward lean and a clean alternating running stride with clear separate boots and readable foot plants. Hold the guandao steadily across the body with its original straight pole and plain polished curved steel blade, matching the exact supplied shape. Keep the character centered and the camera locked, as on a treadmill, with the same body scale and a consistent imaginary floor line. Keep the full silhouette away from all image edges. Preserve his painted jade and bronze outfit, cap, beard and face. Use the flat cyan background, crisp outlines and steady lighting. Omit attacks, jumping, speed lines, blur, extra props, scenery and text. Attach the downloadable MP4."
+  },
+  {
+    "file": "video/guan-yu-jump-muse-01.mp4",
+    "use": "Source for Guan Yu’s neutral takeoff, flight and landing silhouettes",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-wide-input.jpg",
+    "input_reference_sha256": "cb823910bda16cc67f36412dd534c742b3670c4de2ed45ad382ff45b34f18901",
+    "request_id": "51a3aabc-cb33-4eef-bda7-fc42d0a65378",
+    "sha256": "338f9bf2c981cce25b47678611d83c4996de3e4a4a83f299f50cc22a1563d461",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 6,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 144,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "approved_manifest": "video/guan-yu-jump.approved.json",
+    "additional_manifests": [
+      "video/guan-yu-land.approved.json"
+    ],
+    "prompt": "Generate an original six-second square video from the attached wide cyan character plate for the fictional 2D game Red Cliffs Ablaze. Show one plain right-facing jump in place, with no attack. Start in the supplied ready stance, briefly bend at the knees, leave the floor in one compact hop, keep both boots distinct while airborne, then touch down into a short soft knee bend and return to ready. Keep the action centered with a locked camera and the same character size. Hold the original straight guandao with its plain silver crescent blade steadily across the body. Keep both boots and the complete weapon comfortably inside the square, particularly near the top and right edges. Preserve the painted jade robe, bronze armor, cap, black beard and face. Use crisp silhouettes on a perfectly flat cyan background. Omit effects, trails, extra characters, text and scenery. Attach the downloadable MP4."
+  },
+  {
+    "file": "video/guan-yu-flinch-muse-01.mp4",
+    "use": "Rejected candidate for Guan Yu’s hit reaction",
+    "review": "The flinch was preceded by a broad attack. The weapon crossed the plate edge during the recoil and recovery.",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-wide-input.jpg",
+    "input_reference_sha256": "cb823910bda16cc67f36412dd534c742b3670c4de2ed45ad382ff45b34f18901",
+    "request_id": "9f65a974-efd3-441a-9e3e-d18e28ab2cd5",
+    "sha256": "ef791fc200d851eac5d04df5b0c937dbeb69aebd22c570195d3c298dc6906b0f",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 10,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 240,
+      "video_codec": "H.264"
+    },
+    "prompt": "Generate one original six-second square image-to-video sprite clip from the attached wide cyan Guan Yu plate for the fictional 2D game Red Cliffs Ablaze. Start in the supplied right-facing guard. Animate one brief startled recoil as a game damage reaction: a clear small backward flinch in the upper-body silhouette, a moment of bracing, then a return to the opening guard. Keep the feet close to the same deck line, maintain a fixed center and camera, and keep both boots and the full prop within the wide cyan border. Preserve the painted face, cap, long black beard, dark jade robe, bronze armor and the same plain silver curved blade on a rigid wooden pole. Keep movements compact and readable. Show only Guan Yu. Omit any attacker, blood, wound, impact object, glow, trail, blur, text or scenery. Attach the downloadable MP4."
+  },
+  {
+    "file": "video/guan-yu-fall-rise-muse-01.mp4",
+    "use": "Source for Guan Yu’s hit, knockdown, wake-up and defeat poses",
+    "approved_manifest": "video/guan-yu-down.approved.json",
+    "additional_manifests": [
+      "video/guan-yu-hit.approved.json",
+      "video/guan-yu-wake.approved.json"
+    ],
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "guan-yu-motion-wide-input.jpg",
+    "input_reference_sha256": "cb823910bda16cc67f36412dd534c742b3670c4de2ed45ad382ff45b34f18901",
+    "request_id": "9f41bb4b-ac18-4518-bb26-589521583d78",
+    "sha256": "f3c3bd711ef966e679892a78c9743934fa2b4aba9980573509707c1aca1ff804",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 10,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 240,
+      "video_codec": "H.264"
+    },
+    "prompt": "Generate and attach one original square MP4 from the supplied wide cyan character plate for the fictional 2D game Red Cliffs Ablaze. Animate a reversible knockdown for the painted Guan Yu sprite. Begin in the original right-facing stance. Slowly show a brief backward stumble, a controlled side-on fall, and a distinct beat lying fully on the floor with his face visible in profile. Then show a readable transition through seated or kneeling, followed by a return to the standing guard. Keep the camera locked, the body the same size and the floor line stable. Center the full sprite throughout and leave plenty of empty cyan beside both arms, boots, and the complete polearm, even while he is down. Keep the original plain silver blade and long wooden pole alongside the character during the fall and recovery. Match the jade clothing, bronze armor, cap, black beard and face. Use crisp outlines, a flat solid cyan background and clean pauses between major poses. Show only Guan Yu. Omit other actors, an impact source, injury detail, camera movement, effects, motion blur, text and scenery. Attach the downloadable MP4."
+  },
+  {
+    "file": "video/sword-soldier-swing.approved.json",
+    "use": "Sword Soldier signature strike and its editable shoulder and elbow poses",
+    "provider": "Local textured rig",
+    "model_display": "Articulated Sword Soldier roster cutout",
+    "input_reference": "wei-roster.png",
+    "input_reference_sha256": "33f962838dd49f09f29147dd372849f9dc13147e53ede59ac63cd4eabfa916b5",
+    "video_reference": "sword-soldier-motion-input.jpg",
+    "video_reference_sha256": "d7ffc5d0f2e5f25cf762ec9c54fc19828770c1473eb3688342397f81275dd0d8",
+    "video_attempts": [
+      {
+        "provider": "Muse via Muse-Chat MCP",
+        "request_id": "b8b0ffdf-ffab-4337-8763-40dcf317850e",
+        "result": "Usage limit reached. No downloadable original was present."
+      },
+      {
+        "provider": "Grok Imagine via Grok Web MCP",
+        "result": "The reference did not appear in the composer. No job was submitted."
+      },
+      {
+        "provider": "Muse via Muse-Chat MCP",
+        "request_id": "144d3f85-14f4-4a05-9abe-1236415bbc3a",
+        "result": "The retry after the Spearman job reached the usage limit. No downloadable original was present.",
+        "prompt": "Generate and attach the original square MP4 using the attached Sword Soldier reference plate. This is a painted 2D sprite for the fictional arcade game Red Cliffs Ablaze. Keep the soldier facing screen left throughout. Show one exaggerated arcade sabre action from the supplied low guard: a clear held anticipation with the short original sabre upright beside his topknot, a single leftward cut and a crisp held contact silhouette with the full blade visible at waist height, then a low follow-through and return to the same guard. Keep both feet near the same floor line and the torso near its original center. Keep the camera fixed with the same scale and lighting, and preserve the painted face, red-brown sleeves, dark lamellar armor, headband and original plain short sabre. Leave ample empty cyan around both boots and the entire blade. Use a flat cyan background and clear silhouettes. Show only the game sprite. Omit targets, other people, injury, blur, glow, scenery or text. Attach the actual downloadable MP4."
+      }
+    ]
+  },
+  {
+    "file": "video/spearman-thrust-muse-01.mp4",
+    "use": "Source for the Spearman’s signature thrust",
+    "provider": "Muse",
+    "model_display": "Muse video via Muse-Chat MCP",
+    "actual_model_id": null,
+    "input_reference": "spearman-motion-input.jpg",
+    "input_reference_sha256": "cc19173d8e1db7bab306f39869e78b8ce45304367eadf5f27dfe5d79f5ac3261",
+    "sha256": "ce59332c0dd2facd26bc5f5ccaff0d3247fea6bcb4e34a45f4a5d8ad25eb7f2a",
+    "settings": {
+      "mode": "image-to-video through a chat attachment",
+      "requested_aspect_ratio": "1:1",
+      "requested_duration_seconds": 6,
+      "reference_attachment": true,
+      "explicit_end_frame_control": false
+    },
+    "observed": {
+      "duration_seconds": 10,
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "decoded_frames": 240,
+      "video_codec": "H.264",
+      "audio_stream": "AAC mono"
+    },
+    "approved_manifest": "video/spearman-thrust.approved.json",
+    "prompt": "Generate and attach one original six-second square image-to-video MP4 from the attached approved Spearman character plate, a fictional 2D sprite from the illustrated arcade game Red Cliffs Ablaze. Animate one stylized left-facing spear-thrust move in place. Begin in the supplied vertical-spear guard. Rock back into a clearly held loaded silhouette with the spear angled low in both hands. Then show one moment of full leftward extension with the entire spear straight, sharply outlined and almost horizontal, followed by a short withdrawal and return to the supplied guard. Keep the feet on the same imaginary deck line and the body near the same center. Keep both hands in contact with the pole, and keep both boots, the spearhead and the rear end of the shaft away from the image borders. Preserve the painted face, mustache, brown cloth tunic, wrapped boots, and original narrow silver spearhead and wooden shaft. Use a locked camera, stable body scale, flat plain cyan background and clean poses. Show only the game sprite. Omit all other people, targets, injury, trails, glowing light, motion blur, text and scenery. Attach the actual downloadable MP4."
+  },
+  {
+    "file": "video/archer-aim.approved.json",
+    "use": "Archer ready, draw, release and recovery poses, with bow-tip and collar coordinates",
+    "provider": "Local textured rig",
+    "model_display": "Articulated Archer roster cutout",
+    "input_reference": "wei-roster.png",
+    "input_reference_sha256": "33f962838dd49f09f29147dd372849f9dc13147e53ede59ac63cd4eabfa916b5",
+    "video_reference": "archer-motion-input.jpg",
+    "video_reference_sha256": "7d95bd3cc165180af54646f09af49a9e358e104917c0c286d0361b1c2414b1b1"
+  },
+  {
+    "file": "video/brute-smash.approved.json",
+    "use": "Brute windup, mace contact, follow-through and recovery poses",
+    "provider": "Local textured rig",
+    "model_display": "Articulated Brute roster cutout",
+    "input_reference": "wei-roster.png",
+    "input_reference_sha256": "33f962838dd49f09f29147dd372849f9dc13147e53ede59ac63cd4eabfa916b5",
+    "video_reference": "brute-motion-input.jpg",
+    "video_reference_sha256": "aca713a74f3cd339d3417c37919f41a86b2883026211bdc8318ac51aada8b963"
+  },
+  {
+    "file": "video/yu-jin-opening.approved.json",
+    "use": "Yu Jin sabre sequence, charge stride, turnaround and recovery",
+    "provider": "Local textured rig",
+    "model_display": "Articulated Yu Jin reference",
+    "input_reference": "yu-jin-master.png",
+    "input_reference_sha256": "9189493b10533d2a0b46a7482a008e9ca3db2c4f4875f6a9837586c0cea3f877",
+    "video_reference": "yu-jin-motion-input.jpg",
+    "video_reference_sha256": "22f8eafb77a427d721270c176b2ab7416f14ecde77225b61576fec4f6e97ef73"
+  }
+]

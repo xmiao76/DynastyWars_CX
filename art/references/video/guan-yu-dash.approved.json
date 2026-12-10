@@ -1,0 +1,24 @@
+{
+  "action": "dash",
+  "video": "guan-yu-sprint-muse-01.mp4",
+  "scale": 0.47,
+  "source": {
+    "provider": "Muse",
+    "model": "Muse video via Muse-Chat MCP",
+    "revision": null,
+    "original": "art/references/video/guan-yu-sprint-muse-01.mp4",
+    "sha256": "2a7d84dfe13499337a0774e138d2b769fe48d85b0e26b6e9033fae86fbae3759",
+    "reference": "art/references/guan-yu-motion-wide-input.jpg",
+    "sampleFps": 24
+  },
+  "frames": [
+    {"sample": 24, "ground": [355, 844], "duration_ms": 32},
+    {"sample": 26, "ground": [384, 844], "duration_ms": 32},
+    {"sample": 28, "ground": [391, 844], "duration_ms": 32},
+    {"sample": 30, "ground": [397, 844], "duration_ms": 32},
+    {"sample": 32, "ground": [364, 844], "duration_ms": 32},
+    {"sample": 34, "ground": [416, 844], "duration_ms": 32},
+    {"sample": 36, "ground": [420, 844], "duration_ms": 32},
+    {"sample": 38, "ground": [401, 844], "duration_ms": 26}
+  ]
+}

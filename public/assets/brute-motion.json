@@ -1,0 +1,947 @@
+{
+  "textures": [
+    {
+      "image": "brute-motion.webp",
+      "size": {
+        "w": 3024,
+        "h": 2300
+      },
+      "frames": [
+        {
+          "filename": "brute-smash-0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-1",
+          "frame": {
+            "x": 504,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-2",
+          "frame": {
+            "x": 1008,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-3",
+          "frame": {
+            "x": 1512,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-4",
+          "frame": {
+            "x": 2016,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-5",
+          "frame": {
+            "x": 2520,
+            "y": 0,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-6",
+          "frame": {
+            "x": 0,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-7",
+          "frame": {
+            "x": 504,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-8",
+          "frame": {
+            "x": 1008,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-9",
+          "frame": {
+            "x": 1512,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-10",
+          "frame": {
+            "x": 2016,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-11",
+          "frame": {
+            "x": 2520,
+            "y": 460,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-12",
+          "frame": {
+            "x": 0,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-13",
+          "frame": {
+            "x": 504,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-14",
+          "frame": {
+            "x": 1008,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-smash-15",
+          "frame": {
+            "x": 1512,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-step-front",
+          "frame": {
+            "x": 2016,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-step-push",
+          "frame": {
+            "x": 2520,
+            "y": 920,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-step-pass",
+          "frame": {
+            "x": 0,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-step-rear",
+          "frame": {
+            "x": 504,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-step-lift",
+          "frame": {
+            "x": 1008,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-step-plant",
+          "frame": {
+            "x": 1512,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-recoil",
+          "frame": {
+            "x": 2016,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-brace",
+          "frame": {
+            "x": 2520,
+            "y": 1380,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-impact",
+          "frame": {
+            "x": 0,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-down",
+          "frame": {
+            "x": 504,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-kneel",
+          "frame": {
+            "x": 1008,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-rise",
+          "frame": {
+            "x": 1512,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        },
+        {
+          "filename": "brute-defeated",
+          "frame": {
+            "x": 2016,
+            "y": 1840,
+            "w": 504,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 504,
+            "h": 460
+          },
+          "pivot": {
+            "x": 0.4126984126984127,
+            "y": 0.8586956521739131
+          }
+        }
+      ]
+    }
+  ],
+  "frames": {
+    "brute-smash-0": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-1": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-2": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-3": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-4": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-5": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-6": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-7": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-8": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-9": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-10": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-11": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-12": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-13": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-14": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-smash-15": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-step-front": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-step-push": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-step-pass": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-step-rear": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-step-lift": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-step-plant": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-recoil": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-brace": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-impact": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-down": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-kneel": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-rise": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    },
+    "brute-defeated": {
+      "pivot": {
+        "x": 0.4126984126984127,
+        "y": 0.8586956521739131
+      },
+      "duration": 0
+    }
+  },
+  "meta": {
+    "referenceHeight": 281,
+    "markers": {
+      "smash": 53
+    },
+    "attackClips": {
+      "smash": {
+        "startup": [
+          {
+            "tick": 0,
+            "frame": "brute-smash-0"
+          },
+          {
+            "tick": 8,
+            "frame": "brute-smash-1"
+          },
+          {
+            "tick": 17,
+            "frame": "brute-smash-2"
+          },
+          {
+            "tick": 27,
+            "frame": "brute-smash-3"
+          },
+          {
+            "tick": 38,
+            "frame": "brute-smash-4"
+          },
+          {
+            "tick": 45,
+            "frame": "brute-smash-5"
+          },
+          {
+            "tick": 50,
+            "frame": "brute-smash-6"
+          }
+        ],
+        "active": [
+          {
+            "tick": 0,
+            "frame": "brute-smash-7"
+          },
+          {
+            "tick": 4,
+            "frame": "brute-smash-8"
+          },
+          {
+            "tick": 9,
+            "frame": "brute-smash-9"
+          }
+        ],
+        "recover": [
+          {
+            "tick": 0,
+            "frame": "brute-smash-10"
+          },
+          {
+            "tick": 10,
+            "frame": "brute-smash-11"
+          },
+          {
+            "tick": 21,
+            "frame": "brute-smash-12"
+          },
+          {
+            "tick": 32,
+            "frame": "brute-smash-13"
+          },
+          {
+            "tick": 42,
+            "frame": "brute-smash-14"
+          },
+          {
+            "tick": 47,
+            "frame": "brute-smash-15"
+          }
+        ],
+        "contactHeight": 133
+      }
+    },
+    "source": {
+      "smash": {
+        "provider": "Local textured rig",
+        "model": "Articulated Brute roster cutout",
+        "original": "art/references/wei-roster.png",
+        "sha256": "33f962838dd49f09f29147dd372849f9dc13147e53ede59ac63cd4eabfa916b5",
+        "reference": "art/references/brute-motion-input.jpg"
+      }
+    },
+    "readyFrame": "brute-smash-0",
+    "walkLoopTicks": 26,
+    "reactionClips": {
+      "walk": [
+        {
+          "tick": 0,
+          "frame": "brute-step-front"
+        },
+        {
+          "tick": 4,
+          "frame": "brute-step-push"
+        },
+        {
+          "tick": 9,
+          "frame": "brute-step-pass"
+        },
+        {
+          "tick": 13,
+          "frame": "brute-step-rear"
+        },
+        {
+          "tick": 17,
+          "frame": "brute-step-lift"
+        },
+        {
+          "tick": 22,
+          "frame": "brute-step-plant"
+        }
+      ],
+      "hit": [
+        {
+          "tick": 0,
+          "frame": "brute-recoil"
+        },
+        {
+          "tick": 5,
+          "frame": "brute-brace"
+        },
+        {
+          "tick": 12,
+          "frame": "brute-smash-0"
+        }
+      ],
+      "down": [
+        {
+          "tick": 0,
+          "frame": "brute-impact"
+        },
+        {
+          "tick": 6,
+          "frame": "brute-down"
+        }
+      ],
+      "wake": [
+        {
+          "tick": 0,
+          "frame": "brute-down"
+        },
+        {
+          "tick": 3,
+          "frame": "brute-kneel"
+        },
+        {
+          "tick": 9,
+          "frame": "brute-rise"
+        },
+        {
+          "tick": 13,
+          "frame": "brute-smash-0"
+        }
+      ],
+      "dead": [
+        {
+          "tick": 0,
+          "frame": "brute-impact"
+        },
+        {
+          "tick": 5,
+          "frame": "brute-defeated"
+        }
+      ]
+    },
+    "collars": {},
+    "reactionSource": {
+      "rig": "Jointed lower legs and ground-aligned reactions on the approved ready frames",
+      "readyFrame": "brute-smash-0",
+      "manifest": "art/references/regular-enemy-reactions.json"
+    }
+  }
+}

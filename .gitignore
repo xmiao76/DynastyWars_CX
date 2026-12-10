@@ -4,6 +4,9 @@ playwright-report/
 test-results/
 artifacts/
 art/raw/
+/art/evidence/
+__pycache__/
+.venv/
 *.log
 .env
 .env.*
@@ -15,3 +18,13 @@ secrets/
 *.pem
 *.key
 .codex/*.local.toml
+
+# Provider tests and rejected takes kept for local review.
+/art/references/video/deck-fire-grok-mcp-01.mp4
+/art/references/video/guan-yu-flinch-muse-01.mp4
+/art/references/video/guan-yu-jab-muse-01.mp4
+/art/references/video/guan-yu-jump-slash-muse-01.mp4
+/art/references/video/guan-yu-rising-muse-01.mp4
+
+# Duplicate of the font notice shipped in public/assets/.
+/art/references/OFL-NotoSerifSC.txt

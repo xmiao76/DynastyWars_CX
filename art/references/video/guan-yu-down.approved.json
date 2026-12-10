@@ -1,0 +1,25 @@
+{
+  "action": "down",
+  "video": "guan-yu-fall-rise-muse-01.mp4",
+  "scale": 0.54,
+  "source": {
+    "provider": "Muse",
+    "model": "Muse video via Muse-Chat MCP",
+    "revision": null,
+    "original": "art/references/video/guan-yu-fall-rise-muse-01.mp4",
+    "sha256": "f3c3bd711ef966e679892a78c9743934fa2b4aba9980573509707c1aca1ff804",
+    "reference": "art/references/guan-yu-motion-wide-input.jpg",
+    "sampleFps": 24
+  },
+  "frames": [
+    {"sample": 42, "ground": [374, 754], "duration_ms": 50},
+    {"sample": 65, "ground": [378, 754], "duration_ms": 50},
+    {"sample": 80, "ground": [399, 754], "duration_ms": 33},
+    {"sample": 83, "ground": [438, 754], "duration_ms": 33},
+    {"sample": 84, "ground": [447, 754], "duration_ms": 34},
+    {"sample": 85, "ground": [475, 754], "duration_ms": 33},
+    {"sample": 86, "ground": [486, 767], "duration_ms": 33},
+    {"sample": 89, "ground": [486, 795], "duration_ms": 50},
+    {"sample": 102, "ground": [482, 794], "duration_ms": 167}
+  ]
+}

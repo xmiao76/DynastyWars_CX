@@ -1,0 +1,26 @@
+{
+  "action": "jab",
+  "video": "guan-yu-jab-muse-02.mp4",
+  "scale": 0.55,
+  "contact_y": 339,
+  "source": {
+    "provider": "Muse",
+    "model": "Muse video via Muse-Chat MCP",
+    "revision": null,
+    "original": "art/references/video/guan-yu-jab-muse-02.mp4",
+    "sha256": "88d837ac059b470e68d2ace3505d1917fa8bfed878e30bf9d3aa75cc330041b0",
+    "reference": "art/references/guan-yu-motion-wide-input.jpg",
+    "sampleFps": 24
+  },
+  "frames": [
+    {"sample": 0, "ground": [400, 743], "phase": "startup", "tick": 0},
+    {"sample": 32, "ground": [400, 743], "phase": "startup", "tick": 1},
+    {"sample": 33, "ground": [400, 744], "phase": "startup", "tick": 3},
+    {"sample": 34, "ground": [400, 743], "phase": "startup", "tick": 5},
+    {"sample": 51, "ground": [400, 755], "phase": "active", "tick": 0},
+    {"sample": 55, "ground": [400, 755], "phase": "active", "tick": 3},
+    {"sample": 80, "ground": [400, 755], "phase": "recover", "tick": 0},
+    {"sample": 81, "ground": [404, 756], "phase": "recover", "tick": 4},
+    {"sample": 84, "ground": [400, 751], "phase": "recover", "tick": 9}
+  ]
+}
