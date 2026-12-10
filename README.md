@@ -1,5 +1,7 @@
 # Red Cliffs Ablaze · 赤壁烽火
 
+[Play the live demo on Cloudflare Pages](https://dynasty-wars-cx.pages.dev/)
+
 Fight across six shipside arenas as Guan Yu and challenge Yu Jin on the command deck. Arcade uses authored formations. Remix selects deck variants from a displayed seed, which you can replay from results. The game runs entirely in the browser.
 
 This project was developed with the **GPT 6.2 SOL** model in **Codex DeskTop**. It serves as a baseline demo for comparison with other demos I developed using different loop engineering frameworks.
